@@ -240,6 +240,32 @@ const RoutineCfg = {
       cur.short = clean.slice(0, 5);
     });
     return { ok: true, label: clean };
+  },
+  // v1.2.24: 드래그 핸들로 순서 바꾸기 — 넘긴 key 순서대로 routineItems를 다시 세운다. key·아이콘·색·체크 기록·표시/숨김은 그대로.
+  reorder(keys) {
+    const list = this.ensure();
+    if (!Array.isArray(keys) || keys.length !== list.length) return { bad: true };
+    const map = new Map(list.map(it => [it && it.key, it]));
+    const seen = new Set();
+    const next = [];
+    for (const k of keys) {
+      if (!map.has(k) || seen.has(k)) return { bad: true };
+      seen.add(k); next.push(map.get(k));
+    }
+    if (next.length !== list.length) return { bad: true };
+    if (next.every((it, i) => it === list[i])) return { same: true };
+    Store.change(st => { st.settings.routineItems = next; });
+    return { ok: true, order: next.map(it => it.key) };
+  },
+  // v1.2.24: 키보드(핸들에서 ↑/↓)로 한 칸씩 옮기기 — 내부적으로 reorder를 쓴다
+  move(key, dir) {
+    const list = this.ensure().slice();
+    const i = list.findIndex(it => it && it.key === key);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= list.length) return { edge: true };
+    const keys = list.map(it => it.key);
+    const t = keys[i]; keys[i] = keys[j]; keys[j] = t;
+    return this.reorder(keys);
   }
 };
 

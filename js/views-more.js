@@ -119,7 +119,7 @@ const MoreView = {
           <button type="button" class="seg-btn ${s.settings.font === 'system' ? 'on' : ''}" data-act="font-set" data-v="system">시스템 폰트</button>
           <button type="button" class="seg-btn ${s.settings.font === 'pencil' ? 'on' : ''}" data-act="font-set" data-v="pencil">연필체</button>
         </div>
-        <p class="small muted" style="margin:6px 0 0;line-height:1.6">기본 서체는 고운바탕·고운돋움 글꼴, 시스템 폰트는 이 기기의 기본 글꼴입니다. 연필체는 개구체(손글씨·연필 느낌) 글꼴입니다.</p>
+        <p class="small muted" style="margin:6px 0 0;line-height:1.6">기본 서체는 고운바탕·고운돋움 글꼴, 시스템 폰트는 이 기기의 기본 글꼴입니다. 연필체는 주소미체(손글씨·연필 느낌) 글꼴입니다.</p>
       </section>
 
       <section class="section card" id="routineCfgCard">
@@ -171,7 +171,7 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.23" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.23'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.24" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.24'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -187,6 +187,7 @@ const MoreView = {
   routineCfgHTML() {
     const list = RoutineCfg.all();
     const rows = list.map(it => `<div class="rc-row ${it.hidden ? 'off' : ''}" data-key="${esc(it.key)}">
+        <button type="button" class="rc-drag" data-key="${esc(it.key)}" aria-label="${esc(it.label)} 순서 바꾸기 — 잡고 위아래로 끌기" title="잡고 위아래로 끌어서 순서 바꾸기"><svg viewBox="0 0 16 20" width="16" height="20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="4" r="1.6"/><circle cx="11.5" cy="4" r="1.6"/><circle cx="4.5" cy="10" r="1.6"/><circle cx="11.5" cy="10" r="1.6"/><circle cx="4.5" cy="16" r="1.6"/><circle cx="11.5" cy="16" r="1.6"/></svg></button>
         <label class="rc-toggle"><input type="checkbox" data-act="rtcfg-toggle" data-key="${esc(it.key)}" ${it.hidden ? '' : 'checked'} aria-label="${esc(it.label)} 표시">
           <span class="rc-ic" style="--c:${it.color}">${esc(it.icon)}</span>
           <span class="rc-name">${esc(it.label)}${it.builtin ? '' : ' <small class="muted">· 직접 추가</small>'}</span></label>
@@ -209,7 +210,7 @@ const MoreView = {
           <button type="button" class="btn dark sm" data-act="rtcfg-add">＋ 추가</button>
         </div>
       </div>
-      <p class="small muted" style="line-height:1.7;margin:8px 0 0">체크를 끄으면 오늘의 체크·주간 체크표·돌아보기 통계에서 숨겨집니다. 지난 기록은 그대로 남아 있어 다시 켜면 그대로 보입니다. 각 항목 오른쪽의 <b>✎</b>를 누르면 기본 항목도 이름을 바꿀 수 있습니다. 이모지는 직접 적거나 위에서 골라도 됩니다. 수면시간의 0.5시간 선택은 그대로 동작합니다.</p>`;
+      <p class="small muted" style="line-height:1.7;margin:8px 0 0">체크를 끄면 오늘의 체크·주간 체크표·돌아보기 통계에서 숨겨집니다. 지난 기록은 그대로 남아 있어 다시 켜면 그대로 보입니다. 각 항목 오른쪽의 <b>✎</b>를 누르면 기본 항목도 이름을 바꿀 수 있습니다. 왼쪽의 <b>⋮⋮</b> 핸들을 잡고 위아래로 끌면 항목 순서를 바꿀 수 있고, 바꾼 순서는 오늘 화면 체크 열·주간 체크표에도 바로 적용됩니다. 이모지는 직접 적거나 위에서 골라도 됩니다. 수면시간의 0.5시간 선택은 그대로 동작합니다.</p>`;
   },
 
   async renameRoutineItem(key, value) {
@@ -248,7 +249,7 @@ const MoreView = {
       else if (a === 'theme-dark') { Store.change(st => { st.settings.dark = el.dataset.v === '1'; }); App.applyTheme(); }
       else if (a === 'theme-bg') { Store.change(st => { st.settings.bg = el.dataset.bg; }); App.applyTheme(); }
       else if (a === 'theme-btn') { Store.change(st => { st.settings.btnColor = el.dataset.btnColor; }); App.applyTheme(); } // v1.2.20: 버튼·포인트 색상 4종 — 누르는 즉시 저장·동기화
-      else if (a === 'font-set') { Store.change(st => { const v = el.dataset.v; st.settings.font = (v === 'system' || v === 'pencil') ? v : 'serif'; }); App.applyFont(); } // v1.2.21: 'pencil' 연필체 추가 · v1.2.23: 개구체(Gaegu)
+      else if (a === 'font-set') { Store.change(st => { const v = el.dataset.v; st.settings.font = (v === 'system' || v === 'pencil') ? v : 'serif'; }); App.applyFont(); } // v1.2.21: 'pencil' 연필체 추가 · v1.2.23: 개구체(Gaegu) · v1.2.24: 주소미체(Jusomi)
       else if (a === 'export-json') this.exportJSON();
       else if (a === 'import-json') this.importJSON();
       else if (a === 'sync-now') this.syncNow();
@@ -301,10 +302,79 @@ const MoreView = {
       });
     });
 
+    // v1.2.24: 드래그 핸들로 일일 체크 항목 순서 바꾸기 (포인터 = 터치·마우스 겸용)
+    this.bindRoutineDrag(root);
+
     const church = $('#setChurch', root);
     church && church.addEventListener('input', (e) => { Store.s.settings.churchName = e.target.value; Store.save(); });
     const owner = $('#setOwner', root);
     owner && owner.addEventListener('input', (e) => { Store.s.settings.ownerName = e.target.value; Store.save(); });
+  },
+
+  // v1.2.24: 일일 체크 항목 드래그 핸들 — 잡고 위아래로 끌면 행이 따라 움직이고, 놓으면 settings.routineItems 순서를 저장한다
+  //   · Pointer Events(터치·마우스 겸용) + setPointerCapture + CSS touch-action:none(핸들에서만)
+  //   · 끌어 옮기는 동안은 DOM에서 행을 직접 옮겨(insertBefore) 삽입 위치를 바로 보여 주고, 놓을 때 한 번만 RoutineCfg.reorder()로 저장
+  bindRoutineDrag(root) {
+    const list = root.querySelector('.rc-list');
+    if (!list) return;
+    const finish = (row, handle, pointerId) => {
+      try { handle.releasePointerCapture(pointerId); } catch (e) {}
+      row.classList.remove('dragging'); list.classList.remove('dragging'); handle.classList.remove('active');
+      const keys = [...list.querySelectorAll('.rc-row')].map(r => r.dataset.key);
+      const cur = RoutineCfg.all().map(it => it && it.key);
+      if (keys.join('|') === cur.join('|')) return;
+      const r = RoutineCfg.reorder(keys);
+      if (r && r.ok) UI.toast('일일 체크 항목 순서를 바꿨습니다');
+    };
+    list.addEventListener('pointerdown', (e) => {
+      const handle = e.target.closest('.rc-drag');
+      if (!handle || !list.contains(handle)) return;
+      const row = handle.closest('.rc-row');
+      if (!row) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      const pointerId = e.pointerId;
+      try { handle.setPointerCapture(pointerId); } catch (err) {}
+      row.classList.add('dragging'); list.classList.add('dragging'); handle.classList.add('active');
+      const move = (ev) => {
+        if (ev.pointerId !== pointerId) return;
+        ev.preventDefault();
+        const y = ev.clientY;
+        const others = [...list.querySelectorAll('.rc-row:not(.dragging)')];
+        let before = null;
+        for (const r of others) {
+          const rect = r.getBoundingClientRect();
+          if (y < rect.top + rect.height / 2) { before = r; break; }
+        }
+        if (before) { if (row.nextElementSibling !== before) list.insertBefore(row, before); }
+        else if (row !== list.lastElementChild) list.appendChild(row);
+      };
+      const end = (ev) => {
+        if (ev.pointerId !== pointerId) return;
+        // v1.2.24: 행을 DOM에서 옮기면(insertBefore) 핸들의 포인터 캡처가 풀릴 수 있어 window에서 듣는다
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        finish(row, handle, pointerId);
+      };
+      window.addEventListener('pointermove', move, { passive: false });
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+    });
+    // 키보드 접근성: 핸들에 포커스를 두고 ↑/↓ 를 누르면 한 칸씩 이동
+    root.querySelectorAll('.rc-drag').forEach((h) => {
+      h.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+        ev.preventDefault();
+        const key = h.dataset.key;
+        const r = RoutineCfg.move(key, ev.key === 'ArrowUp' ? -1 : 1);
+        if (r && r.ok) {
+          UI.toast('일일 체크 항목 순서를 바꿨습니다');
+          const nh = root.querySelector(`.rc-drag[data-key="${(window.CSS && CSS.escape) ? CSS.escape(key) : key}"]`);
+          if (nh) nh.focus();
+        }
+      });
+    });
   },
 
   shiftMonth(dir) {

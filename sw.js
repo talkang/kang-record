@@ -1,7 +1,7 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.23';
+const VERSION = 'kang-haru-v1.2.24';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
 // v1.2.18: 구글 드라이브 자동 동기화(js/sync.js 추가) · 주요 액션 버튼 #011337 · 기도 탭 활성 필터 #011337 — 새 버전이므로 r1
 // v1.2.19: 오늘의 체크 헤더(✓·0/6)를 아이콘 타일 폭(36px)에 맞춰 가운데 정렬 — ✓ 왼쪽 끝이 이모티콘 박스 왼쪽 시작선과 일치
@@ -10,13 +10,14 @@ const VERSION = 'kang-haru-v1.2.23';
 // v1.2.21: 3번째 글꼴 '연필체'(나눔바른펜, jsDelivr CDN) 추가 · CSP style-src/font-src에 https://cdn.jsdelivr.net 허용 — 새 버전이므로 r1
 // v1.2.22: 그린 테마 색 보정 — 진한 딥 그린 #004D33(누를 때 #003825) · 차분한 세이지 하이라이트 #e4ece8(누를 때 #d6e2dc) — 새 버전이므로 r1
 // v1.2.23: '연필체'를 나눔바른펜 → 개구체(Gaegu, Google Fonts 400·700)로 교체 · CSP style-src/font-src를 fonts.googleapis.com·fonts.gstatic.com으로 변경 — 새 버전이므로 r1
+// v1.2.24: '연필체'를 주소미체(Jusomi, 원작자 무료·상업적 이용 가능)로 교체하고 fonts/Jusomi.woff2를 앱에 내장(Google Fonts 링크 제거, CSP style-src/font-src는 'self'만) — ASSETS에 Jusomi.woff2 추가 · 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.23', './css/style.css?v=1.2.23',
-  './js/data.js?v=1.2.23', './js/util.js?v=1.2.23', './js/lectionary.js?v=1.2.23', './js/torah-data.js?v=1.2.23', './js/torah.js?v=1.2.23', './js/google-calendar.js?v=1.2.23', './js/store.js?v=1.2.23', './js/sync.js?v=1.2.23', './js/ui.js?v=1.2.23',
-  './js/views-shared.js?v=1.2.23', './js/views-today.js?v=1.2.23', './js/views-calendar.js?v=1.2.23', './js/views-ministry.js?v=1.2.23', './js/views-more.js?v=1.2.23', './js/app.js?v=1.2.23',
-  './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.23', './icons/icon-512.png?v=1.2.23', './icons/icon-maskable-192.png?v=1.2.23', './icons/icon-maskable-512.png?v=1.2.23', './icons/apple-touch-icon.png?v=1.2.23'
+  './', './index.html', './manifest.json?v=1.2.24', './css/style.css?v=1.2.24',
+  './js/data.js?v=1.2.24', './js/util.js?v=1.2.24', './js/lectionary.js?v=1.2.24', './js/torah-data.js?v=1.2.24', './js/torah.js?v=1.2.24', './js/google-calendar.js?v=1.2.24', './js/store.js?v=1.2.24', './js/sync.js?v=1.2.24', './js/ui.js?v=1.2.24',
+  './js/views-shared.js?v=1.2.24', './js/views-today.js?v=1.2.24', './js/views-calendar.js?v=1.2.24', './js/views-ministry.js?v=1.2.24', './js/views-more.js?v=1.2.24', './js/app.js?v=1.2.24',
+  './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2', './fonts/Jusomi.woff2',
+  './icons/icon-192.png?v=1.2.24', './icons/icon-512.png?v=1.2.24', './icons/icon-maskable-192.png?v=1.2.24', './icons/icon-maskable-512.png?v=1.2.24', './icons/apple-touch-icon.png?v=1.2.24'
 ];
 
 self.addEventListener('install', (e) => {

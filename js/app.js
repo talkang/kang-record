@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.23';
+const APP_VERSION = '1.2.24';
 
 const App = {
   tab: 'today',
@@ -84,7 +84,7 @@ const App = {
   },
 
   // v1.2.13: 글꼴 전환 — 'serif'(기본 서체: 고운바탕·고운돋움) / 'system'(기기 시스템 폰트)
-  // v1.2.21: 'pencil'(연필체) 추가 · v1.2.23: 개구체(Gaegu)로 교체 — :root[data-font="..."]에서 --title-font · --body-font를 바꿔
+  // v1.2.21: 'pencil'(연필체) 추가 · v1.2.23: 개구체(Gaegu) · v1.2.24: 주소미체(Jusomi, 내장 폰트)로 교체 — :root[data-font="..."]에서 --title-font · --body-font를 바꿔
   // 앱 전체(스플래시·본문·입력창·버튼)에 적용한다.
   applyFont() {
     const cur = Store.s.settings.font;
