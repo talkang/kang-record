@@ -1,7 +1,7 @@
 // 강전도사의 하루 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.0.1';
+const VERSION = 'kang-haru-v1.0.2';
 const CACHE = VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json', './css/style.css',
@@ -12,7 +12,17 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // GitHub Pages의 HTTP 캐시(max-age=600)를 건너뛰고 새 파일을 받아 캐시에 넣는다
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(ASSETS.map((url) =>
+        fetch(new Request(url, { cache: 'reload' })).then((res) => {
+          if (!res.ok) throw new Error('캐시 실패: ' + url + ' (' + res.status + ')');
+          return c.put(url, res);
+        })
+      )))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
