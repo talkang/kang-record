@@ -170,14 +170,69 @@ const Dday = {
   }
 };
 
-// ── 매일 체크 (6종: 움직이기·성경·기도·영양제·수면시간·다이어트) ──
+// ── 일일 체크 항목 설정 (v1.2.11: 더보기 → ✅ 일일 체크 항목 관리) ──
+// Store.s.settings.routineItems = [{ key, label, short, icon, color, type?, hint?, builtin, hidden }]
+//  - 기본 6종(움직이기·성경·기도·영양제·수면시간·다이어트)은 hidden만 바꿔 표시/숨김 (삭제 불가)
+//  - 직접 추가한 항목(builtin:false)은 뒤에 붙고 삭제할 수 있다 (삭제 시 그동안의 체크 기록도 함께 지움)
+const RoutineCfg = {
+  defaults() { return ROUTINE_ITEMS.map(it => ({ ...it, builtin: true, hidden: false })); },
+  ensure() {
+    const st = Store.s.settings;
+    if (!Array.isArray(st.routineItems) || !st.routineItems.length) st.routineItems = this.defaults();
+    // 옛 백업이나 부분 복원으로 빠진 기본 항목이 있으면 숨김 상태로 뒤에 넣어 둔다
+    ROUTINE_ITEMS.forEach(d => {
+      if (!st.routineItems.some(it => it && it.key === d.key)) st.routineItems.push({ ...d, builtin: true, hidden: true });
+    });
+    st.routineItems.forEach(it => { if (it && typeof it.builtin !== 'boolean') it.builtin = ROUTINE_ITEMS.some(d => d.key === it.key); });
+    return st.routineItems;
+  },
+  all() { return this.ensure(); },
+  active() { return this.ensure().filter(it => it && !it.hidden); },
+  byKey(key) { return this.ensure().find(it => it && it.key === key) || null; },
+  isOn(key) { return this.active().some(it => it.key === key); },
+  toggle(key) {
+    Store.change(() => {
+      const it = this.ensure().find(x => x.key === key);
+      if (it) it.hidden = !it.hidden;
+    });
+  },
+  add(label, icon) {
+    const name = String(label || '').trim();
+    if (!name) return null;
+    const clean = name.replace(/\s+/g, ' ').slice(0, 12);
+    const list = this.ensure();
+    if (list.some(it => it.label === clean)) return { dup: true };
+    if (list.length >= ROUTINE_MAX_ITEMS) return { full: true };
+    const emo = String(icon || '').trim().slice(0, 8) || '✅';
+    const usedColors = list.length;
+    const item = {
+      key: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      label: clean, short: clean.slice(0, 5), icon: emo,
+      color: ROUTINE_COLORS[usedColors % ROUTINE_COLORS.length], builtin: false, hidden: false
+    };
+    Store.change(st => { this.ensure().push(item); });
+    return item;
+  },
+  remove(key) {
+    const it = this.byKey(key);
+    if (!it || it.builtin) return false;
+    Store.change(st => {
+      st.settings.routineItems = this.ensure().filter(x => x.key !== key);
+      // 이 항목의 지난 체크 기록도 함께 지운다
+      Object.keys(st.routines || {}).forEach(d => { if (st.routines[d] && key in st.routines[d]) delete st.routines[d][key]; });
+    });
+    return true;
+  }
+};
+
+// ── 매일 체크 (기본 6종 + 더보기에서 추가한 항목 — 활성 항목 목록을 따른다) ──
 const Routine = {
-  items: ROUTINE_ITEMS,
+  get items() { return RoutineCfg.active(); },
   on(k, key) {
     const r = Store.routinePeek(k);
     return key === 'sleep' ? (r.sleep || 0) > 0 : !!r[key];
   },
-  done(k) { return ROUTINE_ITEMS.reduce((a, it) => a + (this.on(k, it.key) ? 1 : 0), 0); },
+  done(k) { return RoutineCfg.active().reduce((a, it) => a + (this.on(k, it.key) ? 1 : 0), 0); },
   hours(k) { return Store.routinePeek(k).sleep || 0; },
   fmt(h) { return (Math.round(h * 2) / 2).toFixed(1); },
   toggle(k, key) {
@@ -217,7 +272,8 @@ const RoutineWeek = {
       const dd = D.parse(d); const w = dd.getDay();
       return `<th class="wk-day ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${d === today ? 'today' : '' }"><button type="button" data-act="wk-day" data-k="${d}" title="${D.label(d)} 열기"><span class="wk-dow">${DOW[w]}</span><b>${dd.getDate()}</b></button></th>`;
     }).join('');
-    const rows = ROUTINE_ITEMS.map(it => {
+    const active = RoutineCfg.active();
+    const rows = active.map(it => {
       const cells = days.map(d => {
         if (it.key === 'sleep') {
           const h = Routine.hours(d);
@@ -229,16 +285,17 @@ const RoutineWeek = {
       const count = days.filter(d => Routine.on(d, it.key)).length;
       const slept = days.map(d => Routine.hours(d)).filter(h => h > 0);
       const sum = it.key === 'sleep' ? (slept.length ? `${Routine.fmt(slept.reduce((a, h) => a + h, 0) / slept.length)}h` : '—') : `${count}/7`;
-      return `<tr><th class="wk-item"><span class="wk-ic" style="--c:${it.color}">${it.icon}</span><span class="wk-label">${it.short || it.label}</span></th>${cells}<td class="wk-sum">${sum}</td></tr>`;
+      return `<tr><th class="wk-item"><span class="wk-ic" style="--c:${it.color}">${it.icon}</span><span class="wk-label">${esc(it.short || it.label)}</span></th>${cells}<td class="wk-sum">${sum}</td></tr>`;
     }).join('');
+    const hasSleep = active.some(it => it.key === 'sleep');
     return `<div class="wk-nav">
         <button type="button" class="btn sm" data-act="wk-prev">‹ 지난주</button>
         <div class="wk-range">${this.rangeLabel(ws)}<br><span class="muted small">${D.isoWeek(D.add(ws, 1))}주차</span></div>
         <button type="button" class="btn sm" data-act="wk-next">다음주 ›</button>
         <button type="button" class="btn sm ghost" data-act="wk-this">이번 주</button>
       </div>
-      <div class="wk-wrap"><table class="wk-grid"><thead><tr><th class="wk-item wk-corner">종목</th>${head}<th class="wk-sum wk-corner">합계</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="wk-legend"><span><i class="lg on">✓</i> 했어요</span><span><i class="lg">·</i> 안 함</span><span>수면 칸은 시간(0.5시간 단위)</span></div>`;
+      <div class="wk-wrap"><table class="wk-grid"><thead><tr><th class="wk-item wk-corner">종목</th>${head}<th class="wk-sum wk-corner">합계</th></tr></thead><tbody>${rows || '<tr><td colspan="9" class="empty small">표시할 체크 항목이 없습니다 — 더보기 → 일일 체크 항목 관리에서 항목을 켜거나 추가하세요.</td></tr>'}</tbody></table></div>
+      <div class="wk-legend"><span><i class="lg on">✓</i> 했어요</span><span><i class="lg">·</i> 안 함</span>${hasSleep ? '<span>수면 칸은 시간(0.5시간 단위)</span>' : ''}</div>`;
   },
   // 주간 체크표 안의 버튼 처리 (어느 화면에서든 같이 씀)
   bindActions(root, onDay) {

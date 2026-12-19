@@ -43,8 +43,11 @@ function ledgerHTML(rec) {
 
 // 오늘의 체크: 아이콘 타일 자체를 누르면 체크/해제, 수면은 아이콘(체크) + 시간 배지(빠른 선택)
 // v1.2.7: 좁은 열(74px)에 맞춰 아이콘 타일 + 아주 작은 라벨을 세로 가운데 정렬
+// v1.2.11: 더보기 → 일일 체크 항목 관리에서 고른 활성 항목(RoutineCfg.active())만 그린다
 function routineRowsHTML(k) {
-  return ROUTINE_ITEMS.map(it => {
+  const items = RoutineCfg.active();
+  if (!items.length) return `<div class="rt-empty">체크 항목이 없습니다<br><button type="button" class="btn sm" data-act="rt-manage">＋ 항목</button></div>`;
+  return items.map(it => {
     if (it.key === 'sleep') {
       const h = Routine.hours(k); const on = h > 0;
       return `<div class="rt-row rt-sleep ${on ? 'on' : ''}">
@@ -56,9 +59,9 @@ function routineRowsHTML(k) {
     }
     const on = Routine.on(k, it.key);
     return `<div class="rt-row ${on ? 'on' : ''}">
-      <button type="button" class="rt-btn" data-act="rt-toggle" data-key="${it.key}" aria-pressed="${on}" aria-label="${it.label}${it.hint ? ' (' + it.hint + ')' : ''} ${on ? '체크 해제' : '체크'}" title="${it.label}${it.hint ? ' · ' + it.hint : ''}">
-        <span class="rt-ic" style="--c:${it.color}"><span class="rt-emo" aria-hidden="true">${it.icon}</span><span class="rt-ok" aria-hidden="true">✓</span></span>
-        <span class="rt-lb">${it.label}</span>
+      <button type="button" class="rt-btn" data-act="rt-toggle" data-key="${it.key}" aria-pressed="${on}" aria-label="${esc(it.label)}${it.hint ? ' (' + esc(it.hint) + ')' : ''} ${on ? '체크 해제' : '체크'}" title="${esc(it.label)}${it.hint ? ' · ' + esc(it.hint) : ''}">
+        <span class="rt-ic" style="--c:${it.color}"><span class="rt-emo" aria-hidden="true">${esc(it.icon)}</span><span class="rt-ok" aria-hidden="true">✓</span></span>
+        <span class="rt-lb">${esc(it.label)}</span>
       </button>
     </div>`;
   }).join('');
@@ -81,7 +84,7 @@ const TodayView = {
     const rec = Store.record(k);
     const lun = Lunar.label(k);
     const doy = D.dayOfYear(k), diy = D.daysInYear(k);
-    const rTotal = ROUTINE_ITEMS.length;
+    const rTotal = RoutineCfg.active().length;
 
     root.innerHTML = `<div class="page today-page">
       <section class="datecard">
@@ -135,9 +138,9 @@ const TodayView = {
         </section>
 
         <section class="card routine-card" aria-label="오늘의 체크">
-          <div class="section-head"><h3>체크</h3><span class="spacer"></span><span class="pill ${rDone === rTotal ? 'gold' : ''}">${rDone}/${rTotal}</span></div>
+          <div class="section-head"><h3>체크</h3><span class="spacer"></span><span class="pill ${rTotal && rDone === rTotal ? 'gold' : ''}">${rDone}/${rTotal}</span></div>
           <div class="routine-list">${routineRowsHTML(k)}</div>
-          <div class="routine-bar"><i style="width:${rDone / rTotal * 100}%"></i></div>
+          <div class="routine-bar"><i style="width:${rTotal ? rDone / rTotal * 100 : 0}%"></i></div>
           <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle" aria-label="주간 보기">${App.showWeekly ? '주간▴' : '주간▾'}</button>
         </section>
 
@@ -215,6 +218,7 @@ const TodayView = {
       else if (a === 'today') App.go('today', D.today());
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
       else if (a === 'rt-toggle') Routine.toggle(k, el.dataset.key);
+      else if (a === 'rt-manage') App.go('more');
       else if (a === 'rt-sleep-pick') this.openSleepPicker(k);
       else if (a === 'dday-go') App.go('today', el.dataset.k);
       else if (a === 'dday-all') Dday.openAll(k);

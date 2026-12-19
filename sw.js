@@ -3,7 +3,8 @@
 
 const VERSION = 'kang-haru-v1.2.11';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
-const CACHE = VERSION + '-r1';
+// v1.2.11: 일일 체크 항목 관리 기능을 같은 버전에 이어 넣었으므로 r2로 올림
+const CACHE = VERSION + '-r2';
 const ASSETS = [
   './', './index.html', './manifest.json?v=1.2.11', './css/style.css?v=1.2.11',
   './js/data.js?v=1.2.11', './js/util.js?v=1.2.11', './js/lectionary.js?v=1.2.11', './js/torah-data.js?v=1.2.11', './js/torah.js?v=1.2.11', './js/google-calendar.js?v=1.2.11', './js/store.js?v=1.2.11', './js/ui.js?v=1.2.11',

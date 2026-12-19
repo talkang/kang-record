@@ -145,7 +145,7 @@ const CalendarView = {
       </section>
 
       <section class="section card" id="routineWeekCard">
-        <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 ${ROUTINE_ITEMS.length}종 · 일~토</span></div>
+        <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 ${RoutineCfg.active().length}종 · 일~토</span></div>
         <div class="weekly-box">${RoutineWeek.render()}</div>
       </section>
     </div>`;

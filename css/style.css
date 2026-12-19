@@ -295,6 +295,29 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .routine-bar { height: 5px; border-radius: 4px; background: var(--accent-soft); overflow: hidden; margin-top: 6px; }
 .routine-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .2s; }
 .wk-toggle { width: 100%; margin-top: 6px; padding: 3px 1px; font-size: 10px; border-radius: 7px; white-space: nowrap; }
+.rt-empty { text-align: center; font-size: 9.5px; line-height: 1.5; color: var(--ink-3); padding: 6px 0; }
+.rt-empty .btn { margin-top: 3px; padding: 3px 5px; font-size: 9.5px; border-radius: 7px; }
+
+/* ✅ 일일 체크 항목 관리 (더보기) — v1.2.11: 기본 항목 표시/숨김 · 새 항목(이모지+이름) 추가 · 직접 추가 항목 삭제 */
+.rc-list { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 8px; }
+.rc-row { display: flex; align-items: center; gap: 6px; padding: 6px 2px; border-bottom: 1px dashed var(--line); }
+.rc-row:last-child { border-bottom: 0; }
+.rc-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.rc-toggle input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.rc-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-size: 15px; flex: none; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c, var(--accent)) 32%, transparent); }
+.rc-name { font-size: 13.5px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-name small { font-weight: 400; font-size: 10.5px; }
+.rc-row.off .rc-ic, .rc-row.off .rc-name { opacity: .42; }
+.rc-del { flex: none; border: 0; background: transparent; color: var(--ink-3); font-size: 14px; line-height: 1; padding: 6px 6px; border-radius: 8px; }
+.rc-del:active { background: color-mix(in srgb, var(--A) 15%, transparent); }
+.rc-add { border-top: 1.5px dashed var(--line); padding-top: 9px; margin-top: 2px; }
+.rc-emoji-row { display: flex; align-items: center; gap: 6px; }
+.rc-icon { width: 44px; flex: none; text-align: center; font-size: 17px; padding: 6px 4px; }
+.rc-presets { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; min-width: 0; }
+.rc-emo { border: 1px solid var(--line); background: var(--card); border-radius: 8px; width: 30px; height: 30px; font-size: 15px; line-height: 1; padding: 0; display: grid; place-items: center; }
+.rc-emo:active { background: var(--accent-soft); }
+.rc-add-row { display: flex; gap: 6px; margin-top: 6px; }
+.rc-add-row input { flex: 1; min-width: 0; }
 
 /* 수면시간 빠른 선택 (0.5시간 · 5.0h~9.5h + −/＋) */
 .sleep-pick { padding: 2px 0 4px; }

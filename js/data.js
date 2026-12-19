@@ -27,6 +27,7 @@ const BG_THEMES = {
 
 // 매일 체크 6종 — 앞의 다섯은 원탭 체크, 마지막 수면시간은 시간(0.5시간 단위)까지 기록
 // v1.2.9: 여섯째 '다이어트' 추가 (18시 이후 금식 — hint는 툴팁·읽어주기용)
+// v1.2.11: 더보기 → 일일 체크 항목 관리에서 기본 항목을 숨기거나 새 항목을 추가할 수 있다 (기본값은 그대로)
 const ROUTINE_ITEMS = [
   { key: 'move', label: '움직이기', short: '움직', icon: '🏃', color: '#c0392b' },
   { key: 'bible', label: '성경', short: '성경', icon: '📖', color: '#2471a3' },
@@ -35,3 +36,8 @@ const ROUTINE_ITEMS = [
   { key: 'sleep', label: '수면시간', short: '수면', icon: '😴', color: '#17a589', type: 'sleep' },
   { key: 'diet', label: '다이어트', short: '다이어트', icon: '🥗', color: '#2e8b57', hint: '18시 이후 금식' }
 ];
+
+// v1.2.11: 직접 추가하는 체크 항목에 돌아가며 쓸 색과 이모지 프리셋
+const ROUTINE_COLORS = ['#b3372b', '#2f6f9f', '#6b3fa0', '#c07a12', '#17a589', '#2e8b57', '#a2405a', '#8e44ad', '#d35400', '#16a085', '#7a5600', '#3b4a5c'];
+const ROUTINE_EMOJI_PRESETS = ['📚', '🚶', '💧', '✍️', '☕', '🧹', '🎵', '🌱', '🧘', '📝', '🍎', '🙏'];
+const ROUTINE_MAX_ITEMS = 20;

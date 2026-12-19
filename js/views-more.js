@@ -26,7 +26,7 @@ const MoreView = {
     while (k <= to) { days.push(k); k = D.add(k, 1); }
     const tasks = Store.s.tasks.filter(t => t.date >= from && t.date <= to && !['forwarded', 'cancelled'].includes(t.status));
     const done = tasks.filter(t => t.status === 'done').length;
-    const per = ROUTINE_ITEMS.map(it => ({ it, n: days.filter(d => Routine.on(d, it.key)).length }));
+    const per = RoutineCfg.active().map(it => ({ it, n: days.filter(d => Routine.on(d, it.key)).length }));
     const sleepDays = days.filter(d => Routine.hours(d) > 0);
     const sleepAvg = sleepDays.length ? sleepDays.reduce((a, d) => a + Routine.hours(d), 0) / sleepDays.length : 0;
     const recs = days.map(d => Store.s.records[d]).filter(Boolean);
@@ -69,17 +69,17 @@ const MoreView = {
           <button type="button" class="btn sm" data-act="more-mnext">다음 달 ›</button>
         </div>
         ${ms ? `<div class="rstat">
-          ${ROUTINE_ITEMS.map(it => {
+          ${RoutineCfg.active().map(it => {
             if (it.key === 'sleep') {
-              return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${it.label}</span>
+              return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${esc(it.label)}</span>
                 <span class="rs-bar"><i style="width:${monthDays ? Math.min(100, ms.sleepDays / monthDays * 100) : 0};background:${it.color}"></i></span>
                 <b>평균 ${ms.sleepAvg ? Routine.fmt(ms.sleepAvg) + '시간' : '—'}</b><small>${ms.sleepDays}일 기록</small></div>`;
             }
             const p = ms.per.find(x => x.it.key === it.key);
-            return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${it.label}</span>
+            return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${esc(it.label)}</span>
               <span class="rs-bar"><i style="width:${monthDays ? p.n / monthDays * 100 : 0};background:${it.color}"></i></span>
               <b>${p.n}/${monthDays}일</b><small>${monthDays ? Math.round(p.n / monthDays * 100) : 0}%</small></div>`;
-          }).join('')}
+          }).join('') || '<div class="empty small">표시할 체크 항목이 없습니다.</div>'}
         </div>
         <div class="daily-stat-label">이 달 일일 기록</div>
         <div class="rstat">
@@ -95,7 +95,7 @@ const MoreView = {
           <div class="stat"><b class="amt">${wonFmt(ms.income)}원</b><span>이 달 수입</span><small>${ms.inN}건</small></div>
           <div class="stat"><b class="amt">${wonFmt(ms.expense)}원</b><span>이 달 지출</span><small>${ms.outN}건 · 차액 ${ms.income - ms.expense >= 0 ? '+' : '−'}${wonFmt(Math.abs(ms.income - ms.expense))}원</small></div>
         </div>` : `<button type="button" class="stat-locked" data-act="lock-unlock">🔒 내역·전체 보기 (비밀번호 입력)</button>`}` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
-        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.map(x => `${x.it.label} ${x.n}/7`).join(' · ')}<br>이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: ${lk ? `수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)` : '🔒 잠금 상태'}</div>
+        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.length ? wks.per.map(x => `${esc(x.it.label)} ${x.n}/7`).join(' · ') : '표시할 체크 항목 없음'}<br>${RoutineCfg.isOn('sleep') ? `이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>` : ''}이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: ${lk ? `수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)` : '🔒 잠금 상태'}</div>
       </section>
 
       <section class="section card">
@@ -107,6 +107,11 @@ const MoreView = {
         <div class="swatches">
           ${Object.entries(BG_THEMES).map(([name, th]) => `<button type="button" class="swatch ${s.settings.bg === name ? 'on' : ''}" data-act="theme-bg" data-bg="${name}"><i style="background:${th.paper};border-color:${th.frame};box-shadow:inset 0 0 0 3px ${th.soft}"></i><span>${name}</span></button>`).join('')}
         </div>
+      </section>
+
+      <section class="section card" id="routineCfgCard">
+        <div class="section-head"><h3>✅ 일일 체크 항목 관리</h3><span class="hint">${RoutineCfg.active().length}/${RoutineCfg.all().length} 표시 중</span></div>
+        ${this.routineCfgHTML()}
       </section>
 
       <section class="section card">
@@ -150,6 +155,49 @@ const MoreView = {
     this.bind(root);
   },
 
+  // ✅ 일일 체크 항목 관리 (v1.2.11) — 기본 6종 표시/숨김 + 직접 추가한 항목 추가·삭제
+  routineCfgHTML() {
+    const list = RoutineCfg.all();
+    const rows = list.map(it => `<div class="rc-row ${it.hidden ? 'off' : ''}">
+        <label class="rc-toggle"><input type="checkbox" data-act="rtcfg-toggle" data-key="${esc(it.key)}" ${it.hidden ? '' : 'checked'} aria-label="${esc(it.label)} 표시">
+          <span class="rc-ic" style="--c:${it.color}">${esc(it.icon)}</span>
+          <span class="rc-name">${esc(it.label)}${it.builtin ? '' : ' <small class="muted">· 직접 추가</small>'}</span></label>
+        ${it.builtin ? '' : `<button type="button" class="rc-del" data-act="rtcfg-del" data-key="${esc(it.key)}" aria-label="${esc(it.label)} 삭제">🗑</button>`}
+      </div>`).join('');
+    return `<div class="rc-list">${rows}</div>
+      <div class="rc-add">
+        <div class="rc-emoji-row">
+          <input type="text" id="rcIcon" class="rc-icon" maxlength="8" placeholder="😀" aria-label="새 항목 이모지 (직접 입력하거나 고르기)" autocomplete="off">
+          <div class="rc-presets">${ROUTINE_EMOJI_PRESETS.map(e => `<button type="button" class="rc-emo" data-act="rtcfg-emo" data-emo="${e}" aria-label="이모지 ${e}">${e}</button>`).join('')}</div>
+        </div>
+        <div class="rc-add-row">
+          <input type="text" id="rcName" placeholder="새 체크 항목 이름 (예: 독서, 산책)" maxlength="12" aria-label="새 체크 항목 이름" autocomplete="off" enterkeyhint="done">
+          <button type="button" class="btn dark sm" data-act="rtcfg-add">＋ 추가</button>
+        </div>
+      </div>
+      <p class="small muted" style="line-height:1.7;margin:8px 0 0">체크를 끄면 오늘의 체크·주간 체크표·돌아보기 통계에서 숨겨집니다. 지난 기록은 그대로 남아 있어 다시 켜면 그대로 보입니다. 이모지는 직접 적거나 위에서 골라도 됩니다. 수면시간의 0.5시간 선택은 그대로 동작합니다.</p>`;
+  },
+
+  async addRoutineItem(root) {
+    const nameEl = $('#rcName', root), iconEl = $('#rcIcon', root);
+    const label = nameEl ? nameEl.value.trim() : '';
+    if (!label) { UI.toast('새 체크 항목 이름을 적어 주세요'); nameEl && nameEl.focus(); return; }
+    const r = RoutineCfg.add(label, iconEl ? iconEl.value : '');
+    if (!r) return;
+    if (r.dup) { UI.toast('이미 같은 이름의 항목이 있습니다'); nameEl && nameEl.focus(); return; }
+    if (r.full) { UI.toast(`항목은 최대 ${ROUTINE_MAX_ITEMS}개까지 넣을 수 있습니다`); return; }
+    UI.toast(`'${r.label}' 항목을 추가했습니다`);
+  },
+
+  async delRoutineItem(key) {
+    const it = RoutineCfg.byKey(key);
+    if (!it || it.builtin) return;
+    const ok = await UI.confirm(`'${esc(it.label)}' 항목을 삭제할까요?<br>지금까지 체크한 기록도 함께 지워집니다.`, '삭제');
+    if (!ok) return;
+    RoutineCfg.remove(key);
+    UI.toast('항목을 삭제했습니다');
+  },
+
   bind(root) {
     UI.delegate(root, 'click', '[data-act]', async (e, el) => {
       const a = el.dataset.act;
@@ -167,7 +215,19 @@ const MoreView = {
         if (LedgerLock.isUnlocked()) { LedgerLock.lock(); App.refresh(); UI.toast('가계부를 잠갔습니다'); }
         else LedgerLock.openUnlock();
       }
+      else if (a === 'rtcfg-add') this.addRoutineItem(root);
+      else if (a === 'rtcfg-del') this.delRoutineItem(el.dataset.key);
+      else if (a === 'rtcfg-emo') {
+        const ic = $('#rcIcon', root); if (ic) ic.value = el.dataset.emo;
+        const nm = $('#rcName', root); nm && nm.focus();
+      }
     });
+    // 항목 표시/숨김 체크박스 (change)
+    UI.delegate(root, 'change', 'input[data-act="rtcfg-toggle"]', (e, el) => {
+      RoutineCfg.toggle(el.dataset.key);
+    });
+    const rcName = $('#rcName', root);
+    rcName && rcName.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addRoutineItem(root); } });
 
     const church = $('#setChurch', root);
     church && church.addEventListener('input', (e) => { Store.s.settings.churchName = e.target.value; Store.save(); });
