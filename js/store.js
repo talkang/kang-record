@@ -12,7 +12,7 @@ const Store = (() => {
     },
     tasks: [],        // { id, date(YYYY-MM-DD|null), pri(A|B|C), title, status(todo|done|doing|cancelled|forwarded), order, note }
     events: [],       // { id, date, start, end, allDay, title, place, repeat, repeatId, note }
-    records: {},      // 'YYYY-MM-DD': { gratitude: '' }
+    records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '' } — 오늘 기록(text) · 감사(기존 키 유지, PC판과 같은 이름)
     routines: {},     // 'YYYY-MM-DD': { move, bible, prayer, vitamin, sleep(시간, 0=미체크) }
     prayers: [],      // { id, title, category, created, answered, answer }
     meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
@@ -100,7 +100,12 @@ const Store = (() => {
     ...(typeof GoogleCalendar !== 'undefined' ? GoogleCalendar.on(k) : []),
     ...state.events.filter(e => e.date === k)
   ].sort((a, b) => (a.allDay ? '00' : a.start || '99').localeCompare(b.allDay ? '00' : b.start || '99'));
-  const record = (k) => state.records[k] || (state.records[k] = { gratitude: '' });
+  const record = (k) => {
+    const r = state.records[k] || (state.records[k] = { text: '', gratitude: '' });
+    if (typeof r.gratitude !== 'string') r.gratitude = '';
+    if (typeof r.text !== 'string') r.text = '';
+    return r;
+  };
   const routinePeek = (k) => state.routines[k] || {};
   const routine = (k) => {
     if (!state.routines[k]) state.routines[k] = {};

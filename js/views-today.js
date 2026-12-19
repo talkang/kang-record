@@ -107,9 +107,17 @@ const TodayView = {
         <div id="taskList" class="task-list">${tasks.length ? tasks.map(t => TaskUI.row(t, ++counters[t.pri])).join('') : '<div class="empty small">할 일을 적어 보세요. 가장 소중한 일부터.</div>'}</div>
       </section>
 
-      <section class="section card">
-        <div class="section-head"><h3>감사 한 줄</h3><span class="hint">오늘 감사한 일</span></div>
-        <textarea id="grat" rows="2" placeholder="오늘 감사한 일을 한 줄로…">${esc(rec.gratitude)}</textarea>
+      <section class="section card daily-card">
+        <div class="section-head"><h3>일일 기록</h3><span class="hint">오늘 있었던 일 · 생각 · 배운 것</span></div>
+        <div class="daily-field">
+          <label class="daily-label" for="dayNote">오늘 기록</label>
+          <textarea id="dayNote" rows="4" placeholder="오늘 하루를 자유롭게 적어 보세요…">${esc(rec.text || '')}</textarea>
+        </div>
+        <div class="daily-sep" role="separator"></div>
+        <div class="daily-field">
+          <label class="daily-label grat" for="grat">감사</label>
+          <textarea id="grat" rows="2" placeholder="오늘 감사한 일을 적어 보세요…">${esc(rec.gratitude || '')}</textarea>
+        </div>
       </section>
     </div>`;
 
@@ -137,6 +145,8 @@ const TodayView = {
 
     const inp = $('#newTask', root);
     inp && inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addTaskFromInput(root, k); } });
+    const dayNote = $('#dayNote', root);
+    dayNote && dayNote.addEventListener('input', (e) => { Store.record(k).text = e.target.value; Store.save(); });
     const grat = $('#grat', root);
     grat && grat.addEventListener('input', (e) => { Store.record(k).gratitude = e.target.value; Store.save(); });
   }

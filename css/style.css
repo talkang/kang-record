@@ -189,6 +189,15 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .wk-legend .lg { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 5px; border: 1px solid var(--line); font-style: normal; font-size: 10px; margin-right: 3px; }
 .wk-legend .lg.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 
+/* ── 오늘: 일일 기록 (오늘 기록 · 감사) ── */
+.daily-field { display: flex; flex-direction: column; gap: 6px; }
+.daily-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.daily-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.daily-label.grat::before { background: var(--B); }
+.daily-field textarea { width: 100%; background: var(--paper); font-size: 14px; line-height: 1.7; }
+.daily-field textarea::placeholder { color: var(--ink-3); }
+.daily-sep { border-top: 1.5px dashed var(--line); margin: 11px 0; }
+
 /* ── 일정 ── */
 .ev-list { display: flex; flex-direction: column; gap: 6px; }
 .ev-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 10px; }
@@ -389,6 +398,8 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .rs-bar i { display: block; height: 100%; border-radius: 4px; }
 .rs-row b { font-size: 11px; white-space: nowrap; }
 .rs-row small { color: var(--ink-3); font-size: 10.5px; text-align: right; }
+.rs-sep { border-top: 1px dashed var(--line); margin: 2px 0; }
+.daily-stat-label { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin: 12px 0 6px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 6px 4px; margin-top: 10px; }
 .swatch { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: transparent; padding: 2px; width: 62px; font-size: 11px; color: var(--ink-2); }
 .swatch i { width: 38px; height: 38px; border-radius: 50%; border: 2px solid; display: block; }
