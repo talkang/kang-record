@@ -403,7 +403,7 @@ function findEvent(id) {
 }
 
 function evSourceChip(e) {
-  return e.google ? '<span class="src-chip google">📅 구글</span>' : '';
+  return e.google ? '<span class="src-chip google">구글</span>' : '';
 }
 
 function openEventDetail(e) {
@@ -415,7 +415,7 @@ function openEventDetail(e) {
     body: `<div class="ev-detail">
       <div class="ev-when">🗓 ${when}</div>
       ${e.place ? `<div class="ev-place">📍 ${esc(e.place)}</div>` : ''}
-      <div class="row" style="margin:8px 0"><span class="src-chip google">📅 구글 캘린더</span><span class="small muted">기본으로 들어 있는 구글 캘린더 일정</span></div>
+      <div class="row" style="margin:8px 0"><span class="src-chip google">구글 캘린더</span><span class="small muted">기본으로 들어 있는 구글 캘린더 일정</span></div>
       ${desc ? `<div class="ev-desc">${esc(desc).replace(/\n/g, '<br>')}</div>` : ''}
       <label class="checkrow" style="margin-top:12px"><input type="checkbox" id="evDday" ${on ? 'checked' : ''}> <span>⭐ 디데이로 표시</span></label>
       <p class="small muted" style="margin-top:2px;line-height:1.6">켜 두면 오늘 화면 날짜 옆에 <b>D-…</b> 배지가 나타납니다.</p>
@@ -493,7 +493,7 @@ function eventListHTML(events) {
   if (!events.length) return '<div class="empty small">일정이 없습니다.</div>';
   const allday = events.filter(e => e.allDay);
   const timed = events.filter(e => !e.allDay);
-  return (allday.length ? `<div class="allday-row">${allday.map(e => `<button type="button" class="allday-chip ${e.google ? 'g' : ''}" data-act="ev-open" data-id="${esc(e.id)}">${e.google ? '📅 ' : ''}${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}</button>`).join('')}</div>` : '')
+  return (allday.length ? `<div class="allday-row">${allday.map(e => `<button type="button" class="allday-chip ${e.google ? 'g' : ''}" data-act="ev-open" data-id="${esc(e.id)}">${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}</button>`).join('')}</div>` : '')
     + timed.map(eventRowHTML).join('');
 }
 

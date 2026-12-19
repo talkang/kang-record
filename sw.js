@@ -1,16 +1,16 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.13';
+const VERSION = 'kang-haru-v1.2.14';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
-// v1.2.13: 날짜 카드 다듬기(미니 달력 테두리 제거·네모 형광펜 주간 띠·우측 정보 오른쪽 정렬·큰 날짜 양옆 ‹ ›·요일 옆 날씨) — 새 버전이므로 r1
+// v1.2.14: 하이라이트·일정 칩·버튼·입력창·카드 외곽·모달/시트까지 모든 모서리를 3~4px 네모로 통일 — 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.13', './css/style.css?v=1.2.13',
-  './js/data.js?v=1.2.13', './js/util.js?v=1.2.13', './js/lectionary.js?v=1.2.13', './js/torah-data.js?v=1.2.13', './js/torah.js?v=1.2.13', './js/google-calendar.js?v=1.2.13', './js/store.js?v=1.2.13', './js/ui.js?v=1.2.13',
-  './js/views-shared.js?v=1.2.13', './js/views-today.js?v=1.2.13', './js/views-calendar.js?v=1.2.13', './js/views-ministry.js?v=1.2.13', './js/views-more.js?v=1.2.13', './js/app.js?v=1.2.13',
+  './', './index.html', './manifest.json?v=1.2.14', './css/style.css?v=1.2.14',
+  './js/data.js?v=1.2.14', './js/util.js?v=1.2.14', './js/lectionary.js?v=1.2.14', './js/torah-data.js?v=1.2.14', './js/torah.js?v=1.2.14', './js/google-calendar.js?v=1.2.14', './js/store.js?v=1.2.14', './js/ui.js?v=1.2.14',
+  './js/views-shared.js?v=1.2.14', './js/views-today.js?v=1.2.14', './js/views-calendar.js?v=1.2.14', './js/views-ministry.js?v=1.2.14', './js/views-more.js?v=1.2.14', './js/app.js?v=1.2.14',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.13', './icons/icon-512.png?v=1.2.13', './icons/icon-maskable-192.png?v=1.2.13', './icons/icon-maskable-512.png?v=1.2.13', './icons/apple-touch-icon.png?v=1.2.13'
+  './icons/icon-192.png?v=1.2.14', './icons/icon-512.png?v=1.2.14', './icons/icon-maskable-192.png?v=1.2.14', './icons/icon-maskable-512.png?v=1.2.14', './icons/apple-touch-icon.png?v=1.2.14'
 ];
 
 self.addEventListener('install', (e) => {

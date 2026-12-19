@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.13';
+const APP_VERSION = '1.2.14';
 
 const App = {
   tab: 'today',
@@ -107,7 +107,7 @@ const QuickInput = {
     const preview = () => {
       const items = QuickParser.parse(qi.value, base);
       qp.innerHTML = items.map(it => it.type === 'event'
-        ? `<div class="qp-item ev">📅 일정 · ${D.short(it.date)} ${it.start}~${it.end} · <b>${esc(it.title)}</b></div>`
+        ? `<div class="qp-item ev">일정 · ${D.short(it.date)} ${it.start}~${it.end} · <b>${esc(it.title)}</b></div>`
         : `<div class="qp-item tk">✓ 할 일 · ${it.date ? D.short(it.date) : '오늘'} · <b style="color:var(--${it.pri})">${it.pri}</b> ${esc(it.title)}</div>`).join('');
     };
     qi.addEventListener('input', preview);

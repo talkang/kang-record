@@ -82,7 +82,7 @@ const CalendarView = {
       const season = Calendar.season(k);
       const evs = Store.eventsOn(k); const tasks = Store.tasksOn(k).filter(t => !['cancelled', 'forwarded'].includes(t.status));
       const items = [
-        ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}"><i>${e.allDay ? '종일' : e.start}</i>${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}${e.google ? ' <em>📅</em>' : ''}</span>`),
+        ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}"><i>${e.allDay ? '종일' : e.start}</i>${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}</span>`),
         ...(evs.length > 4 ? [`<span class="wr-more">일정 +${evs.length - 4}</span>`] : []),
         ...tasks.slice(0, 3).map(t => `<span class="wr-task ${t.status === 'done' ? 'done' : ''}"><b style="color:var(--${t.pri})">${t.pri}</b> ${esc(t.title)}</span>`),
         ...(tasks.length > 3 ? [`<span class="wr-more">할 일 +${tasks.length - 3}</span>`] : [])

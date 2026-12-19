@@ -278,7 +278,7 @@ const TodayView = {
 
       <div class="today-bottom">
         <section class="card ev-card">
-          <div class="section-head"><h3>오늘 일정</h3><span class="hint">${events.length ? events.length + '개' : '없음'}${gcnt ? (events.length ? ' · ' : '') + '📅' + gcnt : ''}</span></div>
+          <div class="section-head"><h3>오늘 일정</h3><span class="hint">${events.length ? events.length + '개' : '없음'}${gcnt ? (events.length ? ' · ' : '') + '구글 ' + gcnt : ''}</span></div>
           <div class="ev-list">${eventListHTML(events)}</div>
           <button type="button" class="btn sm add-btn" data-act="new-event">＋ 일정</button>
         </section>
