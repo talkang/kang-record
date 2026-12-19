@@ -5,11 +5,11 @@
 const Routine = {
   items: ROUTINE_ITEMS,
   on(k, key) {
-    const r = Store.routine(k);
+    const r = Store.routinePeek(k);
     return key === 'sleep' ? (r.sleep || 0) > 0 : !!r[key];
   },
   done(k) { return ROUTINE_ITEMS.reduce((a, it) => a + (this.on(k, it.key) ? 1 : 0), 0); },
-  hours(k) { return Store.routine(k).sleep || 0; },
+  hours(k) { return Store.routinePeek(k).sleep || 0; },
   fmt(h) { return (Math.round(h * 2) / 2).toFixed(1); },
   toggle(k, key) {
     Store.change(() => {
@@ -21,7 +21,7 @@ const Routine = {
   stepSleep(k, delta) {
     Store.change(() => {
       const r = Store.routine(k); let v = r.sleep || 0;
-      if (delta > 0 && v <= 0) v = 7; else v = v + delta;
+      if (delta > 0 && v <= 0) v = 7; else v = v + delta * 0.5; // 0.5시간씩
       v = Math.max(0, Math.min(16, Math.round(v * 2) / 2));
       r.sleep = v;
     });
@@ -58,7 +58,8 @@ const RoutineWeek = {
         return `<td class="wk-cell ${on ? 'on' : 'off'}"><button type="button" data-act="wk-toggle" data-k="${d}" data-key="${it.key}" aria-label="${D.label(d)} ${it.label}">${on ? '✓' : '·'}</button></td>`;
       }).join('');
       const count = days.filter(d => Routine.on(d, it.key)).length;
-      const sum = it.key === 'sleep' ? `${(Math.round(days.reduce((a, d) => a + Routine.hours(d), 0) / 7 * 10) / 10).toFixed(1)}h` : `${count}/7`;
+      const slept = days.map(d => Routine.hours(d)).filter(h => h > 0);
+      const sum = it.key === 'sleep' ? (slept.length ? `${Routine.fmt(slept.reduce((a, h) => a + h, 0) / slept.length)}h` : '—') : `${count}/7`;
       return `<tr><th class="wk-item"><span class="wk-ic" style="--c:${it.color}">${it.icon}</span><span class="wk-label">${it.short || it.label}</span></th>${cells}<td class="wk-sum">${sum}</td></tr>`;
     }).join('');
     return `<div class="wk-nav">

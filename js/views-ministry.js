@@ -95,13 +95,24 @@ const MeetingsView = {
   },
   linkedTask(d) { return d.taskId ? Store.s.tasks.find(x => x.id === d.taskId) : null; },
 
-  render(root) {
-    const s = Store.s; const all = s.meetings || [];
+  listHTML() {
+    const all = Store.s.meetings || [];
     let list = [...all].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     if (this.q) {
       const q = this.q.toLowerCase();
       list = list.filter(m => [m.title, m.kind, m.attendees, m.agenda, m.minutes, ...(m.decisions || []).map(d => d.text + ' ' + (d.who || ''))].join(' ').toLowerCase().includes(q));
     }
+    return list.map(x => {
+      const left = (x.decisions || []).filter(d => !this.decDone(d)).length;
+      return `<button type="button" class="meeting-row ${x.id === this.sel ? 'sel' : ''}" data-act="m-pick" data-id="${x.id}">
+        <span class="grow"><b>${esc(x.title || x.kind)}</b><span class="small muted block">${D.short(x.date)} ${(x.date || '').slice(0, 4)} · ${esc(x.kind)} · 결의 ${(x.decisions || []).length}</span></span>
+        ${left ? `<span class="pill gold">남음 ${left}</span>` : ((x.decisions || []).length ? '<span class="pill">완료</span>' : '')}
+      </button>`;
+    }).join('') || '<div class="empty small">회의록이 없습니다. ＋ 새 회의로 시작하세요.</div>';
+  },
+
+  render(root) {
+    const s = Store.s; const all = s.meetings || [];
     const m = all.find(x => x.id === this.sel);
     const openN = all.reduce((a, x) => a + (x.decisions || []).filter(d => !this.decDone(d)).length, 0);
 
@@ -109,15 +120,7 @@ const MeetingsView = {
       <section class="section card">
         <div class="section-head"><h3>회의록</h3><span class="hint">모두 ${all.length}회 · 남은 결의 ${openN}건</span><span class="spacer"></span><button type="button" class="btn sm dark" data-act="m-new">＋ 새 회의</button></div>
         <input type="text" id="mq" placeholder="회의·안건·결의 찾기" value="${esc(this.q)}" autocomplete="off">
-        <div class="meeting-list">
-          ${list.map(x => {
-            const left = (x.decisions || []).filter(d => !this.decDone(d)).length;
-            return `<button type="button" class="meeting-row ${x.id === this.sel ? 'sel' : ''}" data-act="m-pick" data-id="${x.id}">
-              <span class="grow"><b>${esc(x.title || x.kind)}</b><span class="small muted block">${D.short(x.date)} ${(x.date || '').slice(0, 4)} · ${esc(x.kind)} · 결의 ${(x.decisions || []).length}</span></span>
-              ${left ? `<span class="pill gold">남음 ${left}</span>` : ((x.decisions || []).length ? '<span class="pill">완료</span>' : '')}
-            </button>`;
-          }).join('') || '<div class="empty small">회의록이 없습니다. ＋ 새 회의로 시작하세요.</div>'}
-        </div>
+        <div class="meeting-list" id="mList">${this.listHTML()}</div>
       </section>
       ${m ? this.editorHTML(m) : '<div class="section card empty-card"><div class="empty small">회의를 고르거나 <b>＋ 새 회의</b>를 누르세요.<br>안건과 회의 내용을 적고, <b>결의 사항</b>마다 담당자와 기한을 정해 <b>＋ 할 일로</b> 보내면 그날 할 일이 되고, 그 할 일을 끝내면 결의도 끝난 것으로 표시됩니다.</div></div>'}`;
 
@@ -165,8 +168,9 @@ const MeetingsView = {
       const dt = $('#decText', root);
       dt && dt.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addDecision(root); } });
     }
+    // 찾기: 화면을 다시 그리지 않고 목록만 바꿔 한글 입력이 끊기지 않게
     const mq = $('#mq', root);
-    if (mq) mq.addEventListener('input', (e) => { this.q = e.target.value; App.refresh(); setTimeout(() => { const n = $('#mq'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 0); });
+    if (mq) mq.addEventListener('input', (e) => { this.q = e.target.value; const box = $('#mList', root); if (box) box.innerHTML = this.listHTML(); });
   },
 
   addDecision(root) {

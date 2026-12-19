@@ -101,6 +101,7 @@ const Store = (() => {
     ...state.events.filter(e => e.date === k)
   ].sort((a, b) => (a.allDay ? '00' : a.start || '99').localeCompare(b.allDay ? '00' : b.start || '99'));
   const record = (k) => state.records[k] || (state.records[k] = { gratitude: '' });
+  const routinePeek = (k) => state.routines[k] || {};
   const routine = (k) => {
     if (!state.routines[k]) state.routines[k] = {};
     const r = state.routines[k];
@@ -117,7 +118,7 @@ const Store = (() => {
   return {
     get s() { return state; }, KEY,
     load, save, change, onChange,
-    tasksOn, eventsOn, record, routine, nextOrder, addTask, newMandal, seed,
+    tasksOn, eventsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
     replaceAll(obj) { state = merge(blank(), obj); save(true); listeners.forEach(l => l()); }
   };
 })();
