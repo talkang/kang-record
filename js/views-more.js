@@ -56,7 +56,7 @@ const MoreView = {
     const lk = LedgerLock.isUnlocked();
 
     root.innerHTML = `<div class="page">
-      <section class="section card">
+      <section class="section card review-card">
         <div class="section-head"><h3>돌아보기</h3><span class="hint">주간·월간 완료율과 루틴 통계</span></div>
         <div class="stat-grid">
           <div class="stat"><b>${wks.pct}%</b><span>이번 주 할 일 완료</span><small>${wks.done}/${wks.tasks} · ${D.short(ws)}~${D.short(wTo)}</small></div>

@@ -45,7 +45,7 @@ const PrayerView = {
     root.innerHTML = `<div class="page prayer-page">
       <section class="section card today-prayer">
         <div class="section-head"><h3>오늘 기도할 제목</h3><span class="hint">기도 중인 제목에서 날마다 셋</span></div>
-        ${todayPick.length ? todayPick.map(p => `<div class="pick"><span class="pk-ic">🙏</span><span>${esc(p.title)}</span>${p.category ? `<span class="pill soft">${esc(p.category)}</span>` : ''}</div>`).join('')
+        ${todayPick.length ? todayPick.map(p => `<div class="pick"><span>${esc(p.title)}</span>${p.category ? `<span class="pill soft">${esc(p.category)}</span>` : ''}</div>`).join('')
           : '<div class="empty small">기도제목을 더해 보세요. 오늘 기도할 제목을 여기에 골라 드립니다.</div>'}
       </section>
 
@@ -106,7 +106,7 @@ const PrayerView = {
     UI.modal({
       title: on ? '응답 기록' : '응답 받았어요',
       body: `<div class="ans-sheet">
-        <div class="ans-prayer">🙏 ${esc(p.title)}</div>
+        <div class="ans-prayer">${esc(p.title)}</div>
         <label class="f" for="ansDate">응답 날짜</label>
         <input type="date" id="ansDate" value="${p.answered || D.today()}">
         <label class="f" for="ansText">응답 내용 <span class="muted small">— 어떻게 응답하셨는지 감사 메모</span></label>
@@ -190,12 +190,14 @@ const MeetingsView = {
     const openN = all.reduce((a, x) => a + (x.decisions || []).filter(d => !this.decDone(d)).length, 0);
 
     root.innerHTML = `
+      <div class="meeting-page">
       <section class="section card">
         <div class="section-head"><h3>회의록</h3><span class="hint">모두 ${all.length}회 · 남은 결의 ${openN}건</span><span class="spacer"></span><button type="button" class="btn sm dark" data-act="m-new">＋ 새 회의</button></div>
         <input type="text" id="mq" placeholder="회의·안건·결의 찾기" value="${esc(this.q)}" autocomplete="off">
         <div class="meeting-list" id="mList">${this.listHTML()}</div>
       </section>
-      ${m ? this.editorHTML(m) : '<div class="section card empty-card"><div class="empty small">회의를 고르거나 <b>＋ 새 회의</b>를 누르세요.<br>안건과 회의 내용을 적고, <b>결의 사항</b>마다 담당자와 기한을 정해 <b>＋ 할 일로</b> 보내면 그날 할 일이 되고, 그 할 일을 끝내면 결의도 끝난 것으로 표시됩니다.</div></div>'}`;
+      ${m ? this.editorHTML(m) : '<div class="section card empty-card"><div class="empty small">회의를 고르거나 <b>＋ 새 회의</b>를 누르세요.<br>안건과 회의 내용을 적고, <b>결의 사항</b>마다 담당자와 기한을 정해 <b>＋ 할 일로</b> 보내면 그날 할 일이 되고, 그 할 일을 끝내면 결의도 끝난 것으로 표시됩니다.</div></div>'}
+      </div>`;
 
     UI.delegate(root, 'click', '[data-act]', async (e, el) => {
       const a = el.dataset.act;
