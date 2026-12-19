@@ -145,9 +145,10 @@ const QuickInput = {
   }, 60000);
 
   // 서비스 워커 (오프라인 캐시) — sw.js는 HTTP 캐시를 거치지 않고 늘 새로 확인한다
+  // 새 버전이 준비되어도 화면을 자동으로 새로고침하지 않는다 (메인 화면에 들어온 뒤 스플래시가 다시 뜨는 것 방지) — 다음에 열 때 적용
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => { if (reg && reg.update) reg.update().catch(() => {}); }).catch((err) => console.warn('서비스 워커 등록 실패', err));
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch((err) => console.warn('서비스 워커 등록 실패', err));
     });
   }
 

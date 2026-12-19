@@ -3,7 +3,7 @@
 
 const VERSION = 'kang-haru-v1.2.9';
 // 같은 버전 번호(v1.2.9)로 자잘한 수정을 다시 올린 적이 있어 캐시 이름에 개정 번호를 붙인다 (옛 캐시와 확실히 갈라 새로 받게)
-const CACHE = VERSION + '-r3';
+const CACHE = VERSION + '-r4';
 const ASSETS = [
   './', './index.html', './manifest.json?v=1.2.9', './css/style.css?v=1.2.9',
   './js/data.js?v=1.2.9', './js/util.js?v=1.2.9', './js/lectionary.js?v=1.2.9', './js/torah-data.js?v=1.2.9', './js/torah.js?v=1.2.9', './js/google-calendar.js?v=1.2.9', './js/store.js?v=1.2.9', './js/ui.js?v=1.2.9',
@@ -32,11 +32,9 @@ self.addEventListener('activate', (e) => {
     const old = keys.filter((k) => k !== CACHE);
     await Promise.all(old.map((k) => caches.delete(k)));
     await self.clients.claim();
-    // 예전 버전 캐시가 있던 업데이트라면, 열려 있는 화면을 새 자산으로 한 번 새로 불러온다
-    if (old.length) {
-      const list = await self.clients.matchAll({ type: 'window' });
-      list.forEach((c) => { if (typeof c.navigate === 'function') c.navigate(c.url).catch(() => {}); });
-    }
+    // v1.2.9: 새 서비스 워커가 활성화될 때 열려 있는 화면을 자동으로 새로고침(navigate)하던 코드를 뺐다.
+    // 그 새로고침 때문에 메인 화면에 들어온 뒤 스플래시(아이콘+글씨)가 다시 짧게 떠 오르는 일이 생겼다.
+    // 새 버전은 다음에 앱을 열 때 자연스럽게 적용된다.
   })());
 });
 
