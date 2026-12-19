@@ -1,0 +1,255 @@
+// 강전도사의 하루 (모바일) - 여러 화면이 함께 쓰는 조각 (매일 체크·주간 보기·할 일·일정)
+'use strict';
+
+// ── 매일 체크 (5종: 움직이기·성경·기도·영양제·수면시간) ──
+const Routine = {
+  items: ROUTINE_ITEMS,
+  on(k, key) {
+    const r = Store.routine(k);
+    return key === 'sleep' ? (r.sleep || 0) > 0 : !!r[key];
+  },
+  done(k) { return ROUTINE_ITEMS.reduce((a, it) => a + (this.on(k, it.key) ? 1 : 0), 0); },
+  hours(k) { return Store.routine(k).sleep || 0; },
+  fmt(h) { return (Math.round(h * 2) / 2).toFixed(1); },
+  toggle(k, key) {
+    Store.change(() => {
+      const r = Store.routine(k);
+      if (key === 'sleep') r.sleep = (r.sleep || 0) > 0 ? 0 : 7;
+      else r[key] = !r[key];
+    });
+  },
+  stepSleep(k, delta) {
+    Store.change(() => {
+      const r = Store.routine(k); let v = r.sleep || 0;
+      if (delta > 0 && v <= 0) v = 7; else v = v + delta;
+      v = Math.max(0, Math.min(16, Math.round(v * 2) / 2));
+      r.sleep = v;
+    });
+  },
+  setSleep(k, h) {
+    const v = Math.max(0, Math.min(16, Math.round((+h || 0) * 2) / 2));
+    Store.change(() => { Store.routine(k).sleep = v; });
+  }
+};
+
+// ── 주간 루틴 체크표 (일~토 7일 × 5종) ──
+const RoutineWeek = {
+  ws: D.weekStart(D.today()),
+  reset(ws) { this.ws = D.weekStart(ws || D.today()); },
+  shift(n) { this.ws = D.add(this.ws, 7 * n); },
+  days(ws = this.ws) { return [...Array(7)].map((_, i) => D.add(ws, i)); },
+  rangeLabel(ws = this.ws) {
+    const a = D.parse(ws), b = D.parse(D.add(ws, 6));
+    return `${a.getMonth() + 1}/${a.getDate()}(일) ~ ${b.getMonth() + 1}/${b.getDate()}(토)`;
+  },
+  render(ws = this.ws) {
+    const days = this.days(ws); const today = D.today();
+    const head = days.map(d => {
+      const dd = D.parse(d); const w = dd.getDay();
+      return `<th class="wk-day ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${d === today ? 'today' : '' }"><button type="button" data-act="wk-day" data-k="${d}" title="${D.label(d)} 열기"><span class="wk-dow">${DOW[w]}</span><b>${dd.getDate()}</b></button></th>`;
+    }).join('');
+    const rows = ROUTINE_ITEMS.map(it => {
+      const cells = days.map(d => {
+        if (it.key === 'sleep') {
+          const h = Routine.hours(d);
+          return `<td class="wk-cell ${h > 0 ? 'on' : 'off'}"><button type="button" data-act="wk-sleep" data-k="${d}" title="${D.label(d)} 수면시간">${h > 0 ? Routine.fmt(h) : '·'}</button></td>`;
+        }
+        const on = Routine.on(d, it.key);
+        return `<td class="wk-cell ${on ? 'on' : 'off'}"><button type="button" data-act="wk-toggle" data-k="${d}" data-key="${it.key}" aria-label="${D.label(d)} ${it.label}">${on ? '✓' : '·'}</button></td>`;
+      }).join('');
+      const count = days.filter(d => Routine.on(d, it.key)).length;
+      const sum = it.key === 'sleep' ? `${(Math.round(days.reduce((a, d) => a + Routine.hours(d), 0) / 7 * 10) / 10).toFixed(1)}h` : `${count}/7`;
+      return `<tr><th class="wk-item"><span class="wk-ic" style="--c:${it.color}">${it.icon}</span><span class="wk-label">${it.short || it.label}</span></th>${cells}<td class="wk-sum">${sum}</td></tr>`;
+    }).join('');
+    return `<div class="wk-nav">
+        <button type="button" class="btn sm" data-act="wk-prev">‹ 지난주</button>
+        <div class="wk-range">${this.rangeLabel(ws)}<br><span class="muted small">${D.isoWeek(D.add(ws, 1))}주차</span></div>
+        <button type="button" class="btn sm" data-act="wk-next">다음주 ›</button>
+        <button type="button" class="btn sm ghost" data-act="wk-this">이번 주</button>
+      </div>
+      <div class="wk-wrap"><table class="wk-grid"><thead><tr><th class="wk-item wk-corner">종목</th>${head}<th class="wk-sum wk-corner">합계</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="wk-legend"><span><i class="lg on">✓</i> 했어요</span><span><i class="lg">·</i> 안 함</span><span>수면 칸은 시간(0.5시간 단위)</span></div>`;
+  },
+  // 주간 체크표 안의 버튼 처리 (어느 화면에서든 같이 씀)
+  bindActions(root, onDay) {
+    UI.delegate(root, 'click', '[data-act]', async (e, el) => {
+      const a = el.dataset.act;
+      if (a === 'wk-prev') { this.shift(-1); App.refresh(); }
+      else if (a === 'wk-next') { this.shift(1); App.refresh(); }
+      else if (a === 'wk-this') { this.reset(D.today()); App.refresh(); }
+      else if (a === 'wk-toggle') Routine.toggle(el.dataset.k, el.dataset.key);
+      else if (a === 'wk-sleep') {
+        const cur = Routine.hours(el.dataset.k);
+        const v = await UI.prompt(`${D.short(el.dataset.k)} 수면시간 (시간)`, cur > 0 ? String(cur) : '7', '예: 7.5', { type: 'number', min: 0, max: 16, step: 0.5 });
+        if (v !== null && v !== '') Routine.setSleep(el.dataset.k, parseFloat(v));
+      }
+      else if (a === 'wk-day') {
+        if (onDay) onDay(el.dataset.k);
+      }
+    });
+  }
+};
+
+// ── 할 일 ──
+const TaskUI = {
+  byId(id) { return Store.s.tasks.find(t => t.id === id); },
+  toggle(t) { Store.change(() => { t.status = t.status === 'done' ? 'todo' : 'done'; t.doneAt = Date.now(); }); },
+  forward(t, to) {
+    Store.change(() => {
+      t.status = 'forwarded';
+      Store.addTask({ date: to, pri: t.pri, title: t.title, note: t.note, from: t.id });
+    });
+    UI.toast(`${D.short(to)}로 옮겼습니다`);
+  },
+  menu(t) {
+    const isDone = t.status === 'done';
+    UI.sheet(`${t.title ? esc(t.title) : '할 일'}`, [
+      { label: isDone ? '↺ 할 일로 되돌리기' : '✓ 했어요 (완료)', onClick: () => Store.change(() => { t.status = isDone ? 'todo' : 'done'; t.doneAt = Date.now(); }) },
+      { label: '• 진행 중으로', onClick: () => Store.change(() => { t.status = 'doing'; }) },
+      { label: '🗓 다른 날로 옮기기', onClick: async () => { const d = await UI.prompt('어느 날로 옮길까요?', t.date || D.today(), 'YYYY-MM-DD', { type: 'date' }); if (d) Store.change(() => { t.date = d; t.order = Store.nextOrder(d, t.pri); if (t.status === 'forwarded') t.status = 'todo'; }); } },
+      { label: '→ 내일로 미루기', onClick: () => { TaskUI.forward(t, D.add(t.date || D.today(), 1)); } },
+      { label: '✎ 고치기', onClick: () => TaskUI.edit(t) },
+      '-',
+      { label: '🗑 지우기', cls: 'danger', onClick: async () => { if (await UI.confirm(`“${esc(t.title)}” 할 일을 지울까요?`, '지우기')) Store.change(s => { s.tasks = s.tasks.filter(x => x.id !== t.id); }); } }
+    ]);
+  },
+  edit(t) {
+    UI.modal({
+      title: '할 일 고치기',
+      body: UI.form([
+        { key: 'title', label: '할 일', value: t.title },
+        { key: 'pri', label: '우선순위', type: 'select', options: [['A', 'A · 반드시'], ['B', 'B · 해야 함'], ['C', 'C · 하면 좋음']], value: t.pri },
+        { key: 'date', label: '날짜 (비우면 날짜 없음)', type: 'date', value: t.date || '' },
+        { key: 'note', label: '메모', type: 'textarea', rows: 2, value: t.note || '' }
+      ]),
+      actions: [{ label: '취소' }, {
+        label: '저장', cls: 'dark', onClick: (el) => {
+          const f = UI.readForm(el);
+          if (!f.title) { UI.toast('할 일을 적어 주세요'); return false; }
+          Store.change(() => {
+            const moved = f.pri !== t.pri || (f.date || null) !== t.date;
+            Object.assign(t, { title: f.title, pri: f.pri, date: f.date || null, note: f.note });
+            if (moved && t.date) t.order = Store.nextOrder(t.date, t.pri);
+          });
+        }
+      }]
+    });
+  },
+  add(k, title, pri) {
+    title = (title || '').trim(); if (!title) return null;
+    const m = title.match(/^([ABCabc])\s+(.+)$/); if (m) { pri = m[1].toUpperCase(); title = m[2].trim(); }
+    let t;
+    Store.change(() => { t = Store.addTask({ date: k, pri: pri || 'B', title }); });
+    return t;
+  },
+  bringLeftovers(k) {
+    const left = Store.s.tasks.filter(t => t.date && t.date < k && t.date >= D.add(k, -14) && ['todo', 'doing'].includes(t.status));
+    if (!left.length) { UI.toast('가져올 지난날 할 일이 없습니다'); return; }
+    Store.change(() => left.forEach(t => {
+      t.status = 'forwarded';
+      Store.addTask({ date: k, pri: t.pri, title: t.title, note: t.note, from: t.id });
+    }));
+    UI.toast(`${left.length}개를 ${D.short(k)}로 가져왔습니다`);
+  },
+  row(t, idx) {
+    const st = t.status;
+    return `<div class="task ${st}" data-id="${t.id}">
+      <button type="button" class="task-box" data-act="t-toggle" aria-label="완료 표시">${st === 'done' ? '✓' : st === 'doing' ? '•' : st === 'cancelled' ? '✕' : ''}</button>
+      <span class="code ${t.pri}">${t.pri}${idx}</span>
+      <button type="button" class="task-title" data-act="t-edit"><span>${esc(t.title)}</span>${t.note ? `<small>${esc(t.note.split('\n')[0])}</small>` : ''}</button>
+      <button type="button" class="icon-btn" data-act="t-menu" aria-label="할 일 메뉴">⋯</button>
+    </div>`;
+  }
+};
+
+// ── 일정 ──
+function findEvent(id) {
+  return Store.s.events.find(x => x.id === id) || (typeof GoogleCalendar !== 'undefined' ? GoogleCalendar.all.find(x => x.id === id) : null);
+}
+
+function evSourceChip(e) {
+  return e.google ? '<span class="src-chip google">📅 구글</span>' : '';
+}
+
+function openEventDetail(e) {
+  const when = e.allDay ? `${D.label(e.date)} · 종일` : `${D.label(e.date)} · ${e.start}${e.end ? ' ~ ' + e.end : ''}`;
+  const desc = (e.note || '').trim();
+  UI.modal({
+    title: esc(e.title),
+    body: `<div class="ev-detail">
+      <div class="ev-when">🗓 ${when}</div>
+      ${e.place ? `<div class="ev-place">📍 ${esc(e.place)}</div>` : ''}
+      <div class="row" style="margin:8px 0"><span class="src-chip google">📅 구글 캘린더</span><span class="small muted">기본으로 들어 있는 구글 캘린더 일정</span></div>
+      ${desc ? `<div class="ev-desc">${esc(desc).replace(/\n/g, '<br>')}</div>` : ''}
+      <p class="small muted" style="margin-top:10px">구글 캘린더에서 가져온 일정이라 여기서는 고칠 수 없습니다. 바꾸려면 구글 캘린더에서 고쳐 주세요.</p>
+    </div>`
+  });
+}
+
+function openEventDialog(e, isNew = !e.id) {
+  if (e.readonly) { openEventDetail(e); return; }
+  UI.modal({
+    title: isNew ? '새 일정' : '일정 고치기',
+    body: UI.form([
+      { key: 'title', label: '제목', value: e.title || '' },
+      { key: 'date', label: '날짜', type: 'date', value: e.date || D.today() },
+      { key: 'start', label: '시작', type: 'time', value: e.start || '' },
+      { key: 'end', label: '끝', type: 'time', value: e.end || '' },
+      { key: 'allDay', label: '', type: 'checkbox', text: '종일 일정', value: !!e.allDay },
+      { key: 'place', label: '장소', value: e.place || '' },
+      { key: 'repeat', label: '반복', type: 'select', options: [['', '반복 안 함'], ['weekly', '매주'], ['monthly', '매월'], ['yearly', '매년']], value: e.repeat || '' },
+      { key: 'note', label: '메모', type: 'textarea', value: e.note || '', rows: 2 }
+    ]),
+    actions: [
+      ...(isNew ? [] : [{ label: '지우기', cls: 'danger', onClick: async () => { if (await UI.confirm('이 일정을 지울까요?' + (e.repeatId ? '<br>(반복 일정 전체가 지워집니다)' : ''), '지우기')) Store.change(s => { s.events = s.events.filter(x => x.id !== e.id && (!e.repeatId || x.repeatId !== e.repeatId)); }); } }]),
+      { label: '취소' },
+      {
+        label: '저장', cls: 'dark', onClick: (el) => {
+          const f = UI.readForm(el);
+          if (!f.title) { UI.toast('제목을 적어 주세요'); return false; }
+          if (!f.date) { UI.toast('날짜를 정해 주세요'); return false; }
+          Store.change(s => {
+            const base = { title: f.title, start: f.allDay ? null : (f.start || null), end: f.allDay ? null : (f.end || null), allDay: f.allDay, place: f.place, note: f.note };
+            if (isNew) {
+              if (f.repeat) {
+                const rid = uid(); let k = f.date;
+                for (let i = 0; i < (f.repeat === 'weekly' ? 104 : f.repeat === 'monthly' ? 24 : 5); i++) {
+                  s.events.push({ id: uid(), ...base, date: k, repeat: f.repeat, repeatId: rid });
+                  const d = D.parse(k); if (f.repeat === 'weekly') d.setDate(d.getDate() + 7); else if (f.repeat === 'monthly') d.setMonth(d.getMonth() + 1); else d.setFullYear(d.getFullYear() + 1); k = D.key(d);
+                }
+              } else s.events.push({ id: uid(), ...base, date: f.date });
+            } else {
+              const ev = s.events.find(x => x.id === e.id); if (ev) Object.assign(ev, base, { date: f.date });
+            }
+          });
+          UI.toast(isNew ? '일정을 넣었습니다' : '일정을 고쳤습니다');
+        }
+      }]
+  });
+}
+
+// 일정 한 줄 (오늘·달력 선택 날짜 목록에서 같이 씀)
+function eventRowHTML(e) {
+  const label = e.allDay ? '종일' : `${e.start || ''}${e.end ? '–' + e.end : ''}`;
+  return `<button type="button" class="ev-row ${e.google ? 'g' : ''}" data-act="ev-open" data-id="${esc(e.id)}">
+    <span class="ev-time">${label}</span>
+    <span class="ev-title">${esc(e.title)}</span>
+    ${evSourceChip(e)}
+  </button>`;
+}
+
+// 일정 목록 (종일 먼저, 시간 순)
+function eventListHTML(events) {
+  if (!events.length) return '<div class="empty small">일정이 없습니다.</div>';
+  const allday = events.filter(e => e.allDay);
+  const timed = events.filter(e => !e.allDay);
+  return (allday.length ? `<div class="allday-row">${allday.map(e => `<button type="button" class="allday-chip ${e.google ? 'g' : ''}" data-act="ev-open" data-id="${esc(e.id)}">${e.google ? '📅 ' : ''}${esc(e.title)}</button>`).join('')}</div>` : '')
+    + timed.map(eventRowHTML).join('');
+}
+
+// 이벤트 id로 열기 (읽기 전용 구글 일정은 상세만)
+function handleEventOpen(id) {
+  const ev = findEvent(id);
+  if (!ev) return;
+  if (ev.readonly) openEventDetail(ev); else openEventDialog(ev, false);
+}

@@ -1,0 +1,446 @@
+// 강전도사의 하루 (모바일) - 사역·계획 (기도 · 회의록 · 만다라트)
+'use strict';
+
+const PRAYER_CATS = ['개인', '가정', '교회', '성도', '선교', '나라·민족'];
+
+// ── 기도 노트 ──
+const PrayerView = {
+  tab: 'open',
+  render(root) {
+    const s = Store.s;
+    const open = s.prayers.filter(p => !p.answered);
+    const done = s.prayers.filter(p => p.answered);
+    const list = this.tab === 'open' ? open : done;
+    const todayPick = open.length ? [...open].sort((a, b) => hashStr(a.id + D.today()) - hashStr(b.id + D.today())).slice(0, 3) : [];
+    root.innerHTML = `
+      <section class="section card today-prayer">
+        <div class="section-head"><h3>오늘 기도할 제목</h3><span class="hint">기도 중인 제목에서 날마다 셋</span></div>
+        ${todayPick.length ? todayPick.map(p => `<div class="pick"><span class="pk-ic">🙏</span><span>${esc(p.title)}</span>${p.category ? `<span class="pill soft">${esc(p.category)}</span>` : ''}</div>`).join('')
+          : '<div class="empty small">기도제목을 더해 보세요. 오늘 기도할 제목을 여기에 골라 드립니다.</div>'}
+      </section>
+
+      <section class="section card">
+        <div class="section-head"><h3>기도 노트</h3><span class="hint">기도 중 ${open.length} · 응답 ${done.length}</span><span class="spacer"></span><button type="button" class="btn sm dark" data-act="p-add">＋ 기도제목</button></div>
+        <div class="chip-row">
+          <button type="button" class="chip ${this.tab === 'open' ? 'on' : ''}" data-act="p-tab" data-t="open">기도 중 ${open.length}</button>
+          <button type="button" class="chip ${this.tab === 'done' ? 'on' : ''}" data-act="p-tab" data-t="done">응답 받음 ${done.length}</button>
+        </div>
+        ${PRAYER_CATS.map(c => {
+          const items = list.filter(p => (p.category || '개인') === c);
+          if (!items.length) return '';
+          return `<div class="prayer-cat"><div class="pc-head"><b>${c}</b><span class="hint">${items.length}</span></div>
+            ${items.map(p => `<div class="prayer-item ${p.answered ? 'answered' : ''}" data-id="${p.id}">
+              <div class="pi-main">
+                <div class="pi-title">${esc(p.title)}</div>
+                <div class="small muted">${D.short(p.created)} ${p.created.slice(0, 4)}부터${p.answered ? ` · <b style="color:var(--accent)">✓ ${D.short(p.answered)} 응답</b> (${D.diff(p.answered, p.created)}일)` : ` · ${D.diff(D.today(), p.created)}일째`}</div>
+                ${p.answer ? `<div class="pi-answer">✨ ${esc(p.answer)}</div>` : ''}
+              </div>
+              <div class="pi-actions">
+                ${p.answered ? '' : '<button type="button" class="btn sm accent" data-act="p-answer">응답 받았어요</button>'}
+                <button type="button" class="icon-btn" data-act="p-edit" aria-label="고치기">✎</button>
+              </div>
+            </div>`).join('')}
+          </div>`;
+        }).join('') || '<div class="empty small">기도제목이 없습니다. ＋ 기도제목으로 더해 보세요.</div>'}
+      </section>`;
+
+    UI.delegate(root, 'click', '[data-act]', async (e, el) => {
+      const a = el.dataset.act;
+      if (a === 'p-tab') { this.tab = el.dataset.t; App.refresh(); }
+      else if (a === 'p-add') this.edit();
+      else if (a === 'p-edit') { const p = s.prayers.find(x => x.id === el.closest('[data-id]').dataset.id); p && this.edit(p); }
+      else if (a === 'p-answer') {
+        const p = s.prayers.find(x => x.id === el.closest('[data-id]').dataset.id); if (!p) return;
+        const ans = await UI.prompt('어떻게 응답하셨나요? (감사 기록)', '', '응답 받은 내용을 적어 두세요', { multiline: true });
+        if (ans !== null) Store.change(() => { p.answered = D.today(); p.answer = ans; });
+      }
+    });
+  },
+  edit(p) {
+    const isNew = !p;
+    p = p || { id: uid(), title: '', category: '개인', created: D.today(), answered: '', answer: '' };
+    UI.modal({
+      title: isNew ? '새 기도제목' : '기도제목 고치기',
+      body: UI.form([
+        { key: 'title', label: '기도제목', type: 'textarea', rows: 3, value: p.title },
+        { key: 'category', label: '분류', type: 'select', options: PRAYER_CATS, value: p.category || '개인' },
+        { key: 'created', label: '시작한 날', type: 'date', value: p.created || D.today() }
+      ]),
+      actions: [
+        ...(isNew ? [] : [{ label: '지우기', cls: 'danger', onClick: async () => { if (await UI.confirm(`“${esc(p.title)}” 기도제목을 지울까요?`, '지우기')) Store.change(s => { s.prayers = s.prayers.filter(x => x.id !== p.id); }); } }]),
+        { label: '취소' },
+        {
+          label: '저장', cls: 'dark', onClick: (el) => {
+            const f = UI.readForm(el);
+            if (!f.title) { UI.toast('기도제목을 적어 주세요'); return false; }
+            Store.change(s => {
+              Object.assign(p, { title: f.title, category: f.category, created: f.created || D.today() });
+              if (isNew) s.prayers.push(p);
+            });
+          }
+        }]
+    });
+  }
+};
+
+// ── 회의록 ──
+const MEETING_KINDS = ['당회', '제직회', '공동의회', '교역자 회의', '부서 회의', '노회·총회', '기타'];
+
+const MeetingsView = {
+  sel: null, q: '',
+  decDone(d) {
+    if (d.done) return true;
+    const t = d.taskId && Store.s.tasks.find(x => x.id === d.taskId);
+    return !!(t && t.status === 'done');
+  },
+  linkedTask(d) { return d.taskId ? Store.s.tasks.find(x => x.id === d.taskId) : null; },
+
+  render(root) {
+    const s = Store.s; const all = s.meetings || [];
+    let list = [...all].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    if (this.q) {
+      const q = this.q.toLowerCase();
+      list = list.filter(m => [m.title, m.kind, m.attendees, m.agenda, m.minutes, ...(m.decisions || []).map(d => d.text + ' ' + (d.who || ''))].join(' ').toLowerCase().includes(q));
+    }
+    const m = all.find(x => x.id === this.sel);
+    const openN = all.reduce((a, x) => a + (x.decisions || []).filter(d => !this.decDone(d)).length, 0);
+
+    root.innerHTML = `
+      <section class="section card">
+        <div class="section-head"><h3>회의록</h3><span class="hint">모두 ${all.length}회 · 남은 결의 ${openN}건</span><span class="spacer"></span><button type="button" class="btn sm dark" data-act="m-new">＋ 새 회의</button></div>
+        <input type="text" id="mq" placeholder="회의·안건·결의 찾기" value="${esc(this.q)}" autocomplete="off">
+        <div class="meeting-list">
+          ${list.map(x => {
+            const left = (x.decisions || []).filter(d => !this.decDone(d)).length;
+            return `<button type="button" class="meeting-row ${x.id === this.sel ? 'sel' : ''}" data-act="m-pick" data-id="${x.id}">
+              <span class="grow"><b>${esc(x.title || x.kind)}</b><span class="small muted block">${D.short(x.date)} ${(x.date || '').slice(0, 4)} · ${esc(x.kind)} · 결의 ${(x.decisions || []).length}</span></span>
+              ${left ? `<span class="pill gold">남음 ${left}</span>` : ((x.decisions || []).length ? '<span class="pill">완료</span>' : '')}
+            </button>`;
+          }).join('') || '<div class="empty small">회의록이 없습니다. ＋ 새 회의로 시작하세요.</div>'}
+        </div>
+      </section>
+      ${m ? this.editorHTML(m) : '<div class="section card empty-card"><div class="empty small">회의를 고르거나 <b>＋ 새 회의</b>를 누르세요.<br>안건과 회의 내용을 적고, <b>결의 사항</b>마다 담당자와 기한을 정해 <b>＋ 할 일로</b> 보내면 그날 할 일이 되고, 그 할 일을 끝내면 결의도 끝난 것으로 표시됩니다.</div></div>'}`;
+
+    UI.delegate(root, 'click', '[data-act]', async (e, el) => {
+      const a = el.dataset.act;
+      const dec = m && el.dataset.did ? (m.decisions || []).find(d => d.id === el.dataset.did) : null;
+      if (a === 'm-new') {
+        const x = { id: uid(), date: D.today(), kind: '당회', title: '', attendees: '', agenda: '', minutes: '', decisions: [] };
+        Store.change(st => st.meetings.push(x)); this.sel = x.id; App.refresh();
+      }
+      else if (a === 'm-pick') { this.sel = el.dataset.id; App.refresh(); setTimeout(() => { const ed = $('.meeting-editor'); ed && ed.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
+      else if (a === 'm-del') {
+        if (await UI.confirm(`“${esc(m.title || m.kind + ' 회의록')}”을(를) 지울까요?`, '지우기')) { Store.change(st => { st.meetings = st.meetings.filter(x => x !== m); }); this.sel = null; App.refresh(); }
+      }
+      else if (a === 'dec-add') { this.addDecision(root); }
+      else if (a === 'dec-done' && dec) {
+        Store.change(() => {
+          const now = !this.decDone(dec);
+          dec.done = now;
+          const t = this.linkedTask(dec);
+          if (t) t.status = now ? 'done' : 'todo';
+        });
+      }
+      else if (a === 'dec-task' && dec) {
+        const t = this.linkedTask(dec);
+        if (t) { App.go('today', t.date || D.today()); return; }
+        let nt;
+        Store.change(() => {
+          nt = Store.addTask({ date: dec.due || D.today(), pri: 'B', title: `[${m.kind} 결의] ${dec.text}${dec.who ? ' (' + dec.who + ')' : ''}` });
+          dec.taskId = nt.id;
+        });
+        UI.toast(`${D.short(dec.due || D.today())} 할 일로 보냈습니다`);
+      }
+      else if (a === 'dec-del' && dec) Store.change(() => { m.decisions = (m.decisions || []).filter(d => d !== dec); });
+    });
+
+    // 글자 입력은 화면을 다시 그리지 않고 바로 저장
+    if (m) {
+      root.addEventListener('input', (e) => {
+        const f = e.target.dataset.f;
+        if (f) { m[f] = e.target.value; Store.save(); return; }
+        const df = e.target.dataset.df;
+        if (df) { const d = (m.decisions || []).find(x => x.id === e.target.closest('[data-did]').dataset.did); if (d) { d[df] = e.target.value; Store.save(); } }
+      });
+      const dt = $('#decText', root);
+      dt && dt.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addDecision(root); } });
+    }
+    const mq = $('#mq', root);
+    if (mq) mq.addEventListener('input', (e) => { this.q = e.target.value; App.refresh(); setTimeout(() => { const n = $('#mq'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 0); });
+  },
+
+  addDecision(root) {
+    const m = Store.s.meetings.find(x => x.id === this.sel); if (!m) return;
+    const t = $('#decText', root); const text = t ? t.value.trim() : '';
+    if (!text) { UI.toast('결의 내용을 적어 주세요'); t && t.focus(); return; }
+    const who = ($('#decWho', root) || {}).value.trim();
+    const due = ($('#decDue', root) || {}).value || '';
+    Store.change(() => {
+      m.decisions = m.decisions || [];
+      m.decisions.push({ id: uid(), text, who, due, done: false, taskId: null });
+    });
+    setTimeout(() => { const n = $('#decText'); n && n.focus(); }, 30);
+  },
+
+  editorHTML(m) {
+    const decs = m.decisions || [];
+    return `<section class="section card meeting-editor">
+      <div class="m-row">
+        <input type="date" data-f="date" value="${esc(m.date || D.today())}" aria-label="회의 날짜">
+        <select data-f="kind" aria-label="회의 종류">${MEETING_KINDS.map(k => `<option ${k === m.kind ? 'selected' : ''}>${k}</option>`).join('')}</select>
+        <span class="spacer"></span>
+        <button type="button" class="icon-btn danger" data-act="m-del" title="회의록 지우기">🗑</button>
+      </div>
+      <input type="text" class="m-title" data-f="title" value="${esc(m.title || '')}" placeholder="회의 이름 (예: 12월 정기 당회)" autocomplete="off">
+      <label class="f">참석</label>
+      <input type="text" data-f="attendees" value="${esc(m.attendees || '')}" placeholder="예: 담임목사, 김장로, 이장로 (5명 중 4명)" autocomplete="off">
+      <label class="f">안건</label>
+      <textarea data-f="agenda" rows="3" placeholder="1. 성탄 행사 계획&#10;2. 내년 예산">${esc(m.agenda || '')}</textarea>
+      <label class="f">회의 내용</label>
+      <textarea data-f="minutes" rows="4" placeholder="나눈 이야기를 적어 두세요">${esc(m.minutes || '')}</textarea>
+
+      <div class="section-head" style="margin-top:14px"><h3>결의 사항</h3><span class="hint">담당자·기한을 정해 ‘할 일로’</span><span class="spacer"></span><span class="pill ${decs.some(d => !this.decDone(d)) ? 'gold' : ''}">남음 ${decs.filter(d => !this.decDone(d)).length}</span></div>
+      <div class="dec-list">
+        ${decs.map(d => {
+          const done = this.decDone(d); const t = this.linkedTask(d);
+          return `<div class="dec-card ${done ? 'done' : ''}" data-did="${d.id}">
+            <div class="dec-top">
+              <button type="button" class="dec-check ${done ? 'on' : ''}" data-act="dec-done" data-did="${d.id}" aria-label="끝남 표시">${done ? '✓' : ''}</button>
+              <input type="text" class="dec-text" data-df="text" value="${esc(d.text || '')}" placeholder="결의 내용" autocomplete="off">
+              <button type="button" class="icon-btn" data-act="dec-del" data-did="${d.id}" aria-label="결의 지우기">✕</button>
+            </div>
+            <div class="dec-bottom">
+              <input type="text" data-df="who" value="${esc(d.who || '')}" placeholder="담당자" autocomplete="off">
+              <input type="date" data-df="due" value="${esc(d.due || '')}" aria-label="기한">
+              <button type="button" class="btn sm ${t ? '' : 'accent'}" data-act="dec-task" data-did="${d.id}">${t ? (t.status === 'done' ? '✓ 할 일 완료' : '↗ 할 일 보기') : '＋ 할 일로'}</button>
+            </div>
+          </div>`;
+        }).join('') || '<div class="empty small">아직 결의 사항이 없습니다.</div>'}
+      </div>
+      <div class="dec-add">
+        <input type="text" id="decText" placeholder="결의 내용을 적고 Enter" autocomplete="off">
+        <div class="dec-add-row">
+          <input type="text" id="decWho" placeholder="담당자" autocomplete="off">
+          <input type="date" id="decDue" aria-label="기한">
+          <button type="button" class="btn sm dark" data-act="dec-add">＋ 더하기</button>
+        </div>
+      </div>
+    </section>`;
+  }
+};
+
+// ── 만다라트 (9×9 미니맵 + 선택한 3×3 확대) ──
+const MandalView = {
+  cur: null, block: 4, sel: null, lastTap: 0, lpFired: false,
+  POS: [0, 1, 2, 3, 5, 6, 7, 8],
+  COLORS: ['#c0392b', '#d68910', '#b7950b', '#2e7d4f', '#17a589', '#2471a3', '#7d3c98', '#a04000'],
+  ORDER: [4, 0, 1, 2, 3, 5, 6, 7, 8],
+
+  current() {
+    const s = Store.s;
+    if (!s.mandals.length) s.mandals.push(Store.newMandal(`${new Date().getFullYear()} 핵심 목표`));
+    const m = s.mandals.find(x => x.id === this.cur) || s.mandals[0];
+    this.cur = m.id; return m;
+  },
+  subIndex(block) { return this.POS.indexOf(block); },
+  color(block) { return block === 4 ? 'var(--accent)' : this.COLORS[this.POS.indexOf(block)]; },
+  // 칸 하나의 자료: { kind: 'core'|'sub'|'item', obj, key, text, done }
+  cell(block, c) {
+    const m = this.current();
+    if (block === 4) {
+      if (c === 4) return { kind: 'core', obj: m, key: 'center', text: m.center || '', done: false };
+      const si = this.POS.indexOf(c); const sb = m.subs[si];
+      return { kind: 'sub', obj: sb, key: 'title', text: sb.title || '', done: false, si };
+    }
+    const si = this.POS.indexOf(block); const sb = m.subs[si];
+    if (c === 4) return { kind: 'sub', obj: sb, key: 'title', text: sb.title || '', done: false, si };
+    const ii = this.POS.indexOf(c); const it = sb.items[ii];
+    return { kind: 'item', obj: it, key: 'text', text: it.text || '', done: !!it.done, si, ii };
+  },
+  kindLabel(kind) { return kind === 'core' ? '핵심 목표' : kind === 'sub' ? '세부 목표' : '실천 항목'; },
+
+  render(root) {
+    const s = Store.s; const m = this.current();
+    const block = (this.block >= 0 && this.block <= 8) ? this.block : 4;
+    const sel = this.sel && this.sel.block === block ? this.sel : null;
+    const total = m.subs.reduce((a, sb) => a + sb.items.filter(i => i.text).length, 0);
+    const done = m.subs.reduce((a, sb) => a + sb.items.filter(i => i.text && i.done).length, 0);
+    const si = this.subIndex(block);
+    const color = this.color(block);
+    const zoomTitle = block === 4 ? (m.center || '핵심 목표') : (m.subs[si].title || `세부 목표 ${si + 1}`);
+
+    // 9×9 미니맵: 3×3 블록 아홉 개, 각 블록 안에 3×3 칸
+    const mmap = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(b => {
+      let cells = '';
+      for (let c = 0; c < 9; c++) {
+        const info = this.cell(b, c);
+        const cls = ['mm-cell', info.text ? 'filled' : 'empty', info.kind, info.done ? 'done' : '', (sel && b === block && c === sel.cell) ? 'cur' : ''].join(' ');
+        cells += `<span class="${cls}"></span>`;
+      }
+      return `<button type="button" class="mm-block ${b === block ? 'sel' : ''}" data-act="md-block" data-b="${b}" style="--c:${this.color(b)}" aria-label="${b === 4 ? '가운데 블록' : '세부 목표 ' + (this.POS.indexOf(b) + 1)} 확대 보기">${cells}</button>`;
+    }).join('');
+
+    // 확대한 3×3
+    let zoom = '';
+    for (let c = 0; c < 9; c++) {
+      const info = this.cell(block, c);
+      const isSel = sel && sel.cell === c;
+      const cls = ['zcell', info.kind, info.done ? 'done' : '', isSel ? 'sel' : '', c === 4 ? 'center' : ''].join(' ');
+      const empty = !info.text;
+      zoom += `<button type="button" class="${cls}" data-act="md-cell" data-b="${block}" data-c="${c}">
+        <span class="zc-kind">${info.kind === 'item' ? '' : this.kindLabel(info.kind)}</span>
+        <span class="zc-text">${empty ? (info.kind === 'item' ? '＋' : this.kindLabel(info.kind)) : esc(info.text)}</span>
+        ${info.kind === 'item' && info.done ? '<span class="zc-done">✓</span>' : ''}
+      </button>`;
+    }
+
+    const selInfo = sel ? this.cell(block, sel.cell) : null;
+    const actBar = selInfo ? `<div class="ma">
+        <div class="ma-label"><span class="pill ${selInfo.done ? 'gold' : 'soft'}">${this.kindLabel(selInfo.kind)}</span> <b>${selInfo.text ? esc(selInfo.text) : '빈 칸'}</b></div>
+        <div class="ma-btns">
+          <button type="button" class="btn sm dark" data-act="md-edit">✏️ 적기</button>
+          ${selInfo.kind === 'item' ? `<button type="button" class="btn sm accent" data-act="md-done">${selInfo.done ? '↺ 완료 취소' : '✓ 완료'}</button>` : ''}
+          ${selInfo.text ? '<button type="button" class="btn sm" data-act="md-today">📌 오늘 할 일로</button>' : ''}
+          ${selInfo.text ? '<button type="button" class="btn sm danger" data-act="md-clear">비우기</button>' : ''}
+        </div>
+      </div>` : '<div class="ma-hint small muted">칸을 누르면 고르고, 같은 칸을 두 번 누르면 완료 · 길게 누르면 메뉴가 열립니다.</div>';
+
+    root.innerHTML = `<section class="section card mandal-card">
+      <div class="section-head">
+        <h3>만다라트</h3><span class="hint">실천 ${done}/${total}</span><span class="spacer"></span>
+        <select id="msel" aria-label="만다라트 고르기">${s.mandals.map(x => `<option value="${x.id}" ${x.id === m.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+        <button type="button" class="btn sm" data-act="md-new" title="새 만다라트">＋</button>
+        <button type="button" class="icon-btn" data-act="md-menu" aria-label="만다라트 메뉴">⋯</button>
+      </div>
+      <div class="routine-bar"><i style="width:${total ? done / total * 100 : 0}%"></i></div>
+
+      <div class="mmap-wrap">
+        <div class="mini-title"><b>전체 9×9 미니맵</b><span class="small muted">블록을 누르면 아래 3×3이 그 영역으로 바뀝니다</span></div>
+        <div class="mmap">${mmap}</div>
+      </div>
+
+      <div class="zoom-head">
+        <button type="button" class="btn sm icon" data-act="md-prevb" aria-label="이전 블록">‹</button>
+        <div class="zoom-title"><span class="small muted">${block === 4 ? '가운데 블록' : '세부 목표 ' + (si + 1)} · 3×3 확대</span><b style="color:${color}">${esc(zoomTitle)}</b></div>
+        <button type="button" class="btn sm icon" data-act="md-nextb" aria-label="다음 블록">›</button>
+      </div>
+      <div class="zoom-grid" style="--c:${color}">${zoom}</div>
+      ${actBar}
+    </section>`;
+
+    this.bind(root);
+  },
+
+  bind(root) {
+    const m = this.current();
+    $('#msel', root).onchange = (e) => { this.cur = e.target.value; this.sel = null; App.refresh(); };
+
+    UI.delegate(root, 'click', '[data-act]', async (e, el) => {
+      const a = el.dataset.act;
+      if (a === 'md-block') { this.block = +el.dataset.b; this.sel = null; this.lastTap = 0; App.refresh(); }
+      else if (a === 'md-prevb') { const i = this.ORDER.indexOf(this.block); this.block = this.ORDER[(i + this.ORDER.length - 1) % this.ORDER.length]; this.sel = null; App.refresh(); }
+      else if (a === 'md-nextb') { const i = this.ORDER.indexOf(this.block); this.block = this.ORDER[(i + 1) % this.ORDER.length]; this.sel = null; App.refresh(); }
+      else if (a === 'md-cell') {
+        if (this.lpFired) { this.lpFired = false; return; }
+        const b = +el.dataset.b, c = +el.dataset.c;
+        const wasSel = this.sel && this.sel.block === b && this.sel.cell === c;
+        const now = Date.now();
+        if (wasSel && now - (this.lastTap || 0) < 480) {
+          this.lastTap = 0;
+          const info = this.cell(b, c);
+          if (info.kind === 'item' && info.text) { this.toggleDone(b, c); return; }
+        }
+        this.lastTap = now; this.sel = { block: b, cell: c }; App.refresh();
+      }
+      else if (a === 'md-edit') this.editSel();
+      else if (a === 'md-done') { if (this.sel) this.toggleDone(this.sel.block, this.sel.cell); }
+      else if (a === 'md-today') this.sendToday();
+      else if (a === 'md-clear') this.clearSel();
+      else if (a === 'md-new') {
+        const n = await UI.prompt('새 만다라트 이름', `${new Date().getFullYear()} `, '예: 2027 핵심 목표');
+        if (n) { const x = Store.newMandal(n); Store.change(s => s.mandals.push(x)); this.cur = x.id; this.block = 4; this.sel = null; App.refresh(); }
+      }
+      else if (a === 'md-menu') {
+        UI.sheet(esc(m.name), [
+          { label: '✏️ 이름 바꾸기', onClick: async () => { const n = await UI.prompt('만다라트 이름 바꾸기', m.name); if (n) Store.change(() => { m.name = n; }); } },
+          { label: '🗑 이 만다라트 지우기', cls: 'danger', onClick: async () => { if (await UI.confirm(`“${esc(m.name)}” 만다라트를 지울까요?`, '지우기')) { Store.change(s => { s.mandals = s.mandals.filter(x => x.id !== m.id); }); this.cur = null; this.sel = null; App.refresh(); } } }
+        ]);
+      }
+    });
+
+    // 길게 누르기 → 동작 시트
+    let lpTimer = null;
+    const clearLp = () => { clearTimeout(lpTimer); lpTimer = null; };
+    root.addEventListener('pointerdown', (e) => {
+      const el = e.target.closest('.zcell'); if (!el) return;
+      const b = +el.dataset.b, c = +el.dataset.c;
+      clearLp();
+      lpTimer = setTimeout(() => {
+        lpTimer = null; this.lpFired = true; this.sel = { block: b, cell: c }; App.refresh();
+        setTimeout(() => this.actionSheet(), 50);
+      }, 550);
+    });
+    root.addEventListener('pointerup', clearLp);
+    root.addEventListener('pointercancel', clearLp);
+    root.addEventListener('pointerleave', clearLp);
+    root.addEventListener('pointermove', (e) => { if (lpTimer && (e.movementX || e.movementY)) clearLp(); });
+  },
+
+  toggleDone(block, c) {
+    const info = this.cell(block, c); if (info.kind !== 'item' || !info.text) return;
+    Store.change(() => { info.obj.done = !info.obj.done; });
+  },
+  editSel() {
+    if (!this.sel) return;
+    const info = this.cell(this.sel.block, this.sel.cell);
+    const titles = { core: '핵심 목표 적기', sub: '세부 목표 적기', item: '실천 항목 적기' };
+    UI.prompt(titles[info.kind], info.text, info.kind === 'item' ? '예: 아침 산책 30분' : '예: 건강', { multiline: true }).then(v => {
+      if (v === null) return;
+      Store.change(() => { info.obj[info.key] = v.trim(); if (info.kind === 'item' && !v.trim()) info.obj.done = false; });
+      if (info.kind === 'item' && v.trim()) UI.toast('적었습니다');
+    });
+  },
+  sendToday() {
+    if (!this.sel) return;
+    const info = this.cell(this.sel.block, this.sel.cell); if (!info.text) return;
+    Store.change(() => { Store.addTask({ date: D.today(), pri: 'B', title: info.text }); });
+    UI.toast(`오늘 할 일에 넣었습니다: ${info.text.length > 16 ? info.text.slice(0, 16) + '…' : info.text}`);
+  },
+  clearSel() {
+    if (!this.sel) return;
+    const info = this.cell(this.sel.block, this.sel.cell); if (!info.text) return;
+    UI.confirm(`“${esc(info.text)}” 칸을 비울까요?`, '비우기').then(ok => {
+      if (!ok) return;
+      Store.change(() => { info.obj[info.key] = ''; if (info.kind === 'item') info.obj.done = false; });
+    });
+  },
+  actionSheet() {
+    if (!this.sel) return;
+    const info = this.cell(this.sel.block, this.sel.cell);
+    UI.sheet(info.text ? esc(info.text) : this.kindLabel(info.kind) + ' (빈 칸)', [
+      { label: '✏️ 적기', onClick: () => this.editSel() },
+      info.kind === 'item' && info.text ? { label: info.done ? '↺ 완료 취소' : '✓ 완료 표시', onClick: () => this.toggleDone(this.sel.block, this.sel.cell) } : null,
+      info.text ? { label: '📌 오늘 할 일로 보내기', onClick: () => this.sendToday() } : null,
+      info.text ? { label: '🗑 비우기', cls: 'danger', onClick: () => this.clearSel() } : null
+    ]);
+  }
+};
+
+// ── 사역·계획 (상단 세그먼트: 기도 · 회의록 · 만다라트) ──
+const MinistryView = {
+  segs: [['prayer', '🙏 기도'], ['meetings', '📝 회의록'], ['mandal', '🎯 만다라트']],
+  render(root) {
+    const seg = App.ministrySeg || 'prayer';
+    root.innerHTML = `<div class="page">
+      <div class="seg" role="tablist" aria-label="사역·계획">
+        ${this.segs.map(([k, label]) => `<button type="button" class="seg-btn ${seg === k ? 'on' : ''}" data-act="min-seg" data-s="${k}">${label}</button>`).join('')}
+      </div>
+      <div id="segBody"></div>
+    </div>`;
+    UI.delegate(root, 'click', '[data-act="min-seg"]', (e, el) => { App.ministrySeg = el.dataset.s; App.refresh(); });
+    const body = $('#segBody', root);
+    if (seg === 'prayer') PrayerView.render(body);
+    else if (seg === 'meetings') MeetingsView.render(body);
+    else MandalView.render(body);
+  }
+};

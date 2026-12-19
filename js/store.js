@@ -1,0 +1,123 @@
+// 하람 플래너 (모바일) - 자료 저장소 (localStorage 자동 저장)
+'use strict';
+
+const Store = (() => {
+  const KEY = 'kang-record-v1';
+
+  const blank = () => ({
+    version: 1,
+    settings: {
+      bg: '아이보리', dark: false,
+      churchName: '한신교회', ownerName: ''
+    },
+    tasks: [],        // { id, date(YYYY-MM-DD|null), pri(A|B|C), title, status(todo|done|doing|cancelled|forwarded), order, note }
+    events: [],       // { id, date, start, end, allDay, title, place, repeat, repeatId, note }
+    records: {},      // 'YYYY-MM-DD': { gratitude: '' }
+    routines: {},     // 'YYYY-MM-DD': { move, bible, prayer, vitamin, sleep(시간, 0=미체크) }
+    prayers: [],      // { id, title, category, created, answered, answer }
+    meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
+    mandals: [],      // { id, name, center, subs: [{ title, items: [{ text, done }] }] }
+    meta: {}
+  });
+
+  let state = blank();
+  const listeners = [];
+  let saveTimer = null;
+
+  function merge(base, saved) {
+    for (const k of Object.keys(saved || {})) {
+      if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) && saved[k] && typeof saved[k] === 'object' && !Array.isArray(saved[k])) merge(base[k], saved[k]);
+      else base[k] = saved[k];
+    }
+    return base;
+  }
+
+  function newMandal(name) {
+    return { id: uid(), name, center: '', subs: [...Array(8)].map(() => ({ title: '', items: [...Array(8)].map(() => ({ text: '', done: false })) })) };
+  }
+
+  function seed() {
+    const t = D.today();
+    state.tasks = [
+      { id: uid(), date: t, pri: 'A', order: 1, title: '주일 예배 주보 원고 마무리', status: 'todo' },
+      { id: uid(), date: t, pri: 'B', order: 1, title: '교역자 회의 자료 정리', status: 'todo' },
+      { id: uid(), date: t, pri: 'C', order: 1, title: '서재 책 정리', status: 'todo' }
+    ];
+    state.prayers = [
+      { id: uid(), title: '담임목사님과 교역자들의 건강과 사역', category: '교회', created: t, answered: '', answer: '' },
+      { id: uid(), title: '주일 예배에 함께하는 성도들의 마음', category: '교회', created: t, answered: '', answer: '' },
+      { id: uid(), title: '가정의 평안과 감사', category: '가정', created: t, answered: '', answer: '' }
+    ];
+    const m = newMandal('2026 핵심 목표');
+    m.center = '2026 핵심 목표';
+    const subs = [
+      ['말씀·기도', ['매일 성경 읽기', '새벽 기도', '주일 성경공부 준비', '기도 노트 쓰기', 'QT 나눔', '', '', '']],
+      ['건강', ['아침 산책 30분', '물 2L 마시기', '영양제 챙겨 먹기', '11시 전에 자기', '주 3회 운동', '', '', '']],
+      ['가정', ['주말 함께 식사', '부모님께 전화', '감사 표현하기', '', '', '', '', '']],
+      ['사역', ['주보 원고 목요일 마감', '성서일과 묵상', '교역자 회의 준비', '새가족 인사', '', '', '', '']],
+      ['공부', ['월 1권 읽기', '묵상 노트 정리', '', '', '', '', '', '']],
+      ['관계', ['한 달에 한 번 만남', '문자로 안부 전하기', '', '', '', '', '', '']],
+      ['재정', ['가계부 쓰기', '저축 10%', '', '', '', '', '', '']],
+      ['쉼', ['주 1회 쉼의 날', '취미 시간 갖기', '', '', '', '', '', '']]
+    ];
+    subs.forEach(([title, items], i) => {
+      m.subs[i].title = title;
+      items.forEach((text, j) => { m.subs[i].items[j].text = text; });
+    });
+    m.subs[0].items[0].done = true;
+    m.subs[1].items[2].done = true;
+    m.subs[3].items[0].done = true;
+    state.mandals = [m];
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) state = merge(blank(), JSON.parse(raw)); else { seed(); save(true); }
+    } catch (e) { console.warn('불러오기 실패', e); }
+    if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
+  }
+
+  function save(immediate) {
+    clearTimeout(saveTimer);
+    const run = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); setStatus('저장됨 ' + new Date().toTimeString().slice(0, 5)); }
+      catch (e) { setStatus('저장 실패'); console.warn(e); }
+    };
+    if (immediate) return run();
+    setStatus('저장 중…');
+    saveTimer = setTimeout(run, 400);
+  }
+  function setStatus(t) { const el = $('#saveStatus'); if (el) el.textContent = t; }
+
+  function change(fn) { fn(state); save(); listeners.forEach(l => l()); }
+  const onChange = (l) => listeners.push(l);
+
+  // ── 자주 쓰는 조회 ──
+  const tasksOn = (k) => state.tasks.filter(t => t.date === k).sort((a, b) => a.pri.localeCompare(b.pri) || (a.order || 0) - (b.order || 0));
+  // 그날 일정: 구글 캘린더(기본 내장, 읽기 전용) + 내가 적은 일정
+  const eventsOn = (k) => [
+    ...(typeof GoogleCalendar !== 'undefined' ? GoogleCalendar.on(k) : []),
+    ...state.events.filter(e => e.date === k)
+  ].sort((a, b) => (a.allDay ? '00' : a.start || '99').localeCompare(b.allDay ? '00' : b.start || '99'));
+  const record = (k) => state.records[k] || (state.records[k] = { gratitude: '' });
+  const routine = (k) => {
+    if (!state.routines[k]) state.routines[k] = {};
+    const r = state.routines[k];
+    if (typeof r.sleep !== 'number') r.sleep = 0;
+    return r;
+  };
+  const nextOrder = (date, pri) => Math.max(0, ...state.tasks.filter(t => t.date === date && t.pri === pri).map(t => t.order || 0)) + 1;
+  function addTask(o) {
+    const t = { id: uid(), status: 'todo', pri: 'B', title: '', created: Date.now(), ...o };
+    t.order = t.order || nextOrder(t.date, t.pri);
+    state.tasks.push(t); return t;
+  }
+
+  return {
+    get s() { return state; }, KEY,
+    load, save, change, onChange,
+    tasksOn, eventsOn, record, routine, nextOrder, addTask, newMandal, seed,
+    replaceAll(obj) { state = merge(blank(), obj); save(true); listeners.forEach(l => l()); }
+  };
+})();

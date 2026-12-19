@@ -1,0 +1,193 @@
+// 강전도사의 하루 (모바일) - 더보기 (돌아보기 · 테마 · 데이터 백업/복원 · .ics · 기본 정보)
+'use strict';
+
+function buildICS(events) {
+  const f = (d, t) => d.replace(/-/g, '') + (t ? 'T' + t.replace(':', '') + '00' : '');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Gang-Jeondosa-ui-Haru//KO', 'CALSCALE:GREGORIAN'];
+  events.forEach(e => {
+    lines.push('BEGIN:VEVENT', `UID:${e.id}@kang-haru`, `DTSTAMP:${stamp}`,
+      e.allDay ? `DTSTART;VALUE=DATE:${f(e.date)}` : `DTSTART:${f(e.date, e.start || '00:00')}`,
+      ...(e.end && !e.allDay ? [`DTEND:${f(e.date, e.end)}`] : []),
+      `SUMMARY:${(e.title || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n')}`,
+      ...(e.place ? [`LOCATION:${e.place}`] : []),
+      ...(e.note ? [`DESCRIPTION:${(e.note || '').replace(/\n/g, '\\n')}`] : []),
+      'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+
+const MoreView = {
+  month: null,
+
+  stats(from, to) {
+    const days = []; let k = from;
+    while (k <= to) { days.push(k); k = D.add(k, 1); }
+    const tasks = Store.s.tasks.filter(t => t.date >= from && t.date <= to && !['forwarded', 'cancelled'].includes(t.status));
+    const done = tasks.filter(t => t.status === 'done').length;
+    const per = ROUTINE_ITEMS.map(it => ({ it, n: days.filter(d => Routine.on(d, it.key)).length }));
+    const sleepDays = days.filter(d => Routine.hours(d) > 0);
+    const sleepAvg = sleepDays.length ? sleepDays.reduce((a, d) => a + Routine.hours(d), 0) / sleepDays.length : 0;
+    return { days: days.length, tasks: tasks.length, done, pct: tasks.length ? Math.round(done / tasks.length * 100) : 0, per, sleepAvg, sleepDays: sleepDays.length };
+  },
+
+  render(root) {
+    const s = Store.s; const today = D.today();
+    const mk = this.month || today.slice(0, 7);
+    const [y, m] = mk.split('-').map(Number);
+    const mStart = `${mk}-01`; const mEnd = `${mk}-${pad(D.daysInMonth(y, m))}`;
+    const thisMonth = today.slice(0, 7);
+    const monthTo = mk === thisMonth ? today : (mk < thisMonth ? mEnd : null);
+    const monthDays = monthTo ? D.diff(monthTo, mStart) + 1 : 0; // 이번 달은 오늘까지
+    const ms = monthTo ? this.stats(mStart, monthTo) : null;
+    const ws = D.weekStart(today), wTo = D.add(ws, 6);
+    const wks = this.stats(ws, wTo);
+    const nGoogle = (typeof GOOGLE_CALENDAR_RAW !== 'undefined') ? GOOGLE_CALENDAR_RAW.length : 0;
+
+    root.innerHTML = `<div class="page">
+      <section class="section card">
+        <div class="section-head"><h3>돌아보기</h3><span class="hint">주간·월간 완료율과 루틴 통계</span></div>
+        <div class="stat-grid">
+          <div class="stat"><b>${wks.pct}%</b><span>이번 주 할 일 완료</span><small>${wks.done}/${wks.tasks} · ${D.short(ws)}~${D.short(wTo)}</small></div>
+          <div class="stat"><b>${ms ? ms.pct + '%' : '—'}</b><span>이 달 할 일 완료</span><small>${ms ? `${ms.done}/${ms.tasks} · ${monthDays}일` : '아직 오지 않은 달'}</small></div>
+        </div>
+
+        <div class="m-nav">
+          <button type="button" class="btn sm" data-act="more-mprev">‹ 이전 달</button>
+          <b>${y}년 ${m}월 루틴</b>
+          <button type="button" class="btn sm" data-act="more-mnext">다음 달 ›</button>
+        </div>
+        ${ms ? `<div class="rstat">
+          ${ROUTINE_ITEMS.map(it => {
+            if (it.key === 'sleep') {
+              return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${it.label}</span>
+                <span class="rs-bar"><i style="width:${monthDays ? Math.min(100, ms.sleepDays / monthDays * 100) : 0};background:${it.color}"></i></span>
+                <b>평균 ${ms.sleepAvg ? Routine.fmt(ms.sleepAvg) + '시간' : '—'}</b><small>${ms.sleepDays}일 기록</small></div>`;
+            }
+            const p = ms.per.find(x => x.it.key === it.key);
+            return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${it.label}</span>
+              <span class="rs-bar"><i style="width:${monthDays ? p.n / monthDays * 100 : 0};background:${it.color}"></i></span>
+              <b>${p.n}/${monthDays}일</b><small>${monthDays ? Math.round(p.n / monthDays * 100) : 0}%</small></div>`;
+          }).join('')}
+        </div>` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
+        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.map(x => `${x.it.label} ${x.n}/7`).join(' · ')}<br>이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}</div>
+      </section>
+
+      <section class="section card">
+        <div class="section-head"><h3>테마</h3><span class="hint">밝게/어둡게 · 종이색</span></div>
+        <div class="seg small">
+          <button type="button" class="seg-btn ${!s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="0">☀ 밝게</button>
+          <button type="button" class="seg-btn ${s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="1">🌙 어둡게</button>
+        </div>
+        <div class="swatches">
+          ${Object.entries(BG_THEMES).map(([name, th]) => `<button type="button" class="swatch ${s.settings.bg === name ? 'on' : ''}" data-act="theme-bg" data-bg="${name}"><i style="background:${th.paper};border-color:${th.frame};box-shadow:inset 0 0 0 3px ${th.soft}"></i><span>${name}</span></button>`).join('')}
+        </div>
+      </section>
+
+      <section class="section card">
+        <div class="section-head"><h3>데이터 백업 · 복원</h3><span class="hint">이 기기의 브라우저에만 저장</span></div>
+        <div class="btn-grid">
+          <button type="button" class="btn" data-act="export-json">⬇ JSON 내보내기</button>
+          <button type="button" class="btn" data-act="import-json">⬆ JSON 불러오기</button>
+          <button type="button" class="btn" data-act="import-ics">📅 .ics 일정 가져오기</button>
+          <button type="button" class="btn" data-act="export-ics">📤 .ics 일정 내보내기</button>
+        </div>
+        <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도·회의록·만다라트·매일 체크가 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
+      </section>
+
+      <section class="section card">
+        <div class="section-head"><h3>기본 정보</h3></div>
+        <label class="f">교회 이름</label>
+        <input type="text" id="setChurch" value="${esc(s.settings.churchName || '')}" placeholder="예: 한신교회" autocomplete="off">
+        <label class="f">내 이름</label>
+        <input type="text" id="setOwner" value="${esc(s.settings.ownerName || '')}" placeholder="예: 강전도사" autocomplete="off">
+      </section>
+
+      <section class="section card about">
+        <div class="about-row"><img src="icons/icon-192.png" alt=""><div><b>강전도사의 하루</b><div class="small muted">모바일 PWA · v1.0.0 · 오프라인 사용 가능</div></div></div>
+        <div class="small muted" style="line-height:1.8;margin-top:8px">
+          · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2027-03-31, 개인·교회 공용)<br>
+          · 기장 2027년 성서일과 · 교회력 절기 · 대한민국 공휴일/음력<br>
+          · 모든 자료는 이 기기의 브라우저(localStorage)에만 저장되고 어디로도 보내지 않습니다.
+        </div>
+      </section>
+    </div>`;
+
+    this.bind(root);
+  },
+
+  bind(root) {
+    UI.delegate(root, 'click', '[data-act]', async (e, el) => {
+      const a = el.dataset.act;
+      if (a === 'more-mprev') { this.shiftMonth(-1); }
+      else if (a === 'more-mnext') { this.shiftMonth(1); }
+      else if (a === 'theme-dark') { Store.change(st => { st.settings.dark = el.dataset.v === '1'; }); App.applyTheme(); }
+      else if (a === 'theme-bg') { Store.change(st => { st.settings.bg = el.dataset.bg; }); App.applyTheme(); }
+      else if (a === 'export-json') this.exportJSON();
+      else if (a === 'import-json') this.importJSON();
+      else if (a === 'import-ics') this.importICS();
+      else if (a === 'export-ics') this.exportICS();
+    });
+
+    const church = $('#setChurch', root);
+    church && church.addEventListener('input', (e) => { Store.s.settings.churchName = e.target.value; Store.save(); });
+    const owner = $('#setOwner', root);
+    owner && owner.addEventListener('input', (e) => { Store.s.settings.ownerName = e.target.value; Store.save(); });
+  },
+
+  shiftMonth(dir) {
+    const mk = this.month || D.today().slice(0, 7);
+    const [y, m] = mk.split('-').map(Number);
+    const d = new Date(y, m - 1 + dir, 1);
+    this.month = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+    App.refresh();
+  },
+
+  exportJSON() {
+    const name = `강전도사의-하루-백업-${D.today()}.json`;
+    UI.download(name, JSON.stringify(Store.s, null, 1), 'application/json');
+    UI.toast('JSON 백업 파일을 내려받았습니다');
+  },
+
+  async importJSON() {
+    const txt = await UI.pickFile('.json,application/json'); if (!txt) return;
+    try {
+      const obj = JSON.parse(txt);
+      if (!obj || !obj.settings || !Array.isArray(obj.tasks)) throw new Error('강전도사의 하루 백업 파일이 아닙니다.');
+      const ok = await UI.confirm(`이 백업으로 되돌릴까요?<br>할 일 ${obj.tasks.length}개 · 일정 ${(obj.events || []).length}개 · 기도 ${(obj.prayers || []).length}개 · 회의 ${(obj.meetings || []).length}개<br><b>지금 자료가 이 백업으로 바뀝니다.</b>`, '되돌리기');
+      if (!ok) return;
+      Store.replaceAll(obj); App.applyTheme(); App.refresh();
+      UI.toast('백업으로 되돌렸습니다');
+    } catch (err) {
+      UI.modal({ title: '불러오지 못했습니다', body: `<p>${esc(err.message)}</p>` });
+    }
+  },
+
+  async importICS() {
+    const txt = await UI.pickFile('.ics,.ical,text/calendar'); if (!txt) return;
+    let evs;
+    try { evs = parseICS(txt, 'ICS 파일'); } catch (err) { UI.modal({ title: '일정을 읽지 못했습니다', body: esc(err.message) }); return; }
+    if (!evs.length) { UI.toast('가져올 일정을 찾지 못했습니다'); return; }
+    const ok = await UI.confirm(`일정 <b>${evs.length}개</b>를 가져올까요?<br>이미 가져온 일정은 건너뜁니다.`, '가져오기');
+    if (!ok) return;
+    let added = 0;
+    Store.change(st => evs.forEach(e => {
+      if (st.events.some(x => x.importId === e.id)) return;
+      st.events.push({
+        id: uid(), importId: e.id, date: e.date, start: e.start || null, end: e.end || null, allDay: !!e.allDay,
+        title: e.title || '(제목 없음)', place: e.place || '', note: ''
+      });
+      added++;
+    }));
+    UI.toast(`일정 ${added}개를 가져왔습니다`);
+  },
+
+  exportICS() {
+    const mine = Store.s.events;
+    if (!mine.length) { UI.toast('내보낼 내 일정이 없습니다'); return; }
+    const name = `강전도사의-하루-일정-${D.today()}.ics`;
+    UI.download(name, buildICS(mine), 'text/calendar');
+    UI.toast(`내 일정 ${mine.length}개를 .ics로 내보냈습니다`);
+  }
+};

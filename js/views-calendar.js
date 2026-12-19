@@ -1,0 +1,187 @@
+// 강전도사의 하루 (모바일) - 달력 화면 (월간·주간 + 선택한 날 일정/할 일 + 주간 루틴)
+'use strict';
+
+const CalendarView = {
+  selectDate(k) {
+    App.calSel = k;
+    if (App.calMode === 'month') App.calDate = D.monthStart(k);
+    RoutineWeek.reset(D.weekStart(k));
+    App.refresh();
+  },
+  setMode(m) {
+    App.calMode = m;
+    App.calDate = m === 'month' ? D.monthStart(App.calSel) : D.weekStart(App.calSel);
+    RoutineWeek.reset(D.weekStart(App.calSel));
+    App.refresh();
+  },
+  shiftMonth(dir) {
+    const d = D.parse(D.monthStart(App.calDate));
+    App.calDate = D.key(new Date(d.getFullYear(), d.getMonth() + dir, 1));
+    App.refresh();
+  },
+  shiftWeek(dir) {
+    App.calDate = D.add(D.weekStart(App.calDate || App.calSel), 7 * dir);
+    App.refresh();
+  },
+  shortChurch(list) {
+    return list.map(x => x.replace(/\s*\(.*?\)\s*/g, '').replace('대림절 ', '대림 ').replace('성령강림후 ', '성령후 ').replace('성령강림', '성령').replace('첫째주일', '1주').replace('둘째주일', '2주').replace('셋째주일', '3주').replace('넷째주일', '4주').replace('다섯째주일', '5주').replace('주일', ''));
+  },
+
+  monthHTML(anchor, sel) {
+    const d0 = D.parse(anchor); const y = d0.getFullYear(), m = d0.getMonth() + 1;
+    const first = `${y}-${pad(m)}-01`; const start = D.add(first, -D.dow(first));
+    const today = D.today();
+    const cells = [...Array(42)].map((_, i) => D.add(start, i));
+    const weeks = cells[35].slice(5, 7) === pad(m) ? 6 : 5;
+    const evCount = (k) => Store.eventsOn(k).length;
+    const taskCount = (k) => Store.tasksOn(k).filter(t => !['cancelled', 'forwarded'].includes(t.status)).length;
+
+    return `<div class="cal-head">
+        <button type="button" class="btn sm icon" data-act="cal-prev" aria-label="이전 달">‹</button>
+        <div class="cal-title">${y}년 ${m}월</div>
+        <button type="button" class="btn sm icon" data-act="cal-next" aria-label="다음 달">›</button>
+        <button type="button" class="btn sm" data-act="cal-today">오늘</button>
+      </div>
+      <div class="month-grid">
+        ${DOW.map((d, i) => `<div class="mg-head ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('')}
+        ${cells.slice(0, weeks * 7).map(c => {
+          const dd = D.parse(c); const w = dd.getDay();
+          const hol = Calendar.holidays(c);
+          const ch = Calendar.church(c).filter(x => !hol.includes(x));
+          const lun = Lunar.of(c);
+          const lunTxt = lun && (lun.d === 1 || lun.d === 15) ? `${lun.m}.${lun.d}` : '';
+          const season = Calendar.season(c);
+          const evs = evCount(c), tks = taskCount(c);
+          const dots = [
+            ...Store.eventsOn(c).slice(0, 3).map(e => `<i class="d ${e.google ? 'g' : 'u'}"></i>`),
+            evs > 3 ? `<i class="d more">+</i>` : '',
+            tks ? `<i class="d t"></i>` : ''
+          ].join('');
+          return `<button type="button" class="mcell ${c.slice(5, 7) !== pad(m) ? 'out' : ''} ${c === sel ? 'sel' : ''} ${c === today ? 'today' : ''} ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${hol.length ? 'hol' : ''}"
+            data-act="cal-sel" data-k="${c}" title="${D.label(c)} · ${Calendar.season(c)}${hol.length ? ' · ' + esc(hol.join(', ')) : ''}${ch.length ? ' · ' + esc(ch.join(', ')) : ''}">
+            <span class="mc-top"><span class="dn">${dd.getDate()}</span><i class="sdot" style="background:${SEASON_COLORS[season] || '#2e7d4f'}"></i></span>
+            ${lunTxt ? `<span class="lun">${lunTxt}</span>` : ''}
+            ${hol.length ? `<span class="hn">${esc(hol[0])}</span>` : ''}
+            ${ch.length ? `<span class="cn">✝ ${esc(this.shortChurch(ch)[0])}</span>` : ''}
+            <span class="mdots">${dots}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="cal-legend small muted"><span><i class="sdot" style="background:#5b3f8c"></i> 절기색</span><span><i class="d g"></i> 구글 일정</span><span><i class="d u"></i> 내 일정</span><span><i class="d t"></i> 할 일</span><span>✝ 교회력 · 음력 1·15일</span></div>`;
+  },
+
+  weekHTML(anchor, sel) {
+    const ws = D.weekStart(anchor || sel);
+    const days = [...Array(7)].map((_, i) => D.add(ws, i));
+    const today = D.today();
+    const end = D.parse(days[6]);
+    const rows = days.map(k => {
+      const dd = D.parse(k); const w = dd.getDay();
+      const hol = Calendar.holidays(k);
+      const ch = Calendar.church(k).filter(x => !hol.includes(x));
+      const season = Calendar.season(k);
+      const evs = Store.eventsOn(k); const tasks = Store.tasksOn(k).filter(t => !['cancelled', 'forwarded'].includes(t.status));
+      const items = [
+        ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}"><i>${e.allDay ? '종일' : e.start}</i>${esc(e.title)}${e.google ? ' <em>📅</em>' : ''}</span>`),
+        ...(evs.length > 4 ? [`<span class="wr-more">일정 +${evs.length - 4}</span>`] : []),
+        ...tasks.slice(0, 3).map(t => `<span class="wr-task ${t.status === 'done' ? 'done' : ''}"><b style="color:var(--${t.pri})">${t.pri}</b> ${esc(t.title)}</span>`),
+        ...(tasks.length > 3 ? [`<span class="wr-more">할 일 +${tasks.length - 3}</span>`] : [])
+      ].join('');
+      return `<button type="button" class="wrow ${k === sel ? 'sel' : ''} ${k === today ? 'today' : ''} ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${hol.length ? 'hol' : ''}" data-act="cal-sel" data-k="${k}">
+        <span class="wr-date"><b>${dd.getDate()}</b><span>${DOW[w]}</span></span>
+        <span class="wr-body">
+          <span class="wr-meta"><i class="sdot" style="background:${SEASON_COLORS[season] || '#2e7d4f'}"></i>${Calendar.season(k)}${hol.length ? ` · <b class="hn">${esc(hol[0])}</b>` : ''}${ch.length ? ` · <b class="cn">✝ ${esc(ch[0])}</b>` : ''}${k === today ? ' · <b class="today-tag">오늘</b>' : ''}</span>
+          ${items || '<span class="wr-empty">일정 없음</span>'}
+        </span>
+      </button>`;
+    }).join('');
+    return `<div class="cal-head">
+        <button type="button" class="btn sm icon" data-act="cal-prev" aria-label="이전 주">‹</button>
+        <div class="cal-title">${D.parse(ws).getMonth() + 1}/${D.parse(ws).getDate()} ~ ${end.getMonth() + 1}/${end.getDate()} <span class="muted small">${D.isoWeek(D.add(ws, 1))}주차</span></div>
+        <button type="button" class="btn sm icon" data-act="cal-next" aria-label="다음 주">›</button>
+        <button type="button" class="btn sm" data-act="cal-today">이번 주</button>
+      </div>
+      <div class="week-list">${rows}</div>`;
+  },
+
+  render(root) {
+    const mode = App.calMode; const sel = App.calSel; const anchor = App.calDate;
+    const today = D.today();
+    const hol = Calendar.holidays(sel);
+    const ch = Calendar.church(sel).filter(x => !hol.includes(x));
+    const season = Calendar.season(sel);
+    const events = Store.eventsOn(sel);
+    const tasks = Store.tasksOn(sel);
+    const counters = { A: 0, B: 0, C: 0 };
+    const lx = Lectionary.on(sel);
+
+    root.innerHTML = `<div class="page">
+      <div class="seg" role="tablist" aria-label="달력 보기">
+        <button type="button" class="seg-btn ${mode === 'month' ? 'on' : ''}" data-act="cal-mode" data-m="month">월간</button>
+        <button type="button" class="seg-btn ${mode === 'week' ? 'on' : ''}" data-act="cal-mode" data-m="week">주간</button>
+      </div>
+
+      <section class="card cal-card">${mode === 'month' ? this.monthHTML(anchor, sel) : this.weekHTML(anchor, sel)}</section>
+
+      <section class="section card selday-card">
+        <div class="section-head">
+          <h3>${D.short(sel)}</h3>
+          <span class="season-chip" style="background:${SEASON_COLORS[season] || '#2e7d4f'}">${season}</span>
+          <span class="spacer"></span>
+          <button type="button" class="btn sm" data-act="goto-day">오늘 화면 ›</button>
+        </div>
+        <div class="sel-meta small muted">${D.label(sel)}${sel === today ? ' · 오늘' : ''}${Lunar.label(sel) ? ' · ' + esc(Lunar.label(sel)) : ''}</div>
+        ${(hol.length || ch.length) ? `<div class="dc-chips" style="margin-top:6px">${hol.map(h => `<span class="holiday-chip">${esc(h)}</span>`).join('')}${ch.map(c => `<span class="church-chip">✝ ${esc(c)}</span>`).join('')}</div>` : ''}
+        ${lx ? `<div style="margin-top:10px">${lectionCard(lx, { title: '예배력' })}</div>` : ''}
+
+        <div class="detail-sub"><b>일정</b> <span class="hint">${events.length}</span><span class="spacer"></span><button type="button" class="btn sm" data-act="new-event">＋ 일정</button></div>
+        <div class="ev-list">${eventListHTML(events)}</div>
+
+        <div class="detail-sub"><b>할 일</b> <span class="hint">${tasks.filter(t => t.status === 'done').length}/${tasks.filter(t => !['cancelled', 'forwarded'].includes(t.status)).length} 완료</span></div>
+        <div class="task-list">${tasks.length ? tasks.map(t => TaskUI.row(t, ++counters[t.pri])).join('') : '<div class="empty small">할 일이 없습니다.</div>'}</div>
+        <div class="addbar" style="margin-top:8px">
+          <select id="calNewPri" aria-label="우선순위"><option>A</option><option selected>B</option><option>C</option></select>
+          <input type="text" id="calNewTask" placeholder="이 날에 할 일 추가 (Enter)" enterkeyhint="done" autocomplete="off">
+          <button type="button" class="btn dark sm" data-act="cal-t-add">추가</button>
+        </div>
+      </section>
+
+      <section class="section card" id="routineWeekCard">
+        <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 5종 · 일~토</span></div>
+        <div class="weekly-box">${RoutineWeek.render()}</div>
+      </section>
+    </div>`;
+
+    this.bind(root);
+  },
+
+  bind(root) {
+    const mode = App.calMode;
+    UI.delegate(root, 'click', '[data-act]', async (e, el) => {
+      const a = el.dataset.act;
+      if (a === 'cal-mode') this.setMode(el.dataset.m);
+      else if (a === 'cal-prev') { if (mode === 'month') this.shiftMonth(-1); else this.shiftWeek(-1); }
+      else if (a === 'cal-next') { if (mode === 'month') this.shiftMonth(1); else this.shiftWeek(1); }
+      else if (a === 'cal-today') this.selectDate(D.today());
+      else if (a === 'cal-sel') this.selectDate(el.dataset.k);
+      else if (a === 'goto-day') App.go('today', App.calSel);
+      else if (a === 'new-event') openEventDialog({ date: App.calSel, start: '09:00', end: '10:00' }, true);
+      else if (a === 'ev-open') handleEventOpen(el.dataset.id);
+      else if (a === 't-toggle') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.toggle(t); }
+      else if (a === 't-edit') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.edit(t); }
+      else if (a === 't-menu') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.menu(t); }
+      else if (a === 'cal-t-add') this.addTask(root);
+    });
+    RoutineWeek.bindActions(root, (day) => this.selectDate(day));
+    const inp = $('#calNewTask', root);
+    inp && inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addTask(root); } });
+  },
+
+  addTask(root) {
+    const inp = $('#calNewTask', root); if (!inp) return;
+    const title = inp.value.trim(); if (!title) { inp.focus(); return; }
+    const pri = ($('#calNewPri', root) || {}).value || 'B';
+    TaskUI.add(App.calSel, title, pri);
+    setTimeout(() => { const n = $('#calNewTask'); if (n) n.focus(); }, 30);
+  }
+};
