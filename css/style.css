@@ -2,6 +2,9 @@
 @font-face { font-family: 'Gowun Batang'; src: url(../fonts/GowunBatang-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Gowun Batang'; src: url(../fonts/GowunBatang-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Gowun Dodum'; src: url(../fonts/GowunDodum.woff2) format('woff2'); font-display: swap; }
+/* v1.2.21: 3번째 글꼴 '연필체' — 나눔바른펜(NanumBarunpen, 네이버 나눔글꼴·OFL) woff를 jsDelivr CDN에서 불러온다.
+   index.html CSP font-src에 https://cdn.jsdelivr.net 허용. 글꼴이 없는 글자(히브리어 원어 등)는 뒤의 산세리프로 넘어간다. */
+@font-face { font-family: 'Nanum Barunpen'; src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumBarunpen.woff) format('woff'); font-weight: 400; font-display: swap; }
 
 :root {
   --paper: #fbf8f1; --grid: #e6ddcc; --frame: #6b4a34;
@@ -12,15 +15,26 @@
   --btn-soft-accent: #011337; --btn-soft-accent-active: #0b2558; --btn-soft-accent-ink: #ffffff; /* v1.2.18: 주요 액션 버튼 색 — 진한 남색(#011337, 사용자 견본 RGB(1,19,55)) · v1.2.20: 버튼색(btnColor) 4종 */
   --A: #b3372b; --B: #c07a12; --C: #2f6f9f; --church: #6b3fa0;
   --card: rgba(255, 255, 255, .62);
+  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif; /* v1.2.21: 산세리프 대체 글꼴 묶음(시스템 폰트·연필체 fallback) */
   --title-font: 'Gowun Batang', 'Batang', serif;
   --body-font: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
   --tab-h: 60px; --top-h: 48px;
 }
 /* v1.2.13: 더보기 → 테마 → 글꼴 '시스템 폰트' — 기기 기본 글꼴로 앱 전체(스플래시·본문·입력창·버튼)를 쓴다 */
 :root[data-font="system"] {
-  --title-font: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
-  --body-font: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+  --title-font: var(--font-sans);
+  --body-font: var(--font-sans);
 }
+/* v1.2.21: 더보기 → 테마 → 글꼴 '연필체' — 나눔바른펜(손글씨·연필 느낌)으로 제목·본문·입력창·버튼을 바꾼다.
+   글꼴에 없는 글자는 var(--font-sans)로 넘어가고, 미니 달력 숫자(.dm-day)와 토라포션 히브리어 원어(.tp-he·.tp-d-he)는
+   작은 크기에서도 또렷하고 정렬이 흐트러지지 않도록 산세리프를 그대로 쓴다. */
+:root[data-font="pencil"] {
+  --title-font: 'Nanum Barunpen', var(--font-sans);
+  --body-font: 'Nanum Barunpen', var(--font-sans);
+}
+:root[data-font="pencil"] .dm-day,
+:root[data-font="pencil"] .tp-he,
+:root[data-font="pencil"] .tp-d-he { font-family: var(--font-sans); }
 /* v1.2.20: 버튼·포인트 색상 4종(계절별) — 라이트·종이색 테마 7종에서 주요 버튼(--btn-soft-accent)과
    연동 하이라이트(--sky-soft: 오늘 일정 칩/행·내역 보기·백업·잠금·동기화 버튼)를 함께 바꾼다.
    다크 테마(:root[data-dark="1"], 아래)에서는 형광 노랑·어두운 남청을 그대로 유지한다. */

@@ -115,10 +115,11 @@ const MoreView = {
         <p class="small muted" style="margin:6px 0 0;line-height:1.6">계절에 따라 버튼색을 고르면 버튼과 옅은 하이라이트(오늘 일정·내역 보기·백업·잠금·동기화 버튼)가 함께 바뀝니다. 어둡게 테마에서는 형광 노랑을 그대로 씁니다.</p>
         <label class="f">글꼴</label>
         <div class="seg small" role="group" aria-label="글꼴 선택">
-          <button type="button" class="seg-btn ${s.settings.font !== 'system' ? 'on' : ''}" data-act="font-set" data-v="serif">기본 서체</button>
+          <button type="button" class="seg-btn ${s.settings.font !== 'system' && s.settings.font !== 'pencil' ? 'on' : ''}" data-act="font-set" data-v="serif">기본 서체</button>
           <button type="button" class="seg-btn ${s.settings.font === 'system' ? 'on' : ''}" data-act="font-set" data-v="system">시스템 폰트</button>
+          <button type="button" class="seg-btn ${s.settings.font === 'pencil' ? 'on' : ''}" data-act="font-set" data-v="pencil">연필체</button>
         </div>
-        <p class="small muted" style="margin:6px 0 0;line-height:1.6">기본 서체는 고운바탕·고운돋움 글꼴, 시스템 폰트는 이 기기의 기본 글꼴입니다.</p>
+        <p class="small muted" style="margin:6px 0 0;line-height:1.6">기본 서체는 고운바탕·고운돋움 글꼴, 시스템 폰트는 이 기기의 기본 글꼴입니다. 연필체는 손글씨·연필 느낌의 글꼴입니다.</p>
       </section>
 
       <section class="section card" id="routineCfgCard">
@@ -170,7 +171,7 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.20" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.20'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.21" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.21'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -247,7 +248,7 @@ const MoreView = {
       else if (a === 'theme-dark') { Store.change(st => { st.settings.dark = el.dataset.v === '1'; }); App.applyTheme(); }
       else if (a === 'theme-bg') { Store.change(st => { st.settings.bg = el.dataset.bg; }); App.applyTheme(); }
       else if (a === 'theme-btn') { Store.change(st => { st.settings.btnColor = el.dataset.btnColor; }); App.applyTheme(); } // v1.2.20: 버튼·포인트 색상 4종 — 누르는 즉시 저장·동기화
-      else if (a === 'font-set') { Store.change(st => { st.settings.font = el.dataset.v === 'system' ? 'system' : 'serif'; }); App.applyFont(); }
+      else if (a === 'font-set') { Store.change(st => { const v = el.dataset.v; st.settings.font = (v === 'system' || v === 'pencil') ? v : 'serif'; }); App.applyFont(); } // v1.2.21: 'pencil' 연필체 추가
       else if (a === 'export-json') this.exportJSON();
       else if (a === 'import-json') this.importJSON();
       else if (a === 'sync-now') this.syncNow();

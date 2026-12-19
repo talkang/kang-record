@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.20';
+const APP_VERSION = '1.2.21';
 
 const App = {
   tab: 'today',
@@ -84,9 +84,11 @@ const App = {
   },
 
   // v1.2.13: 글꼴 전환 — 'serif'(기본 서체: 고운바탕·고운돋움) / 'system'(기기 시스템 폰트)
-  // :root[data-font="system"] 에서 --title-font · --body-font 를 시스템 글꼴로 바꿔 앱 전체(스플래시·본문·입력창·버튼)에 적용한다.
+  // v1.2.21: 'pencil'(연필체: 나눔바른펜) 추가 — :root[data-font="..."]에서 --title-font · --body-font를 바꿔
+  // 앱 전체(스플래시·본문·입력창·버튼)에 적용한다.
   applyFont() {
-    const f = Store.s.settings.font === 'system' ? 'system' : 'serif';
+    const cur = Store.s.settings.font;
+    const f = (cur === 'system' || cur === 'pencil') ? cur : 'serif';
     document.documentElement.dataset.font = f;
   }
 };
