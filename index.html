@@ -11,15 +11,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="레마 노트">
 <title>레마 노트</title>
-<link rel="manifest" href="manifest.json?v=1.2.10">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.2.10">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.2.10">
-<link rel="stylesheet" href="css/style.css?v=1.2.10">
+<link rel="manifest" href="manifest.json?v=1.2.11">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.2.11">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.2.11">
+<link rel="stylesheet" href="css/style.css?v=1.2.11">
 <style>
 /* v1.2.10: 첫 화면(스플래시) 글씨가 어떤 캐시·테마·글꼴 상황에서도 보이도록 핵심 스타일을 HTML에 함께 둔다.
    아이콘은 안드로이드 OS 스플래시 실측(그림 폭 257/1080px = 23.8%, 화면 정중앙)에 맞춘다.
    icon-192.png는 그림이 가로 85.4%를 차지하므로 전체 박스 = 23.8% / 0.854 = 27.9vw. */
 #splash { position: fixed; inset: 0; z-index: 95; background: var(--paper, #fbf8f1); overflow: hidden; opacity: 1; visibility: visible; }
+#splash::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: #000; pointer-events: none; } /* v1.2.11: 하단 내비게이션 바(safe-area) 띠는 검정 */
 #splash .splash-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: var(--splash-icon-size, clamp(100px, 27.9vw, 152px)); height: var(--splash-icon-size, clamp(100px, 27.9vw, 152px)); border: 0; border-radius: 0; background: transparent; box-shadow: none; mix-blend-mode: multiply; }
 #splash .splash-text { position: absolute; left: 0; right: 0; top: calc(50% + var(--splash-icon-size, clamp(100px, 27.9vw, 152px)) / 2 + 18px); text-align: center; }
 #splash .splash-title { font-family: var(--title-font, 'Gowun Batang', Batang, serif); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink, #1c1917); -webkit-text-fill-color: var(--ink, #1c1917); margin: 0; opacity: 1; visibility: visible; }
@@ -34,7 +35,7 @@
 <body>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <div class="brand"><img src="icons/icon-192.png?v=1.2.10" alt=""><span class="brand-name">레마 노트</span></div>
+    <div class="brand"><img src="icons/icon-192.png?v=1.2.11" alt=""><span class="brand-name">레마 노트</span></div>
     <span class="top-date" id="topDate"></span>
     <button type="button" class="top-btn hidden" id="btnToday">오늘</button>
   </header>
@@ -45,25 +46,25 @@
 <div id="modalRoot"></div>
 <div id="toast" class="toast" role="status"></div>
 <div class="splash" id="splash" aria-hidden="true">
-  <img class="splash-icon" src="icons/icon-192.png?v=1.2.10" alt="">
+  <img class="splash-icon" src="icons/icon-192.png?v=1.2.11" alt="">
   <div class="splash-text">
     <div class="splash-title">레마 노트</div>
     <div class="splash-sub">RHEMA NOTE</div>
   </div>
 </div>
-<script src="js/data.js?v=1.2.10"></script>
-<script src="js/util.js?v=1.2.10"></script>
-<script src="js/lectionary.js?v=1.2.10"></script>
-<script src="js/torah-data.js?v=1.2.10"></script>
-<script src="js/torah.js?v=1.2.10"></script>
-<script src="js/google-calendar.js?v=1.2.10"></script>
-<script src="js/store.js?v=1.2.10"></script>
-<script src="js/ui.js?v=1.2.10"></script>
-<script src="js/views-shared.js?v=1.2.10"></script>
-<script src="js/views-today.js?v=1.2.10"></script>
-<script src="js/views-calendar.js?v=1.2.10"></script>
-<script src="js/views-ministry.js?v=1.2.10"></script>
-<script src="js/views-more.js?v=1.2.10"></script>
-<script src="js/app.js?v=1.2.10"></script>
+<script src="js/data.js?v=1.2.11"></script>
+<script src="js/util.js?v=1.2.11"></script>
+<script src="js/lectionary.js?v=1.2.11"></script>
+<script src="js/torah-data.js?v=1.2.11"></script>
+<script src="js/torah.js?v=1.2.11"></script>
+<script src="js/google-calendar.js?v=1.2.11"></script>
+<script src="js/store.js?v=1.2.11"></script>
+<script src="js/ui.js?v=1.2.11"></script>
+<script src="js/views-shared.js?v=1.2.11"></script>
+<script src="js/views-today.js?v=1.2.11"></script>
+<script src="js/views-calendar.js?v=1.2.11"></script>
+<script src="js/views-ministry.js?v=1.2.11"></script>
+<script src="js/views-more.js?v=1.2.11"></script>
+<script src="js/app.js?v=1.2.11"></script>
 </body>
 </html>

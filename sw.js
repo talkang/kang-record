@@ -1,15 +1,15 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.10';
+const VERSION = 'kang-haru-v1.2.11';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.10', './css/style.css?v=1.2.10',
-  './js/data.js?v=1.2.10', './js/util.js?v=1.2.10', './js/lectionary.js?v=1.2.10', './js/torah-data.js?v=1.2.10', './js/torah.js?v=1.2.10', './js/google-calendar.js?v=1.2.10', './js/store.js?v=1.2.10', './js/ui.js?v=1.2.10',
-  './js/views-shared.js?v=1.2.10', './js/views-today.js?v=1.2.10', './js/views-calendar.js?v=1.2.10', './js/views-ministry.js?v=1.2.10', './js/views-more.js?v=1.2.10', './js/app.js?v=1.2.10',
+  './', './index.html', './manifest.json?v=1.2.11', './css/style.css?v=1.2.11',
+  './js/data.js?v=1.2.11', './js/util.js?v=1.2.11', './js/lectionary.js?v=1.2.11', './js/torah-data.js?v=1.2.11', './js/torah.js?v=1.2.11', './js/google-calendar.js?v=1.2.11', './js/store.js?v=1.2.11', './js/ui.js?v=1.2.11',
+  './js/views-shared.js?v=1.2.11', './js/views-today.js?v=1.2.11', './js/views-calendar.js?v=1.2.11', './js/views-ministry.js?v=1.2.11', './js/views-more.js?v=1.2.11', './js/app.js?v=1.2.11',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.10', './icons/icon-512.png?v=1.2.10', './icons/icon-maskable-192.png?v=1.2.10', './icons/icon-maskable-512.png?v=1.2.10', './icons/apple-touch-icon.png?v=1.2.10'
+  './icons/icon-192.png?v=1.2.11', './icons/icon-512.png?v=1.2.11', './icons/icon-maskable-192.png?v=1.2.11', './icons/icon-maskable-512.png?v=1.2.11', './icons/apple-touch-icon.png?v=1.2.11'
 ];
 
 self.addEventListener('install', (e) => {

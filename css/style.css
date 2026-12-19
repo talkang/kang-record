@@ -40,7 +40,9 @@ img { max-width: 100%; }
 .empty { text-align: center; color: var(--ink-3); padding: 18px 10px; line-height: 1.6; }
 
 /* ── 앱 틀 (폴드·태블릿에서는 가운데 정렬) ── */
-.app { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 540px; height: 100vh; height: 100dvh; margin: 0 auto; background: var(--paper); overflow: hidden; }
+/* v1.2.11: 앱(#app)은 하단 시스템 내비게이션 바(safe-area-inset-bottom) 위까지만 차지하고,
+   그 아래 띠는 html/body의 검정(#000)이 그대로 보이게 한다 — 시스템 바가 종이색을 비춰 황토색으로 보이지 않도록. */
+.app { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 540px; height: 100vh; height: calc(100dvh - env(safe-area-inset-bottom, 0px)); margin: 0 auto; background: var(--paper); overflow: hidden; }
 @media (min-width: 560px) { .app { box-shadow: 0 0 50px rgba(0, 0, 0, .35); } }
 
 .topbar { flex: none; height: var(--top-h); display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--frame); color: #f3ece1; padding-top: env(safe-area-inset-top); box-sizing: content-box; }
@@ -51,7 +53,7 @@ img { max-width: 100%; }
 .top-btn { flex: none; border: 0; border-radius: 8px; padding: 6px 10px; background: rgba(255, 255, 255, .14); color: #f3ece1; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .top-btn:active { background: rgba(255, 255, 255, .25); }
 
-.view { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(var(--tab-h) + 28px + env(safe-area-inset-bottom)); scrollbar-width: none; }
+.view { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(var(--tab-h) + 28px); scrollbar-width: none; }
 .view::-webkit-scrollbar, .wk-wrap::-webkit-scrollbar { display: none; }
 .wk-wrap { scrollbar-width: none; }
 .view-inner { min-height: 100%; }
@@ -116,9 +118,10 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .checkrow input { width: 18px; height: 18px; accent-color: var(--accent); }
 
 /* ── 하단 6탭 ── */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; width: 100%; max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--paper) 94%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
-/* v1.2.9: 엣지-투-엣지에서 하단 내비게이션 바 뒤에 비치는 인셋 영역은 검정 바탕으로 */
-.tabbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: #000; pointer-events: none; }
+/* v1.2.11: 탭바는 하단 내비게이션 바(safe-area-inset-bottom) 위에만 놓는다. 예전엔 탭바가 화면 맨 아래까지
+   종이색으로 닿아(안쪽 padding-bottom 포함) 시스템 내비게이션 바/작업 표시줄이 종이색을 비춰 황토색으로 보였다.
+   이제 탭바 아래 띠는 html/body의 검정(#000)이 그대로 보인다. */
+.tabbar { position: fixed; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); z-index: 40; width: 100%; max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: var(--tab-h); background: color-mix(in srgb, var(--paper) 94%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
 .tab-btn { border: 0; background: transparent; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; color: var(--ink-3); padding: 5px 0 3px; font-weight: 700; }
 .tab-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .tab-btn.on { color: var(--accent); }
@@ -626,7 +629,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 
 /* ── 모달(아래에서 올라오는 시트) ── */
 .modal-back { position: fixed; inset: 0; z-index: 100; background: rgba(20, 16, 10, .48); display: flex; align-items: flex-end; justify-content: center; }
-.modal { width: 100%; max-width: 540px; max-height: 88dvh; background: var(--paper); color: var(--ink); border-radius: 20px 20px 0 0; display: flex; flex-direction: column; box-shadow: 0 -10px 34px rgba(0, 0, 0, .3); padding-bottom: env(safe-area-inset-bottom); animation: slideup .18s ease-out; }
+.modal { width: 100%; max-width: 540px; max-height: 88dvh; background: var(--paper); color: var(--ink); border-radius: 20px 20px 0 0; display: flex; flex-direction: column; box-shadow: 0 -10px 34px rgba(0, 0, 0, .3); margin-bottom: env(safe-area-inset-bottom, 0px); animation: slideup .18s ease-out; } /* v1.2.11: 모달 아래 safe-area 띠는 검정 바탕이 보이도록 padding 대신 margin */
 @keyframes slideup { from { transform: translateY(28px); opacity: .6; } to { transform: none; opacity: 1; } }
 @media (min-width: 560px) { .modal-back { align-items: center; } .modal { border-radius: 18px; max-width: 460px; max-height: 84vh; } }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 4px 16px; }
@@ -638,7 +641,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .actions .btn { padding: 9px 16px; font-size: 14px; }
 
 .sheet-back { align-items: flex-end; justify-content: center; }
-.sheet { width: 100%; max-width: 540px; background: var(--paper); color: var(--ink); border-radius: 20px 20px 0 0; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2px; box-shadow: 0 -10px 34px rgba(0, 0, 0, .3); animation: slideup .16s ease-out; }
+.sheet { width: 100%; max-width: 540px; background: var(--paper); color: var(--ink); border-radius: 20px 20px 0 0; padding: 8px 10px 10px; margin-bottom: env(safe-area-inset-bottom, 0px); display: flex; flex-direction: column; gap: 2px; box-shadow: 0 -10px 34px rgba(0, 0, 0, .3); animation: slideup .16s ease-out; } /* v1.2.11: 시트 아래 safe-area 띠는 검정 바탕 */
 .sheet-title { font-size: 12px; color: var(--ink-3); padding: 8px 12px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sheet-item { border: 0; background: transparent; text-align: left; padding: 13px 12px; font-size: 15px; border-radius: 12px; }
 .sheet-item:active { background: var(--accent-soft); }
@@ -652,6 +655,8 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 /* v1.2.10: 안드로이드 OS 스플래시 실측(그림 폭 257/1080px = 23.8%, 화면 정중앙)에 맞춘다.
    icon-192.png는 그림이 가로 85.4%를 차지하므로 전체 박스 = 23.8% / 0.854 = 27.9vw (390px에서 108.8px → 그림 92.9px = 23.8%). */
 :root { --splash-icon-size: clamp(100px, 27.9vw, 152px); }
+/* v1.2.11: 스플래시는 화면 전체(inset 0)에 그려 아이콘을 OS 스플래시와 같은 화면 정중앙에 두고,
+   하단 safe-area 띠만 검정(#000)으로 덮는다 */
 .splash { position: fixed; inset: 0; z-index: 95; background: var(--paper); overflow: hidden; transition: opacity .45s ease; }
 .splash::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: #000; pointer-events: none; }
 .splash-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: var(--splash-icon-size); height: var(--splash-icon-size); border-radius: 0; background: transparent; box-shadow: none; mix-blend-mode: multiply; } /* 그림자·카드 박스 없이 그림만 — 밝은 테마에서는 흰 바탕이 종이색에 녹아들어 OS 스플래시처럼 보인다 */
