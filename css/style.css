@@ -336,17 +336,18 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .routine-list { display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; gap: 3px; flex: 1; }
 .rt-row { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; min-width: 0; }
 .rt-btn { width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 0; background: transparent; padding: 1px 0; text-align: center; border-radius: 9px; }
-.rt-ic { position: relative; width: 36px; height: 36px; border-radius: 11px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c, var(--accent)) 32%, transparent); transition: background .15s, box-shadow .15s, transform .1s; }
+.rt-ic { position: relative; width: 36px; height: 36px; border-radius: 11px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); box-shadow: none; transition: background .15s, box-shadow .15s, transform .1s; }
 .rt-emo { font-size: 18px; line-height: 1; }
 .rt-ok { position: absolute; top: -5px; right: -5px; width: 16px; height: 16px; border-radius: 50%; display: none; place-items: center; background: var(--paper); color: var(--c, var(--accent)); font-size: 10px; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(0, 0, 0, .35), 0 0 0 1.5px var(--c, var(--accent)); }
-.rt-row.on .rt-ic { background: var(--c, var(--accent)); box-shadow: 0 2px 6px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent); }
+/* v1.2.13: 체크 아이콘 타일 테두리 라인 삭제 — 완료 상태는 은은한 색 배경과 ✓ 배지로만 구분 */
+.rt-row.on .rt-ic { background: color-mix(in srgb, var(--c, var(--accent)) 38%, transparent); box-shadow: none; }
 .rt-row.on .rt-ok { display: grid; }
 .rt-btn:active .rt-ic { transform: scale(.93); }
 .rt-lb { font-size: 9.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .rt-row.on .rt-lb { color: var(--accent); }
 .rt-sleep .rt-lb { font-size: 9.5px; }
-.rt-time { flex: none; border: 1px dashed var(--line); background: var(--card); color: var(--ink-3); border-radius: 999px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rt-time.on { background: var(--accent); border-color: var(--accent); border-style: solid; color: #fff; }
+.rt-time { flex: none; border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); color: var(--ink-3); border-radius: 999px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rt-time.on { background: var(--accent); border: 0; color: #fff; }
 .routine-bar { height: 5px; border-radius: 4px; background: var(--accent-soft); overflow: hidden; margin-top: 6px; }
 .routine-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .2s; }
 .wk-toggle { width: 100%; margin-top: 6px; padding: 3px 1px; font-size: 10px; border-radius: 7px; white-space: nowrap; }
@@ -359,7 +360,14 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .rc-row:last-child { border-bottom: 0; }
 .rc-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .rc-toggle input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
-.rc-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-size: 15px; flex: none; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c, var(--accent)) 32%, transparent); }
+.rc-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-size: 15px; flex: none; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); box-shadow: none; }
+/* v1.2.13: 일일 체크 항목 관리 — 이모지 칩·입력창·행 구분선의 테두리 라인 삭제 */
+#routineCfgCard .rc-row { border-bottom: 0; }
+#routineCfgCard .rc-add { border-top: 0; }
+#routineCfgCard .rc-emo { border: 0; background: var(--paper); box-shadow: none; }
+#routineCfgCard .rc-emo:active { background: var(--accent-soft); }
+#routineCfgCard .rc-icon, #routineCfgCard .rc-add-row input { border: 0; background: var(--paper); box-shadow: none; outline: none; }
+#routineCfgCard .rc-icon:focus, #routineCfgCard .rc-add-row input:focus { border: 0; box-shadow: none; outline: none; background: var(--accent-soft); }
 .rc-name { font-size: 13.5px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rc-name small { font-weight: 400; font-size: 10.5px; }
 .rc-row.off .rc-ic, .rc-row.off .rc-name { opacity: .42; }
