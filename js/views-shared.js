@@ -172,13 +172,15 @@ const Dday = {
 
 // ── 일일 체크 항목 설정 (v1.2.11: 더보기 → ✅ 일일 체크 항목 관리) ──
 // Store.s.settings.routineItems = [{ key, label, short, icon, color, type?, hint?, builtin, hidden }]
-//  - 기본 6종(움직이기·성경·기도·영양제·수면시간·다이어트)은 hidden만 바꿔 표시/숨김 (삭제 불가)
+//  - 기본 6종(움직이기·말씀먹기·동행하기·영양제·수면시간·다이어트)은 hidden만 바꿔 표시/숨김 (삭제 불가)
 //  - 직접 추가한 항목(builtin:false)은 뒤에 붙고 삭제할 수 있다 (삭제 시 그동안의 체크 기록도 함께 지움)
 const RoutineCfg = {
   defaults() { return ROUTINE_ITEMS.map(it => ({ ...it, builtin: true, hidden: false })); },
   ensure() {
     const st = Store.s.settings;
     if (!Array.isArray(st.routineItems) || !st.routineItems.length) st.routineItems = this.defaults();
+    // v1.2.12: 옛 이름('성경'·'기도')으로 남아 있으면 새 이름('말씀먹기'·'동행하기')으로 바꾼다 (store.js 와 같은 규칙)
+    if (Store.migrateRoutineNames) Store.migrateRoutineNames(Store.s);
     // 옛 백업이나 부분 복원으로 빠진 기본 항목이 있으면 숨김 상태로 뒤에 넣어 둔다
     ROUTINE_ITEMS.forEach(d => {
       if (!st.routineItems.some(it => it && it.key === d.key)) st.routineItems.push({ ...d, builtin: true, hidden: true });

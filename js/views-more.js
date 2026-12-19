@@ -122,7 +122,7 @@ const MoreView = {
           <button type="button" class="btn" data-act="import-ics">📅 .ics 일정 가져오기</button>
           <button type="button" class="btn" data-act="export-ics">📤 .ics 일정 내보내기</button>
         </div>
-        <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도(응답 날짜·응답 기록 포함)·회의록·만다라트·꿈 기록·매일 체크·일일 기록(오늘 기록·감사·수입·지출)이 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
+        <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도(응답 날짜·응답 기록 포함)·회의록·만다라트·꿈 기록·매일 체크·일일 기록(오늘 기록·감사·수입·지출·날씨)이 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
       </section>
 
       <section class="section card">
@@ -143,7 +143,7 @@ const MoreView = {
       </section>
 
       <section class="section card about">
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.11" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.11'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.12" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.12'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>

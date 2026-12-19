@@ -133,16 +133,58 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .fab:active { transform: scale(.95); }
 @media (max-width: 559px) { .fab { right: 16px; } }
 
-/* ── 오늘: 날짜 카드 ── */
-.datecard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
-.dc-top { display: flex; align-items: flex-start; gap: 10px; }
-.dc-num { font-family: var(--title-font); font-weight: 700; font-size: 50px; line-height: .95; color: var(--accent); flex: none; min-width: 62px; }
+/* ── 오늘: 날짜 카드 (v1.2.12: 왼쪽 미니 달력 + 날씨 이모지) ── */
+.datecard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+.dc-top { display: flex; align-items: flex-start; gap: 9px; }
+.dc-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dc-head { display: flex; align-items: flex-start; gap: 6px; }
+.dc-num { font-family: var(--title-font); font-weight: 700; font-size: 34px; line-height: 1; color: var(--accent); flex: none; padding-top: 1px; }
 .dc-num.hol { color: var(--A); }
-.dc-info { flex: 1; min-width: 0; padding-top: 2px; }
-.dc-ymd { font-family: var(--title-font); font-size: 16px; font-weight: 700; line-height: 1.35; }
-.dc-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
-.dc-nav { display: flex; gap: 4px; flex: none; align-items: center; }
-.dc-nav .btn { padding: 5px 7px; font-size: 12px; }
+.dc-ymd { flex: 1; min-width: 0; font-family: var(--title-font); font-size: 14.5px; font-weight: 700; line-height: 1.3; word-break: keep-all; padding-top: 1px; }
+.dc-meta { font-size: 11px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; word-break: keep-all; }
+.dc-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; }
+.dc-foot .dc-chips { margin-top: 0; flex: 1; min-width: 0; }
+.dc-nav { display: flex; gap: 4px; flex: none; align-items: center; margin-left: auto; }
+.dc-nav .btn { padding: 4px 7px; font-size: 12px; }
+
+/* 미니 달력 (v1.2.12) — 불렛저널처럼 한 달을 7열로, 보고 있는 주(일~토 7칸)에 둥근 하이라이트 띠 */
+.dc-mini { flex: none; width: clamp(112px, 33vw, 134px); padding: 5px 4px 5px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--paper) 62%, transparent); }
+.dm-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 3px 1px; }
+.dm-month { font-family: var(--title-font); font-weight: 700; font-size: 12.5px; line-height: 1.15; color: var(--accent); letter-spacing: -.01em; }
+.dm-year { font-size: 8.5px; font-weight: 700; color: var(--ink-3); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.dm-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 1px 0 2px; }
+.dm-dow span { text-align: center; font-size: 8.5px; font-weight: 700; line-height: 1.3; color: var(--ink-3); }
+.dm-dow span:first-child { color: color-mix(in srgb, var(--A) 62%, var(--ink-3) 38%); }
+.dm-dow span:last-child { color: color-mix(in srgb, var(--C) 66%, var(--ink-3) 34%); }
+.dm-weeks { display: flex; flex-direction: column; gap: 1px; }
+.dm-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; height: 18px; border-radius: 999px; }
+.dm-week.this-week { background: color-mix(in srgb, var(--accent) 19%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent); }
+.dm-day { height: 18px; min-width: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center; font-family: var(--body-font); font-size: 10px; font-weight: 700; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dm-day.sun { color: color-mix(in srgb, var(--A) 72%, var(--ink) 28%); }
+.dm-day.sat { color: color-mix(in srgb, var(--C) 78%, var(--ink) 22%); }
+.dm-day.out { opacity: .34; font-weight: 400; }
+.dm-day.today { position: relative; }
+.dm-day.today::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
+.dm-day.sel { background: var(--accent); color: var(--paper); font-weight: 800; opacity: 1; box-shadow: 0 1px 4px color-mix(in srgb, var(--accent) 45%, transparent); }
+.dm-day.sel.today::after { display: none; }
+.dm-day:active { background: var(--accent-soft); }
+.dm-day.sel:active { background: var(--accent); }
+
+/* 날씨 이모지 버튼 & 팝오버 (v1.2.12) */
+.wx-btn { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 10px; background: color-mix(in srgb, var(--paper) 62%, transparent); font-size: 16px; line-height: 1; }
+.wx-btn .wx-emo { line-height: 1; }
+.wx-btn.auto { border-style: solid; }
+.wx-btn.manual { border-style: solid; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
+.wx-btn:active { transform: translateY(1px); }
+.wx-pop { position: absolute; z-index: 30; top: 46px; right: 8px; display: flex; align-items: stretch; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 10px 26px rgba(0, 0, 0, .22); }
+.wx-opt { width: 36px; padding: 4px 0 3px; border: 0; border-radius: 10px; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.wx-opt .wx-emo { font-size: 17px; line-height: 1.1; }
+.wx-opt .wx-lb { font-size: 8.5px; font-weight: 700; color: var(--ink-2); line-height: 1.1; white-space: nowrap; }
+.wx-opt.on { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.wx-opt.on .wx-lb { color: var(--accent); }
+.wx-opt:active { background: var(--accent-soft); }
+.wx-clear { border: 0; border-left: 1px solid var(--line); margin-left: 2px; padding: 4px 7px 4px 8px; border-radius: 0 10px 10px 0; background: transparent; color: var(--ink-2); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.wx-clear:active { background: var(--accent-soft); }
 
 /* 디데이 배지 (v1.2.9) — '디데이로 표시'를 켠 일정이 있을 때만 날짜 옆에 나타난다 */
 .dc-ddays { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-top: 4px; }

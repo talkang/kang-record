@@ -11,6 +11,126 @@ function addTaskFromInput(root, k) {
 
 function wonFmt(n) { return Math.round(+n || 0).toLocaleString('ko-KR'); }
 
+// ── 날짜 카드 미니 달력 (v1.2.12) ──
+// 오늘 화면 날짜 카드 왼쪽에 보고 있는 날짜(k)가 속한 달을 7열(일~토)로 담는다.
+// k가 속한 한 주(일~토 7칸 전체)에 둥근 하이라이트 띠, k는 진한 원, 오늘은 작은 점으로 짚어 준다.
+// 날짜를 누르면 그 날로 바로 이동한다(data-act="mc-go").
+function miniCalendarHTML(k) {
+  const d = D.parse(k);
+  const y = d.getFullYear(), m = d.getMonth();
+  const first = new Date(y, m, 1);
+  const today = D.today();
+  const weeks = Math.ceil((first.getDay() + D.daysInMonth(y, m + 1)) / 7);
+  const start = new Date(y, m, 1 - first.getDay()); // 첫 주 일요일
+  const rows = [];
+  for (let w = 0; w < weeks; w++) {
+    const cells = [];
+    let hasSel = false;
+    for (let i = 0; i < 7; i++) {
+      const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + i);
+      const ck = D.key(cur);
+      const out = cur.getMonth() !== m;
+      const sel = ck === k, isToday = ck === today;
+      if (sel) hasSel = true;
+      const cls = ['dm-day', i === 0 ? 'sun' : i === 6 ? 'sat' : '', out ? 'out' : '', isToday ? 'today' : '', sel ? 'sel' : ''].filter(Boolean).join(' ');
+      const label = `${cur.getFullYear()}년 ${cur.getMonth() + 1}월 ${cur.getDate()}일 ${DOW[i]}요일${isToday ? ' (오늘)' : ''}`;
+      cells.push(`<button type="button" class="${cls}" data-act="mc-go" data-k="${ck}" aria-label="${label}"${sel ? ' aria-current="date"' : ''}>${cur.getDate()}</button>`);
+    }
+    rows.push(`<div class="dm-week${hasSel ? ' this-week' : ''}">${cells.join('')}</div>`);
+  }
+  return `<div class="dc-mini" role="group" aria-label="${y}년 ${m + 1}월 미니 달력">
+    <div class="dm-head"><span class="dm-month">${m + 1}월</span><span class="dm-year">${y}</span></div>
+    <div class="dm-dow" aria-hidden="true">${DOW.map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="dm-weeks">${rows.join('')}</div>
+  </div>`;
+}
+
+// ── 날씨 이모지 (v1.2.12) ──
+// 직접 고른 날씨는 records[k].weather 에 저장하고(JSON 백업·복원 자동 포함),
+// 고른 적 없는 날(오늘~앞으로 7일)은 Open-Meteo 무료 API(용인시 · 키 불필요)의 WMO weather_code 를
+// ☀️/⛅/☁️/🌧️/❄️ 로 바꿔 세션 캐시에 담아 보여 준다. 실패하거나 오프라인이면 조용히 🌤️ 선택 버튼만.
+const Weather = (() => {
+  const API = 'https://api.open-meteo.com/v1/forecast?latitude=37.2411&longitude=127.1776&daily=weather_code&timezone=Asia/Seoul&forecast_days=8';
+  const OPTIONS = [
+    { e: '☀️', label: '맑음', short: '맑음' },
+    { e: '⛅', label: '구름조금', short: '구름' },
+    { e: '☁️', label: '흐림', short: '흐림' },
+    { e: '🌧️', label: '비', short: '비' },
+    { e: '❄️', label: '눈', short: '눈' }
+  ];
+  const NONE = '🌤️';
+  const auto = new Map(); // 'YYYY-MM-DD' → 이모지 (세션 캐시)
+  const SS_KEY = 'kang-record-weather-v1';
+  let pending = false, tried = false;
+  // 탭 세션 동안은 다시 받지 않는다 (같은 날 sessionStorage 캐시가 있으면 그대로 사용)
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SS_KEY) || 'null');
+    if (saved && saved.today === D.today() && saved.map) { Object.keys(saved.map).forEach(k => auto.set(k, saved.map[k])); tried = true; }
+  } catch { }
+  function fromWmo(c) {
+    if (c == null) return null;
+    if (c === 0) return '☀️';
+    if (c === 1 || c === 2) return '⛅';
+    if (c === 3 || c === 45 || c === 48) return '☁️';
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return '❄️';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return '🌧️';
+    return null;
+  }
+  function inAutoRange(k) { const t = D.today(); return k >= t && k <= D.add(t, 7); }
+  function manual(k) { const r = Store.s.records && Store.s.records[k]; return (r && typeof r.weather === 'string') ? r.weather : ''; }
+  function display(k) {
+    const m = manual(k);
+    if (m) return { emoji: m, kind: 'manual' };
+    if (inAutoRange(k) && auto.has(k)) return { emoji: auto.get(k), kind: 'auto' };
+    return { emoji: NONE, kind: 'none' };
+  }
+  function labelOf(e) { const o = OPTIONS.find(x => x.e === e); return o ? o.label : e; }
+  function ariaOf(s) {
+    if (s.kind === 'manual') return `날씨: ${labelOf(s.emoji)} (직접 고름) · 눌러서 바꾸기`;
+    if (s.kind === 'auto') return `날씨: ${labelOf(s.emoji)} (자동) · 눌러서 고르기`;
+    return '날씨 고르기';
+  }
+  function load() {
+    if (tried || pending) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return; // 오프라인: 요청 없이 조용히 🌤️
+    pending = true;
+    fetch(API).then(r => r.ok ? r.json() : null).then(j => {
+      const d = j && j.daily, ts = (d && d.time) || [], cs = (d && d.weather_code) || [];
+      for (let i = 0; i < ts.length; i++) { const e = fromWmo(cs[i]); if (e) auto.set(ts[i], e); }
+      if (auto.size) { try { sessionStorage.setItem(SS_KEY, JSON.stringify({ today: D.today(), map: Object.fromEntries(auto) })); } catch { } }
+    }).catch(() => { /* 조용히 무시 — 실패 시 🌤️ 버튼만 */ }).finally(() => { tried = true; pending = false; sync(); });
+  }
+  function sync() {
+    $$('.wx-btn').forEach(b => {
+      const k = b.dataset.k; if (!k) return;
+      const s = display(k);
+      const emo = b.querySelector('.wx-emo'); if (emo) emo.textContent = s.emoji;
+      b.classList.toggle('manual', s.kind === 'manual');
+      b.classList.toggle('auto', s.kind === 'auto');
+      b.classList.toggle('none', s.kind === 'none');
+      const al = ariaOf(s);
+      b.setAttribute('aria-label', al); b.title = al;
+    });
+  }
+  function buttonHTML(k) {
+    const s = display(k);
+    if (s.kind === 'none' && inAutoRange(k)) load();
+    const al = ariaOf(s);
+    return `<button type="button" class="wx-btn ${s.kind}" data-act="wx-pick" data-k="${k}" aria-label="${al}" title="${al}"><span class="wx-emo" aria-hidden="true">${s.emoji}</span></button>`;
+  }
+  function pickerHTML(k) {
+    const cur = manual(k);
+    return `<div class="wx-pop" role="dialog" aria-label="날씨 선택">
+      ${OPTIONS.map(o => `<button type="button" class="wx-opt ${cur === o.e ? 'on' : ''}" data-act="wx-set" data-k="${k}" data-w="${o.e}" aria-label="${o.label}" title="${o.label}"><span class="wx-emo" aria-hidden="true">${o.e}</span><span class="wx-lb">${o.short}</span></button>`).join('')}
+      <button type="button" class="wx-clear" data-act="wx-set" data-k="${k}" data-w="" aria-label="날씨 지우기">지우기</button>
+    </div>`;
+  }
+  function set(k, e) {
+    Store.change(() => { const r = Store.record(k); if (e) r.weather = e; else delete r.weather; });
+  }
+  return { OPTIONS, buttonHTML, pickerHTML, set, load, sync, display };
+})();
+
 // 수입·지출 구분 (현금 수입·지출 + 받은 선물·나눔)
 const LEDGER_TYPES = [
   { v: 'expense', label: '지출', short: '지출' },
@@ -69,6 +189,7 @@ function routineRowsHTML(k) {
 
 const TodayView = {
   render(root, k) {
+    this.closeWeatherPicker();
     const d = D.parse(k); const dow = d.getDay(); const today = D.today();
     const hol = Calendar.holidays(k);
     const church = Calendar.church(k).filter(c => !hol.includes(c));
@@ -89,21 +210,27 @@ const TodayView = {
     root.innerHTML = `<div class="page today-page">
       <section class="datecard">
         <div class="dc-top">
-          <div class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}">${d.getDate()}</div>
+          ${miniCalendarHTML(k)}
           <div class="dc-info">
-            <div class="dc-ymd">${d.getFullYear()}년 ${d.getMonth() + 1}월 · ${DOW[dow]}요일</div>
+            <div class="dc-head">
+              <div class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}">${d.getDate()}</div>
+              <div class="dc-ymd">${d.getFullYear()}년 ${d.getMonth() + 1}월 · ${DOW[dow]}요일</div>
+              ${Weather.buttonHTML(k)}
+            </div>
             ${Dday.badgesHTML(k)}
             <div class="dc-meta">${lun ? esc(lun) + ' · ' : ''}올해 ${doy}번째 날 · ${diy - doy}일 남음</div>
-            <div class="dc-chips">
-              <span class="season-chip" style="background:${SEASON_COLORS[season] || '#2e7d4f'}">${season}</span>
-              ${hol.map(h => `<span class="holiday-chip">${esc(h)}</span>`).join('')}
-              ${church.map(c => `<span class="church-chip">✝ ${esc(c)}</span>`).join('')}
+            <div class="dc-foot">
+              <div class="dc-chips">
+                <span class="season-chip" style="background:${SEASON_COLORS[season] || '#2e7d4f'}">${season}</span>
+                ${hol.map(h => `<span class="holiday-chip">${esc(h)}</span>`).join('')}
+                ${church.map(c => `<span class="church-chip">✝ ${esc(c)}</span>`).join('')}
+              </div>
+              <div class="dc-nav">
+                <button type="button" class="btn sm icon" data-act="prev" aria-label="어제">‹</button>
+                <button type="button" class="btn sm ${k === today ? 'dark' : ''}" data-act="today">오늘</button>
+                <button type="button" class="btn sm icon" data-act="next" aria-label="내일">›</button>
+              </div>
             </div>
-          </div>
-          <div class="dc-nav">
-            <button type="button" class="btn sm icon" data-act="prev" aria-label="어제">‹</button>
-            <button type="button" class="btn sm ${k === today ? 'dark' : ''}" data-act="today">오늘</button>
-            <button type="button" class="btn sm icon" data-act="next" aria-label="내일">›</button>
           </div>
         </div>
       </section>
@@ -210,11 +337,34 @@ const TodayView = {
     }));
   },
 
+  openWeatherPicker(root, k) {
+    const card = root && root.querySelector('.datecard'); if (!card) return;
+    if (this.wxOpen === k) { this.closeWeatherPicker(); return; }
+    this.closeWeatherPicker();
+    card.insertAdjacentHTML('beforeend', Weather.pickerHTML(k));
+    this.wxOpen = k;
+    // 바깥을 누르면 닫는다 (여는 클릭 뒤 다음 클릭부터)
+    this._wxOff = (e) => {
+      if (e.target && e.target.closest && (e.target.closest('.wx-pop') || e.target.closest('.wx-btn'))) return;
+      this.closeWeatherPicker();
+    };
+    setTimeout(() => { if (this._wxOff) document.addEventListener('click', this._wxOff, true); }, 0);
+  },
+
+  closeWeatherPicker() {
+    this.wxOpen = null;
+    if (this._wxOff) { document.removeEventListener('click', this._wxOff, true); this._wxOff = null; }
+    document.querySelectorAll('.wx-pop').forEach(p => p.remove());
+  },
+
   bind(root, k) {
     UI.delegate(root, 'click', '[data-act]', async (e, el) => {
       const a = el.dataset.act;
       if (a === 'prev') App.go('today', D.add(k, -1));
       else if (a === 'next') App.go('today', D.add(k, 1));
+      else if (a === 'mc-go') App.go('today', el.dataset.k);
+      else if (a === 'wx-pick') this.openWeatherPicker(root, k);
+      else if (a === 'wx-set') { const w = el.dataset.w || ''; this.closeWeatherPicker(); Weather.set(k, w); UI.toast(w ? '날씨를 기록했습니다' : '날씨를 지웠습니다'); }
       else if (a === 'today') App.go('today', D.today());
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
       else if (a === 'rt-toggle') Routine.toggle(k, el.dataset.key);
@@ -252,6 +402,7 @@ const TodayView = {
   },
 
   ledgerType: 'expense',
+  wxOpen: null,
 
   // 수입·지출 한 건 추가 (구분·금액(선택)·내역) — 잠금 상태에서도 비밀번호 없이 바로 기록할 수 있고, 잠긴 동안에는 저장됐다는 토스트만 보여 준다
   addLedger(root, k) {

@@ -1,16 +1,16 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.11';
+const VERSION = 'kang-haru-v1.2.12';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
-// v1.2.11: 일일 체크 항목 관리 기능을 같은 버전에 이어 넣었으므로 r2로 올림
-const CACHE = VERSION + '-r2';
+// v1.2.12: 날짜 카드 미니 달력 + 날씨 이모지(직접 고르기·Open-Meteo 자동) — 새 버전이므로 r1
+const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.11', './css/style.css?v=1.2.11',
-  './js/data.js?v=1.2.11', './js/util.js?v=1.2.11', './js/lectionary.js?v=1.2.11', './js/torah-data.js?v=1.2.11', './js/torah.js?v=1.2.11', './js/google-calendar.js?v=1.2.11', './js/store.js?v=1.2.11', './js/ui.js?v=1.2.11',
-  './js/views-shared.js?v=1.2.11', './js/views-today.js?v=1.2.11', './js/views-calendar.js?v=1.2.11', './js/views-ministry.js?v=1.2.11', './js/views-more.js?v=1.2.11', './js/app.js?v=1.2.11',
+  './', './index.html', './manifest.json?v=1.2.12', './css/style.css?v=1.2.12',
+  './js/data.js?v=1.2.12', './js/util.js?v=1.2.12', './js/lectionary.js?v=1.2.12', './js/torah-data.js?v=1.2.12', './js/torah.js?v=1.2.12', './js/google-calendar.js?v=1.2.12', './js/store.js?v=1.2.12', './js/ui.js?v=1.2.12',
+  './js/views-shared.js?v=1.2.12', './js/views-today.js?v=1.2.12', './js/views-calendar.js?v=1.2.12', './js/views-ministry.js?v=1.2.12', './js/views-more.js?v=1.2.12', './js/app.js?v=1.2.12',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.11', './icons/icon-512.png?v=1.2.11', './icons/icon-maskable-192.png?v=1.2.11', './icons/icon-maskable-512.png?v=1.2.11', './icons/apple-touch-icon.png?v=1.2.11'
+  './icons/icon-192.png?v=1.2.12', './icons/icon-512.png?v=1.2.12', './icons/icon-maskable-192.png?v=1.2.12', './icons/icon-maskable-512.png?v=1.2.12', './icons/apple-touch-icon.png?v=1.2.12'
 ];
 
 self.addEventListener('install', (e) => {
@@ -43,6 +43,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // v1.2.12: 같은 origin(우리 앱 파일)만 가로챈다 — 날씨 자동 조회(api.open-meteo.com) 같은 외부 요청은
+  // 서비스 워커가 건드리지 않고 브라우저가 그대로 보낸다(오프라인·차단 시에도 SW 쪽 오류 없음).
   if (url.origin !== self.location.origin) return;
 
   // 화면(index.html)은 온라인이면 새로 받고, 오프라인이면 캐시로

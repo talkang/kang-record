@@ -30,8 +30,8 @@ const BG_THEMES = {
 // v1.2.11: 더보기 → 일일 체크 항목 관리에서 기본 항목을 숨기거나 새 항목을 추가할 수 있다 (기본값은 그대로)
 const ROUTINE_ITEMS = [
   { key: 'move', label: '움직이기', short: '움직', icon: '🏃', color: '#c0392b' },
-  { key: 'bible', label: '성경', short: '성경', icon: '📖', color: '#2471a3' },
-  { key: 'prayer', label: '기도', short: '기도', icon: '🙏', color: '#6b3fa0' },
+  { key: 'bible', label: '말씀먹기', short: '말씀먹기', icon: '📖', color: '#2471a3' }, // v1.2.12: '성경' → '말씀먹기'
+  { key: 'prayer', label: '동행하기', short: '동행하기', icon: '🙏', color: '#6b3fa0' }, // v1.2.12: '기도' → '동행하기'
   { key: 'vitamin', label: '영양제', short: '영양', icon: '💊', color: '#d68910' },
   { key: 'sleep', label: '수면시간', short: '수면', icon: '😴', color: '#17a589', type: 'sleep' },
   { key: 'diet', label: '다이어트', short: '다이어트', icon: '🥗', color: '#2e8b57', hint: '18시 이후 금식' }

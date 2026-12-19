@@ -17,7 +17,7 @@ const Store = (() => {
     tasks: [],        // { id, date(YYYY-MM-DD|null), pri(A|B|C), title, status(todo|done|doing|cancelled|forwarded), order, note }
     events: [],       // { id, date, start, end, allDay, title, place, repeat, repeatId, note, dday(디데이로 표시) }
     ddayGoogle: {},   // 구글 캘린더 일정 id → true (이 기기에서 디데이로 표시한 구글 일정 · 읽기 전용 일정은 여기에만 기록)
-    records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '', ledger: [{ id, type('expense'|'income'), desc, amount }] } — 오늘 기록(text) · 감사 · 수입·지출(옛 기록에는 ledger가 없을 수 있음)
+    records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '', ledger: [{ id, type('expense'|'income'), desc, amount }], weather: '' } — 오늘 기록(text) · 감사 · 수입·지출(옛 기록에는 ledger가 없을 수 있음) · 날씨 이모지(v1.2.12)
     routines: {},     // 'YYYY-MM-DD': { move, bible, prayer, vitamin, diet, sleep(시간, 0=미체크), 직접 추가 항목 key: true }
     prayers: [],      // { id, title, category, created, answered, answer }
     meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
@@ -36,6 +36,27 @@ const Store = (() => {
       else base[k] = saved[k];
     }
     return base;
+  }
+
+  // v1.2.12: 일일 체크 기본 항목 이름 변경 — '성경' → '말씀먹기', '기도' → '동행하기'
+  // v1.2.11까지 기기에 저장된 settings.routineItems와 옛 JSON 백업에도 자동 적용한다 (key는 그대로 둔다).
+  const ROUTINE_RENAMES = {
+    bible: { from: '성경', to: '말씀먹기' },
+    prayer: { from: '기도', to: '동행하기' },
+    pray: { from: '기도', to: '동행하기' }
+  };
+  function migrateRoutineNames(st) {
+    const items = st && st.settings && st.settings.routineItems;
+    if (!Array.isArray(items)) return false;
+    let changed = false;
+    items.forEach(it => {
+      if (!it) return;
+      const r = ROUTINE_RENAMES[it.key];
+      if (!r) return;
+      if (it.label === r.from) { it.label = r.to; changed = true; }
+      if (it.short === r.from) { it.short = r.to; changed = true; }
+    });
+    return changed;
   }
 
   function newMandal(name) {
@@ -85,7 +106,7 @@ const Store = (() => {
     let migrated = false;
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) { state = merge(blank(), JSON.parse(raw)); migrated = cleanOldSampleTasks(); }
+      if (raw) { state = merge(blank(), JSON.parse(raw)); migrated = cleanOldSampleTasks(); if (migrateRoutineNames(state)) migrated = true; }
       else { seed(); save(true); }
     } catch (e) { console.warn('불러오기 실패', e); }
     if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
@@ -119,6 +140,7 @@ const Store = (() => {
     if (typeof r.gratitude !== 'string') r.gratitude = '';
     if (typeof r.text !== 'string') r.text = '';
     if (!Array.isArray(r.ledger)) r.ledger = []; // 옛 백업·옛 기록 호환 (수입·지출 목록 없으면 빈 배열)
+    if (typeof r.weather !== 'string') r.weather = ''; // v1.2.12: 날씨 이모지 ('' = 직접 고르지 않음 → 자동 표시)
     return r;
   };
   const routinePeek = (k) => state.routines[k] || {};
@@ -139,6 +161,7 @@ const Store = (() => {
     get s() { return state; }, KEY,
     load, save, change, onChange,
     tasksOn, eventsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
-    replaceAll(obj) { state = merge(blank(), obj); save(true); listeners.forEach(l => l()); }
+    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); save(true); listeners.forEach(l => l()); },
+    migrateRoutineNames
   };
 })();
