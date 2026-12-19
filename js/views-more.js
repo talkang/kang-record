@@ -94,7 +94,7 @@ const MoreView = {
         ${lk ? `<div class="stat-grid">
           <div class="stat"><b class="amt">${wonFmt(ms.income)}원</b><span>이 달 수입</span><small>${ms.inN}건</small></div>
           <div class="stat"><b class="amt">${wonFmt(ms.expense)}원</b><span>이 달 지출</span><small>${ms.outN}건 · 차액 ${ms.income - ms.expense >= 0 ? '+' : '−'}${wonFmt(Math.abs(ms.income - ms.expense))}원</small></div>
-        </div>` : `<button type="button" class="stat-locked" data-act="lock-unlock">🔒 잠금 상태 — 오늘 화면 또는 여기를 눌러 잠금 해제</button>`}` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
+        </div>` : `<button type="button" class="stat-locked" data-act="lock-unlock">🔒 내역·전체 보기 (비밀번호 입력)</button>`}` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
         <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.map(x => `${x.it.label} ${x.n}/7`).join(' · ')}<br>이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: ${lk ? `수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)` : '🔒 잠금 상태'}</div>
       </section>
 
@@ -122,7 +122,7 @@ const MoreView = {
 
       <section class="section card">
         <div class="section-head"><h3>가계부 잠금</h3><span class="hint">수입·지출 비밀번호</span></div>
-        <div class="small muted" style="line-height:1.7">수입·지출 금액과 내역은 앱을 열 때마다 잠겨 있습니다. 비밀번호(4자리 숫자 또는 문자열)를 입력해야 보고 적을 수 있습니다.<br>지금 상태: <b>${lk ? '잠금 해제됨' : (LedgerLock.hasPin() ? '잠김' : '비밀번호 미설정 · 잠김')}</b>${LedgerLock.hint() ? ` · 힌트: ${esc(LedgerLock.hint())}` : ''}</div>
+        <div class="small muted" style="line-height:1.7">수입·지출 내역·합계와 이 통계는 앱을 열 때마다 잠겨 있습니다. 비밀번호(4자리 숫자 또는 문자열)를 입력해야 내역·전체 보기를 볼 수 있습니다. 새 내역 1건 기록은 잠금 상태에서도 오늘 화면에서 바로 적을 수 있습니다.<br>지금 상태: <b>${lk ? '잠금 해제됨' : (LedgerLock.hasPin() ? '잠김' : '비밀번호 미설정 · 잠김')}</b>${LedgerLock.hint() ? ` · 힌트: ${esc(LedgerLock.hint())}` : ''}</div>
         <div class="btn-grid" style="margin-top:10px">
           <button type="button" class="btn" data-act="lock-setup">${LedgerLock.hasPin() ? '🔑 가계부 잠금 비밀번호 변경' : '🔐 가계부 잠금 비밀번호 설정'}</button>
           <button type="button" class="btn" data-act="lock-toggle">${lk ? '🔒 가계부 잠그기' : '🔓 가계부 잠금 풀기'}</button>

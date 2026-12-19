@@ -2,8 +2,8 @@
 'use strict';
 
 const VERSION = 'kang-haru-v1.2.9';
-// 같은 버전 번홓(v1.2.9)로 자잘한 수정을 다시 올린 적이 있어 캐시 이름에 개정 번호를 붙인다 (옛 캐시와 확실히 갈라 새로 받게)
-const CACHE = VERSION + '-r2';
+// 같은 버전 번호(v1.2.9)로 자잘한 수정을 다시 올린 적이 있어 캐시 이름에 개정 번호를 붙인다 (옛 캐시와 확실히 갈라 새로 받게)
+const CACHE = VERSION + '-r3';
 const ASSETS = [
   './', './index.html', './manifest.json?v=1.2.9', './css/style.css?v=1.2.9',
   './js/data.js?v=1.2.9', './js/util.js?v=1.2.9', './js/lectionary.js?v=1.2.9', './js/torah-data.js?v=1.2.9', './js/torah.js?v=1.2.9', './js/google-calendar.js?v=1.2.9', './js/store.js?v=1.2.9', './js/ui.js?v=1.2.9',
