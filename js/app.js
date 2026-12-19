@@ -1,4 +1,4 @@
-// 레마 노트 (모바일) - 앱 본체 (하단 6탭 · 빠른 입력 · 테마 · 시작)
+// 레마 노트 (모바일) - 앱 본체 (하단 7탭 · 빠른 입력 · 테마 · 시작)
 'use strict';
 
 // 화면 오류 조용히 모아 두기 (문제 생겼을 때 확인용)
@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.28';
+const APP_VERSION = '1.2.29';
 
 const App = {
   tab: 'today',
@@ -16,10 +16,12 @@ const App = {
   calSel: D.today(),
   ministrySeg: 'meetings',
   showWeekly: false,
-  views: { today: TodayView, calendar: CalendarView, prayer: PrayerView, dreams: DreamView, ministry: MinistryView, more: MoreView },
+  views: { today: TodayView, calendar: CalendarView, sermon: SermonView, prayer: PrayerView, dreams: DreamView, ministry: MinistryView, more: MoreView },
   tabDefs: [
     ['today', '오늘', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="M14.5 5.5l4 4"/></svg>'], // v1.2.15: 햇살 → 기록 펜(만년필 + 밑줄) 선 아이콘
     ['calendar', '달력', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M8 2.8v4M16 2.8v4M3.2 10h17.6"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/></svg>'],
+    // v1.2.29: 설교노트 탭 — 펼친 성경(설교) 선 아이콘
+    ['sermon', '설교', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.2 5.4 7.8 4.8 4.8 4.8v12.4c3 0 5.4.6 7.2 2 1.8-1.4 4.2-2 7.2-2V4.8c-3 0-5.4.6-7.2 2Z"/><path d="M12 6.8v12.4"/><path d="M7.4 8.9c1.1 0 2.2.2 3.1.6M13.5 9.5c.9-.4 2-.6 3.1-.6"/></svg>'],
     ['prayer', '기도', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6.5 9h11"/></svg>'], // v1.2.15: 하트+십자가 → 십자가 선 아이콘
     ['dreams', '꿈', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 18.8h9.9a3.7 3.7 0 0 0 .5-7.37 5.2 5.2 0 0 0-9.95-1.55A4.3 4.3 0 0 0 7.4 18.8z"/><path d="M19.2 2.0 20.0 3.7 21.9 3.9 20.5 5.2 20.8 7.1 19.2 6.2 17.6 7.1 17.9 5.2 16.5 3.9 18.4 3.7 Z"/></svg>'],
     ['ministry', '계획', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>'],
@@ -101,6 +103,7 @@ const QuickInput = {
       title: '＋ 빠른 입력',
       body: `<input type="text" id="qi" placeholder="내일 오후 3시 회의, A 주보 원고" style="font-size:16px;padding:11px 12px" autocomplete="off" enterkeyhint="done">
         <div class="quick-preview" id="qp"></div>
+        <div class="qi-more"><button type="button" class="btn sm" id="qiSermon">＋ 설교노트 쓰기</button></div>
         <p class="small muted" style="margin-top:12px;line-height:1.75">
           • <b>시간</b>이 있으면 일정: <i>내일 오후 3시 회의</i> · <i>다음 주 수요일 10시~12시 교역자 회의</i><br>
           • 없으면 할 일: <i>A 주보 원고</i> · <i>금요일 B 회의 자료</i><br>
@@ -108,6 +111,9 @@ const QuickInput = {
       actions: [{ label: '취소' }, { label: '넣기', cls: 'dark', onClick: (el) => this.commit($('#qi', el).value, base) }]
     });
     const qi = $('#qi', m.el), qp = $('#qp', m.el);
+    // v1.2.29: 빠른 입력 ＋에서도 설교노트 추가
+    const qs = $('#qiSermon', m.el);
+    if (qs) qs.addEventListener('click', () => { m.close(); Sermon.openEditor(null, base); });
     const preview = () => {
       const items = QuickParser.parse(qi.value, base);
       qp.innerHTML = items.map(it => it.type === 'event'

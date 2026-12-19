@@ -506,6 +506,19 @@ const MandalView = {
 };
 
 // ── 꿈 기록 ──
+// v1.2.29: 달력 상세·주간에서 쓰는 꿈 기록 항목 버튼 (누르면 꿈 읽기/수정 창이 열린다)
+function dreamPreview(text, n) { const t = String(text || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).trimEnd() + '…' : t; }
+function dreamItemHTML(d) {
+  const title = d.title || '';
+  const prev = dreamPreview(d.content, 90);
+  const note = dreamPreview(d.note, 60);
+  return `<button type="button" class="sermon-item dream-item-cal" data-act="dream-open" data-id="${esc(d.id)}">
+    <span class="si-top"><span class="si-badge dream-badge">꿈</span>${title ? `<b class="si-preacher">${esc(title)}</b>` : ''}</span>
+    ${prev ? `<span class="si-prev">${esc(prev)}</span>` : ''}
+    ${note ? `<span class="si-apply dream-note"><b>메모·묵상</b>${esc(note)}</span>` : (!prev && !title ? '<span class="si-prev muted">꿈 내용을 적어 두세요…</span>' : '')}
+  </button>`;
+}
+
 const DreamView = {
   draft: null,
   blankDraft() { return { date: D.today(), title: '', content: '', note: '' }; },
@@ -523,6 +536,31 @@ const DreamView = {
   sorted() {
     return [...(Store.s.dreams || [])].sort((a, b) =>
       (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+  },
+
+  // v1.2.29: 꿈 읽기/수정 창 — 달력 월간 상세·주간 행에서 꿈 기록을 누르면 열린다 (전체 내용·메모를 읽고 수정·삭제)
+  openView(id) {
+    const x = (Store.s.dreams || []).find(d => d && d.id === id);
+    if (!x) { UI.toast('꿈 기록을 찾지 못했습니다'); return; }
+    UI.modal({
+      title: x.title || '꿈 기록',
+      body: `<div class="sermon-view dream-view">
+        <div class="sv-meta">${x.date ? `<span class="sc-date">${esc(D.label(x.date))}</span>` : ''}</div>
+        <div class="sv-label">꿈 내용</div>
+        <div class="sv-content">${x.content ? esc(x.content) : '<span class="muted">기록된 꿈 내용이 없습니다.</span>'}</div>
+        ${x.note ? `<div class="sv-apply-label">메모 · 묵상</div><div class="sv-apply">${esc(x.note)}</div>` : ''}
+      </div>`,
+      actions: [
+        { label: '삭제', cls: 'danger', onClick: async () => {
+            const ok = await UI.confirm(`이 꿈 기록을 지울까요?<br><b>${esc(x.title || D.short(x.date) + ' 꿈')}</b>`, '삭제');
+            if (!ok) return false;
+            Store.change(s => { s.dreams = (s.dreams || []).filter(d => d.id !== x.id); });
+            UI.toast('꿈 기록을 지웠습니다');
+        } },
+        { label: '닫기' },
+        { label: '수정', cls: 'dark', onClick: () => { setTimeout(() => this.edit(x), 0); } }
+      ]
+    });
   },
 
   render(root) {

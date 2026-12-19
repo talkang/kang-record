@@ -35,6 +35,8 @@ const CalendarView = {
     const weeks = cells[35].slice(5, 7) === pad(m) ? 6 : 5;
     const evCount = (k) => Store.eventsOn(k).length;
     const taskCount = (k) => Store.tasksOn(k).filter(t => !['cancelled', 'forwarded'].includes(t.status)).length;
+    const sermonCount = (k) => Store.sermonsOn(k).length; // v1.2.29: 설교노트 표시 점
+    const dreamCount = (k) => Store.dreamsOn(k).length; // v1.2.29(추가): 꿈 기록 표시 점
 
     return `<div class="cal-head">
         <button type="button" class="btn sm icon" data-act="cal-prev" aria-label="이전 달">‹</button>
@@ -51,15 +53,17 @@ const CalendarView = {
           const lun = Lunar.of(c);
           const lunTxt = lun && (lun.d === 1 || lun.d === 15) ? `${lun.m}.${lun.d}` : '';
           const season = Calendar.season(c);
-          const evs = evCount(c), tks = taskCount(c);
+          const evs = evCount(c), tks = taskCount(c), sns = sermonCount(c), drs = dreamCount(c);
           const dots = [
             ...Store.eventsOn(c).slice(0, 3).map(e => `<i class="d ${e.google ? 'g' : 'u'}"></i>`),
             evs > 3 ? `<i class="d more">+</i>` : '',
             tks ? `<i class="d t"></i>` : '',
+            sns ? `<i class="d s"></i>` : '', // v1.2.29: 그날의 설교 기록 표시 점
+            drs ? `<i class="d dr"></i>` : '', // v1.2.29: 그날의 꿈 기록 표시 점
             c === sel ? '<i class="madd" aria-hidden="true">＋</i>' : '' // v1.2.28: 선택된 날짜 칸의 ＋ 힌트 — 한 번 더 누르면 일정 추가
           ].join('');
           return `<button type="button" class="mcell ${c.slice(5, 7) !== pad(m) ? 'out' : ''} ${c === sel ? 'sel' : ''} ${c === today ? 'today' : ''} ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${hol.length ? 'hol' : ''}"
-            data-act="cal-sel" data-k="${c}" title="${D.label(c)} · ${Calendar.season(c)}${hol.length ? ' · ' + esc(hol.join(', ')) : ''}${ch.length ? ' · ' + esc(ch.join(', ')) : ''}${c === sel ? ' · 한 번 더 누르면 일정 추가' : ''}">
+            data-act="cal-sel" data-k="${c}" title="${D.label(c)} · ${Calendar.season(c)}${hol.length ? ' · ' + esc(hol.join(', ')) : ''}${ch.length ? ' · ' + esc(ch.join(', ')) : ''}${sns ? ' · 설교 ' + sns + '편' : ''}${drs ? ' · 꿈 ' + drs + '개' : ''}${c === sel ? ' · 한 번 더 누르면 일정 추가' : ''}">
             <span class="mc-top"><span class="dn">${dd.getDate()}</span><i class="sdot" style="background:${SEASON_COLORS[season] || '#2e7d4f'}"></i></span>
             ${lunTxt ? `<span class="lun">${lunTxt}</span>` : ''}
             ${hol.length ? `<span class="hn">${esc(hol[0])}</span>` : ''}
@@ -68,7 +72,7 @@ const CalendarView = {
           </button>`;
         }).join('')}
       </div>
-      <div class="cal-legend small muted"><span><i class="sdot" style="background:#5b3f8c"></i> 절기색</span><span><i class="d g"></i> 구글 일정</span><span><i class="d u"></i> 내 일정</span><span><i class="d t"></i> 할 일</span><span>✝ 교회력 · 음력 1·15일</span></div>`;
+      <div class="cal-legend small muted"><span><i class="sdot" style="background:#5b3f8c"></i> 절기색</span><span><i class="d g"></i> 구글 일정</span><span><i class="d u"></i> 내 일정</span><span><i class="d t"></i> 할 일</span><span><i class="d s"></i> 설교</span><span><i class="d dr"></i> 꿈</span><span>✝ 교회력 · 음력 1·15일</span></div>`;
   },
 
   weekHTML(anchor, sel) {
@@ -82,7 +86,13 @@ const CalendarView = {
       const ch = Calendar.church(k).filter(x => !hol.includes(x));
       const season = Calendar.season(k);
       const evs = Store.eventsOn(k); const tasks = Store.tasksOn(k).filter(t => !['cancelled', 'forwarded'].includes(t.status));
+      const serms = Store.sermonsOn(k); // v1.2.29: 그날의 설교 기록 — 누르면 설교 읽기/수정 창
+      const drms = Store.dreamsOn(k); // v1.2.29(추가): 그날의 꿈 기록 — 누르면 꿈 읽기/수정 창
       const items = [
+        ...serms.slice(0, 2).map(sv => `<span class="wr-ev wr-sermon" data-sermon-id="${esc(sv.id)}"><i>설교</i>${esc(sv.preacher || sv.passage || sv.title || '설교노트')}${sv.passage && (sv.preacher || sv.title) ? ' · ' + esc(sv.passage) : ''}</span>`),
+        ...(serms.length > 2 ? [`<span class="wr-more">설교 +${serms.length - 2}</span>`] : []),
+        ...drms.slice(0, 2).map(d => `<span class="wr-ev wr-dream" data-dream-id="${esc(d.id)}"><i>꿈</i>${esc(d.title || dreamPreview(d.content, 24) || '꿈 기록')}</span>`),
+        ...(drms.length > 2 ? [`<span class="wr-more">꿈 +${drms.length - 2}</span>`] : []),
         ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}"><i>${e.allDay ? '종일' : e.start}</i>${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}</span>`),
         ...(evs.length > 4 ? [`<span class="wr-more">일정 +${evs.length - 4}</span>`] : []),
         ...tasks.slice(0, 3).map(t => `<span class="wr-task ${t.status === 'done' ? 'done' : ''}"><b style="color:var(--${t.pri})">${t.pri}</b> ${esc(t.title)}</span>`),
@@ -114,6 +124,8 @@ const CalendarView = {
     const season = Calendar.season(sel);
     const events = Store.eventsOn(sel);
     const tasks = Store.tasksOn(sel);
+    const sermons = Store.sermonsOn(sel);
+    const dreams = Store.dreamsOn(sel);
     const counters = { A: 0, B: 0, C: 0 };
 
     root.innerHTML = `<div class="page">
@@ -136,6 +148,12 @@ const CalendarView = {
 
         <div class="detail-sub"><b>일정</b> <span class="hint">${events.length}</span><span class="spacer"></span><button type="button" class="btn sm" data-act="new-event">＋ 일정</button></div>
         <div class="ev-list">${eventListHTML(events)}</div>
+
+        <div class="detail-sub"><b>설교노트</b> <span class="hint">${sermons.length}편</span><span class="spacer"></span><button type="button" class="btn sm" data-act="sermon-add" data-k="${sel}">＋ 설교</button></div>
+        <div class="ev-list sermon-list-cal">${sermons.length ? sermons.map(sv => sermonItemHTML(sv)).join('') : '<div class="empty small">설교 기록이 없습니다.</div>'}</div>
+
+        <div class="detail-sub"><b>꿈 기록</b> <span class="hint">${dreams.length}개</span></div>
+        <div class="ev-list sermon-list-cal">${dreams.length ? dreams.map(d => dreamItemHTML(d)).join('') : '<div class="empty small">꿈 기록이 없습니다.</div>'}</div>
 
         <div class="detail-sub"><b>할 일</b> <span class="hint">${tasks.filter(t => t.status === 'done').length}/${tasks.filter(t => !['cancelled', 'forwarded'].includes(t.status)).length} 완료</span></div>
         <div class="task-list">${tasks.length ? tasks.map(t => TaskUI.row(t, ++counters[t.pri])).join('') : '<div class="empty small">할 일이 없습니다.</div>'}</div>
@@ -165,10 +183,17 @@ const CalendarView = {
       else if (a === 'cal-today') this.selectDate(D.today());
       else if (a === 'cal-sel') {
         const k = el.dataset.k;
+        const sm = e.target && e.target.closest ? e.target.closest('[data-sermon-id]') : null;
+        if (sm) { Sermon.openView(sm.dataset.sermonId); return; } // v1.2.29: 주간 행의 설교 기록을 누르면 설교 읽기/수정 창
+        const dm = e.target && e.target.closest ? e.target.closest('[data-dream-id]') : null;
+        if (dm) { DreamView.openView(dm.dataset.dreamId); return; } // v1.2.29(추가): 주간 행의 꿈 기록을 누르면 꿈 읽기/수정 창
         // v1.2.28: 월간 보기에서 이미 선택된 날짜를 한 번 더 누르면 그 날짜로 일정 추가 모달
         if (mode === 'month' && k === App.calSel) openEventAdd(k);
         else this.selectDate(k);
       }
+      else if (a === 'sermon-open') Sermon.openView(el.dataset.id); // v1.2.29: 달력 상세의 설교 기록 → 읽기/수정 창
+      else if (a === 'dream-open') DreamView.openView(el.dataset.id); // v1.2.29(추가): 달력 상세의 꿈 기록 → 읽기/수정 창
+      else if (a === 'sermon-add') Sermon.openEditor(null, el.dataset.k || App.calSel);
       else if (a === 'ev-add') openEventAdd(el.dataset.k || App.calSel); // v1.2.28: 주간 날짜·상세 날짜 헤더 → 그 날짜로 일정 추가
       else if (a === 'goto-day') App.go('today', App.calSel);
       else if (a === 'new-event') openEventAdd(el.dataset.k || App.calSel);

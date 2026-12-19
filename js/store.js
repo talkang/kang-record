@@ -31,6 +31,7 @@ const Store = (() => {
     meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
     mandals: [],      // { id, name, center, subs: [{ title, items: [{ text, done }] }] }
     dreams: [],       // { id, date, title, content, note, createdAt } — 꿈 기록
+    sermons: [],      // v1.2.29: { id, date, passage, preacher, title, content, application, updatedAt } — 설교노트
     meta: {}
   });
 
@@ -83,6 +84,16 @@ const Store = (() => {
     return changed;
   }
 
+  // v1.2.29: 설교노트 목록 호환 — 옛 저장값·백업에 sermons가 없거나 항목이 비어 있어도 안전하게 채운다
+  function normalizeSermons(st) {
+    if (!Array.isArray(st.sermons)) { st.sermons = []; return; }
+    st.sermons = st.sermons.filter(x => x && typeof x === 'object').map(sv => ({
+      id: sv.id || uid(), date: sv.date || '', passage: sv.passage || '', preacher: sv.preacher || '',
+      title: sv.title || '', content: sv.content || '', application: sv.application || '',
+      updatedAt: Number(sv.updatedAt) || 0
+    }));
+  }
+
   function newMandal(name) {
     return { id: uid(), name, center: '', subs: [...Array(8)].map(() => ({ title: '', items: [...Array(8)].map(() => ({ text: '', done: false })) })) };
   }
@@ -131,7 +142,7 @@ const Store = (() => {
     loadSyncMeta();
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) { state = merge(blank(), JSON.parse(raw)); migrated = cleanOldSampleTasks(); if (migrateRoutineNames(state)) migrated = true; }
+      if (raw) { state = merge(blank(), JSON.parse(raw)); normalizeSermons(state); migrated = cleanOldSampleTasks(); if (migrateRoutineNames(state)) migrated = true; }
       else { seed(); save(true, { quiet: true }); }
     } catch (e) { console.warn('불러오기 실패', e); }
     if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
@@ -173,6 +184,10 @@ const Store = (() => {
     if (typeof r.weather !== 'string') r.weather = ''; // v1.2.12: 날씨 ('' = 직접 고르지 않음 → 자동 표시) · v1.2.23: 키 저장(옛 이모지 값도 Weather.normalize로 호환)
     return r;
   };
+  // v1.2.29: 그날의 설교노트 — 최근에 고친 것 먼저
+  const sermonsOn = (k) => (state.sermons || []).filter(sv => sv && sv.date === k).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  // v1.2.29(추가): 그날의 꿈 기록 — 최근에 적은 것 먼저 (달력 월간·주간·상세 연동)
+  const dreamsOn = (k) => (state.dreams || []).filter(d => d && d.date === k).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   const routinePeek = (k) => state.routines[k] || {};
   const routine = (k) => {
     if (!state.routines[k]) state.routines[k] = {};
@@ -191,6 +206,7 @@ const Store = (() => {
   function applyRemote(obj, updatedAt) {
     try {
       state = merge(blank(), JSON.parse(JSON.stringify(obj || {})));
+      normalizeSermons(state);
       migrateRoutineNames(state);
       if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
       if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; // v1.2.21: 'pencil' 허용
@@ -210,7 +226,7 @@ const Store = (() => {
   const SEED_PRAYER_TITLES = ['담임목사님과 교역자들의 건강과 사역', '주일 예배에 함께하는 성도들의 마음', '가정의 평안과 감사'];
   function userRecordCount() {
     let n = 0;
-    n += (state.tasks || []).length + (state.events || []).length + (state.meetings || []).length + (state.dreams || []).length;
+    n += (state.tasks || []).length + (state.events || []).length + (state.meetings || []).length + (state.dreams || []).length + (state.sermons || []).length;
     Object.values(state.records || {}).forEach(r => { if (r && ((r.text || '').trim() || (r.gratitude || '').trim() || (Array.isArray(r.ledger) && r.ledger.length) || (r.weather || '').trim())) n++; });
     Object.values(state.routines || {}).forEach(r => { if (r && Object.keys(r).some(k => k === 'sleep' ? Number(r[k]) > 0 : !!r[k])) n++; });
     (state.prayers || []).forEach(p => { if (p && (!SEED_PRAYER_TITLES.includes(p.title) || p.answered || (p.answer || '').trim())) n++; });
@@ -229,8 +245,8 @@ const Store = (() => {
   return {
     get s() { return state; }, KEY, SYNC_KEY,
     load, save, change, onChange,
-    tasksOn, eventsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
-    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; /* v1.2.21: 'pencil' 허용 */ if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; save(true); listeners.forEach(l => l()); },
+    tasksOn, eventsOn, sermonsOn, dreamsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
+    replaceAll(obj) { state = merge(blank(), obj); normalizeSermons(state); migrateRoutineNames(state); if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; /* v1.2.21: 'pencil' 허용 */ if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; save(true); listeners.forEach(l => l()); },
     migrateRoutineNames,
     applyRemote, userRecordCount, getSyncMeta, beginPush, markSynced
   };
