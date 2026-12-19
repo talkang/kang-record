@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.19';
+const APP_VERSION = '1.2.20';
 
 const App = {
   tab: 'today',
@@ -69,6 +69,8 @@ const App = {
     const s = Store.s.settings; const r = document.documentElement;
     const th = BG_THEMES[s.bg] || BG_THEMES['아이보리'];
     r.dataset.dark = s.dark ? '1' : '';
+    // v1.2.20: 버튼·포인트 색상 (navy|green|red|brown) — CSS 변수 --btn-soft-accent·--sky-soft를 함께 바꾼다
+    r.dataset.btnColor = (typeof BTN_COLORS !== 'undefined' && BTN_COLORS[s.btnColor]) ? s.btnColor : 'navy';
     if (!s.dark) {
       r.style.setProperty('--paper', th.paper); r.style.setProperty('--grid', th.grid);
       r.style.setProperty('--frame', th.frame); r.style.setProperty('--accent', th.accent);

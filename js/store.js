@@ -14,6 +14,8 @@ const Store = (() => {
       bg: '아이보리', dark: false,
       // v1.2.13: 글꼴 — 'serif'(기본 서체: 고운바탕·고운돋움) | 'system'(기기 시스템 폰트)
       font: 'serif',
+      // v1.2.20: 버튼·포인트 색상 — 'navy'(기본 딥 네이비) | 'green' | 'red' | 'brown'
+      btnColor: 'navy',
       churchName: '한신교회', ownerName: '',
       // v1.2.11: 일일 체크 항목 목록 [{ key, label, short, icon, color, type?, hint?, builtin, hidden }] — 더보기에서 숨김·추가·삭제
       routineItems: ROUTINE_ITEMS.map(it => ({ ...it, builtin: true, hidden: false }))
@@ -132,6 +134,7 @@ const Store = (() => {
     } catch (e) { console.warn('불러오기 실패', e); }
     if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
     if (state.settings.font !== 'system') state.settings.font = 'serif'; // v1.2.13: 글꼴 (기본 'serif', 옛 저장값·백업에 없으면 기본 서체)
+    if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; // v1.2.20: 버튼색 (옛 저장값·백업에 없으면 기본 딥 네이비)
     if (migrated) save(true, { quiet: true });
   }
 
@@ -188,11 +191,14 @@ const Store = (() => {
       migrateRoutineNames(state);
       if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
       if (state.settings.font !== 'system') state.settings.font = 'serif';
+      if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; // v1.2.20: 버튼색
       localStorage.setItem(KEY, JSON.stringify(state));
       syncMeta.updatedAt = Number(updatedAt) || Date.now();
       syncMeta.dirty = false;
       saveSyncMeta();
     } catch (e) { console.warn('동기화 반영 실패', e); return false; }
+    // v1.2.20: 원격 자료를 적용할 때도 테마와 버튼색을 즉시 반영 (새 기기·동기화 직후 새로고침 없이)
+    if (typeof App !== 'undefined' && App.applyTheme) { App.applyTheme(); if (App.applyFont) App.applyFont(); }
     listeners.forEach(l => l());
     return true;
   }
@@ -220,7 +226,7 @@ const Store = (() => {
     get s() { return state; }, KEY, SYNC_KEY,
     load, save, change, onChange,
     tasksOn, eventsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
-    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); if (state.settings.font !== 'system') state.settings.font = 'serif'; save(true); listeners.forEach(l => l()); },
+    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); if (state.settings.font !== 'system') state.settings.font = 'serif'; if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; save(true); listeners.forEach(l => l()); },
     migrateRoutineNames,
     applyRemote, userRecordCount, getSyncMeta, beginPush, markSynced
   };

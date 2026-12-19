@@ -1,18 +1,19 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.19';
+const VERSION = 'kang-haru-v1.2.20';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
 // v1.2.18: 구글 드라이브 자동 동기화(js/sync.js 추가) · 주요 액션 버튼 #011337 · 기도 탭 활성 필터 #011337 — 새 버전이므로 r1
 // v1.2.19: 오늘의 체크 헤더(✓·0/6)를 아이콘 타일 폭(36px)에 맞춰 가운데 정렬 — ✓ 왼쪽 끝이 이모티콘 박스 왼쪽 시작선과 일치
 // v1.2.19: 같은 버전에 이어 넣은 수정(주간 체크표 색·하단 탭 색·체크 배지 제거·날씨 이모지 크기·만다라트 핵심 칸 색)이 캐시에 남지 않도록 r5로 올림
-const CACHE = VERSION + '-r5';
+// v1.2.20: 버튼·포인트 색상 4종(계절별 네이비·그린·레드·브라운) + 연동 하이라이트(--sky-soft) · 구글 일정 칩/행 연동 · 동기화 반영 시 테마 즉시 적용 — 새 버전이므로 r1
+const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.19', './css/style.css?v=1.2.19',
-  './js/data.js?v=1.2.19', './js/util.js?v=1.2.19', './js/lectionary.js?v=1.2.19', './js/torah-data.js?v=1.2.19', './js/torah.js?v=1.2.19', './js/google-calendar.js?v=1.2.19', './js/store.js?v=1.2.19', './js/sync.js?v=1.2.19', './js/ui.js?v=1.2.19',
-  './js/views-shared.js?v=1.2.19', './js/views-today.js?v=1.2.19', './js/views-calendar.js?v=1.2.19', './js/views-ministry.js?v=1.2.19', './js/views-more.js?v=1.2.19', './js/app.js?v=1.2.19',
+  './', './index.html', './manifest.json?v=1.2.20', './css/style.css?v=1.2.20',
+  './js/data.js?v=1.2.20', './js/util.js?v=1.2.20', './js/lectionary.js?v=1.2.20', './js/torah-data.js?v=1.2.20', './js/torah.js?v=1.2.20', './js/google-calendar.js?v=1.2.20', './js/store.js?v=1.2.20', './js/sync.js?v=1.2.20', './js/ui.js?v=1.2.20',
+  './js/views-shared.js?v=1.2.20', './js/views-today.js?v=1.2.20', './js/views-calendar.js?v=1.2.20', './js/views-ministry.js?v=1.2.20', './js/views-more.js?v=1.2.20', './js/app.js?v=1.2.20',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.19', './icons/icon-512.png?v=1.2.19', './icons/icon-maskable-192.png?v=1.2.19', './icons/icon-maskable-512.png?v=1.2.19', './icons/apple-touch-icon.png?v=1.2.19'
+  './icons/icon-192.png?v=1.2.20', './icons/icon-512.png?v=1.2.20', './icons/icon-maskable-192.png?v=1.2.20', './icons/icon-maskable-512.png?v=1.2.20', './icons/apple-touch-icon.png?v=1.2.20'
 ];
 
 self.addEventListener('install', (e) => {

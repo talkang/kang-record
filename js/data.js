@@ -25,6 +25,15 @@ const BG_THEMES = {
   '연두': { paper: '#f4f7ec', grid: '#dfe8cf', frame: '#2f4a3a', accent: '#2e7d4f', soft: '#dcebd9' }
 };
 
+// v1.2.20: 버튼·포인트 색상 4종 — 계절에 따라 고른다 (settings.btnColor, 기본 'navy')
+// accent: 진한 버튼색(--btn-soft-accent) · active: 누를 때 · ink: 버튼 글씨 · soft: 연동 하이라이트(--sky-soft) · softActive: 하이라이트 누를 때
+const BTN_COLORS = {
+  navy:  { label: '네이비', accent: '#011337', active: '#0b2558', ink: '#ffffff', soft: '#e4effb', softActive: '#d3e5f8' },
+  green: { label: '그린',   accent: '#00704A', active: '#00583a', ink: '#ffffff', soft: '#e2f2eb', softActive: '#cfe9dd' },
+  red:   { label: '레드',   accent: '#7E1924', active: '#65131c', ink: '#ffffff', soft: '#f7e7e9', softActive: '#efd5d9' },
+  brown: { label: '브라운', accent: '#5A3E36', active: '#47302a', ink: '#ffffff', soft: '#f2ebe5', softActive: '#e6dcd3' }
+};
+
 // 매일 체크 6종 — 앞의 다섯은 원탭 체크, 마지막 수면시간은 시간(0.5시간 단위)까지 기록
 // v1.2.9: 여섯째 '다이어트' 추가 (18시 이후 금식 — hint는 툴팁·읽어주기용)
 // v1.2.11: 더보기 → 일일 체크 항목 관리에서 기본 항목을 숨기거나 새 항목을 추가할 수 있다 (기본값은 그대로)
