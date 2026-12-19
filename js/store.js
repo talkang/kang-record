@@ -10,6 +10,8 @@ const Store = (() => {
     version: 1,
     settings: {
       bg: '아이보리', dark: false,
+      // v1.2.13: 글꼴 — 'serif'(기본 서체: 고운바탕·고운돋움) | 'system'(기기 시스템 폰트)
+      font: 'serif',
       churchName: '한신교회', ownerName: '',
       // v1.2.11: 일일 체크 항목 목록 [{ key, label, short, icon, color, type?, hint?, builtin, hidden }] — 더보기에서 숨김·추가·삭제
       routineItems: ROUTINE_ITEMS.map(it => ({ ...it, builtin: true, hidden: false }))
@@ -110,6 +112,7 @@ const Store = (() => {
       else { seed(); save(true); }
     } catch (e) { console.warn('불러오기 실패', e); }
     if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
+    if (state.settings.font !== 'system') state.settings.font = 'serif'; // v1.2.13: 글꼴 (기본 'serif', 옛 저장값·백업에 없으면 기본 서체)
     if (migrated) save(true);
   }
 
@@ -161,7 +164,7 @@ const Store = (() => {
     get s() { return state; }, KEY,
     load, save, change, onChange,
     tasksOn, eventsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
-    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); save(true); listeners.forEach(l => l()); },
+    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); if (state.settings.font !== 'system') state.settings.font = 'serif'; save(true); listeners.forEach(l => l()); },
     migrateRoutineNames
   };
 })();

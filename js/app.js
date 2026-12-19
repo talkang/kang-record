@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.12';
+const APP_VERSION = '1.2.13';
 
 const App = {
   tab: 'today',
@@ -79,6 +79,13 @@ const App = {
     const meta = document.querySelector('meta[name="theme-color"]');
     // v1.2.9: 안드로이드 하단 시스템 내비게이션 바가 종이색(황토색)으로 물들지 않도록 항상 검정 바탕
     if (meta) meta.setAttribute('content', '#000000');
+  },
+
+  // v1.2.13: 글꼴 전환 — 'serif'(기본 서체: 고운바탕·고운돋움) / 'system'(기기 시스템 폰트)
+  // :root[data-font="system"] 에서 --title-font · --body-font 를 시스템 글꼴로 바꿔 앱 전체(스플래시·본문·입력창·버튼)에 적용한다.
+  applyFont() {
+    const f = Store.s.settings.font === 'system' ? 'system' : 'serif';
+    document.documentElement.dataset.font = f;
   }
 };
 
@@ -123,6 +130,7 @@ const QuickInput = {
 (function boot() {
   Store.load();
   App.applyTheme();
+  App.applyFont();
   App.renderTabbar();
   App.refresh(true);
   Store.onChange(() => App.refresh());

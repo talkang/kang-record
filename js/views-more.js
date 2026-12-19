@@ -99,7 +99,7 @@ const MoreView = {
       </section>
 
       <section class="section card">
-        <div class="section-head"><h3>테마</h3><span class="hint">밝게/어둡게 · 종이색</span></div>
+        <div class="section-head"><h3>테마</h3><span class="hint">밝게/어둡게 · 종이색 · 글꼴</span></div>
         <div class="seg small">
           <button type="button" class="seg-btn ${!s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="0">☀ 밝게</button>
           <button type="button" class="seg-btn ${s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="1">🌙 어둡게</button>
@@ -107,6 +107,12 @@ const MoreView = {
         <div class="swatches">
           ${Object.entries(BG_THEMES).map(([name, th]) => `<button type="button" class="swatch ${s.settings.bg === name ? 'on' : ''}" data-act="theme-bg" data-bg="${name}"><i style="background:${th.paper};border-color:${th.frame};box-shadow:inset 0 0 0 3px ${th.soft}"></i><span>${name}</span></button>`).join('')}
         </div>
+        <label class="f">글꼴</label>
+        <div class="seg small" role="group" aria-label="글꼴 선택">
+          <button type="button" class="seg-btn ${s.settings.font !== 'system' ? 'on' : ''}" data-act="font-set" data-v="serif">기본 서체</button>
+          <button type="button" class="seg-btn ${s.settings.font === 'system' ? 'on' : ''}" data-act="font-set" data-v="system">시스템 폰트</button>
+        </div>
+        <p class="small muted" style="margin:6px 0 0;line-height:1.6">기본 서체는 고운바탕·고운돋움 글꼴, 시스템 폰트는 이 기기의 기본 글꼴입니다.</p>
       </section>
 
       <section class="section card" id="routineCfgCard">
@@ -143,7 +149,7 @@ const MoreView = {
       </section>
 
       <section class="section card about">
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.12" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.12'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.13" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.13'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -205,6 +211,7 @@ const MoreView = {
       else if (a === 'more-mnext') { this.shiftMonth(1); }
       else if (a === 'theme-dark') { Store.change(st => { st.settings.dark = el.dataset.v === '1'; }); App.applyTheme(); }
       else if (a === 'theme-bg') { Store.change(st => { st.settings.bg = el.dataset.bg; }); App.applyTheme(); }
+      else if (a === 'font-set') { Store.change(st => { st.settings.font = el.dataset.v === 'system' ? 'system' : 'serif'; }); App.applyFont(); }
       else if (a === 'export-json') this.exportJSON();
       else if (a === 'import-json') this.importJSON();
       else if (a === 'import-ics') this.importICS();
@@ -257,7 +264,7 @@ const MoreView = {
       const recDays = Object.values(obj.records || {}).filter(r => r && ((r.text || '').trim() || (r.gratitude || '').trim() || (Array.isArray(r.ledger) && r.ledger.length))).length;
       const ok = await UI.confirm(`이 백업으로 되돌릴까요?<br>할 일 ${obj.tasks.length}개 · 일정 ${(obj.events || []).length}개 · 기도 ${(obj.prayers || []).length}개 · 회의 ${(obj.meetings || []).length}개 · 꿈 ${(obj.dreams || []).length}개 · 일일 기록 ${recDays}일<br><b>지금 자료가 이 백업으로 바뀝니다.</b>`, '되돌리기');
       if (!ok) return;
-      Store.replaceAll(obj); App.applyTheme(); App.refresh();
+      Store.replaceAll(obj); App.applyTheme(); App.applyFont(); App.refresh();
       UI.toast('백업으로 되돌렸습니다');
     } catch (err) {
       UI.modal({ title: '불러오지 못했습니다', body: `<p>${esc(err.message)}</p>` });

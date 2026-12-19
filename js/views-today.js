@@ -11,9 +11,10 @@ function addTaskFromInput(root, k) {
 
 function wonFmt(n) { return Math.round(+n || 0).toLocaleString('ko-KR'); }
 
-// ── 날짜 카드 미니 달력 (v1.2.12) ──
+// ── 날짜 카드 미니 달력 (v1.2.12 · v1.2.13 다듬기) ──
 // 오늘 화면 날짜 카드 왼쪽에 보고 있는 날짜(k)가 속한 달을 7열(일~토)로 담는다.
-// k가 속한 한 주(일~토 7칸 전체)에 둥근 하이라이트 띠, k는 진한 원, 오늘은 작은 점으로 짚어 준다.
+// v1.2.13: 외곽선·배경 박스 없이 종이 위에 바로 얹고, k가 속한 한 주(일~토 7칸 전체)는
+// 끝이 네모난 형광펜 띠(테두리 없음)로 칠한다. k는 진한 원, 오늘은 작은 점으로 짚어 준다.
 // 날짜를 누르면 그 날로 바로 이동한다(data-act="mc-go").
 function miniCalendarHTML(k) {
   const d = D.parse(k);
@@ -213,9 +214,12 @@ const TodayView = {
           ${miniCalendarHTML(k)}
           <div class="dc-info">
             <div class="dc-head">
-              <div class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}">${d.getDate()}</div>
-              <div class="dc-ymd">${d.getFullYear()}년 ${d.getMonth() + 1}월 · ${DOW[dow]}요일</div>
-              ${Weather.buttonHTML(k)}
+              <div class="dc-stepper">
+                <button type="button" class="btn sm icon dc-step" data-act="prev" aria-label="이전 날짜">‹</button>
+                <div class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}">${d.getDate()}</div>
+                <button type="button" class="btn sm icon dc-step" data-act="next" aria-label="다음 날짜">›</button>
+              </div>
+              <div class="dc-ymd">${d.getFullYear()}년 ${d.getMonth() + 1}월 · ${DOW[dow]}요일${Weather.buttonHTML(k)}</div>
             </div>
             ${Dday.badgesHTML(k)}
             <div class="dc-meta">${lun ? esc(lun) + ' · ' : ''}올해 ${doy}번째 날 · ${diy - doy}일 남음</div>
@@ -224,11 +228,6 @@ const TodayView = {
                 <span class="season-chip" style="background:${SEASON_COLORS[season] || '#2e7d4f'}">${season}</span>
                 ${hol.map(h => `<span class="holiday-chip">${esc(h)}</span>`).join('')}
                 ${church.map(c => `<span class="church-chip">✝ ${esc(c)}</span>`).join('')}
-              </div>
-              <div class="dc-nav">
-                <button type="button" class="btn sm icon" data-act="prev" aria-label="어제">‹</button>
-                <button type="button" class="btn sm ${k === today ? 'dark' : ''}" data-act="today">오늘</button>
-                <button type="button" class="btn sm icon" data-act="next" aria-label="내일">›</button>
               </div>
             </div>
           </div>
@@ -242,12 +241,10 @@ const TodayView = {
             <label class="daily-label" for="dayNote">오늘 기록</label>
             <textarea id="dayNote" rows="3" placeholder="오늘 하루를 자유롭게 적어 보세요…">${esc(rec.text || '')}</textarea>
           </div>
-          <div class="daily-sep" role="separator"></div>
           <div class="daily-field df-grat">
             <label class="daily-label grat" for="grat">감사</label>
             <textarea id="grat" rows="2" placeholder="오늘 감사한 일을 적어 보세요…">${esc(rec.gratitude || '')}</textarea>
           </div>
-          <div class="daily-sep" role="separator"></div>
           <div class="daily-field df-ledger">
             <label class="daily-label fin">수입·지출</label>
             <div class="ld-form">
@@ -365,7 +362,6 @@ const TodayView = {
       else if (a === 'mc-go') App.go('today', el.dataset.k);
       else if (a === 'wx-pick') this.openWeatherPicker(root, k);
       else if (a === 'wx-set') { const w = el.dataset.w || ''; this.closeWeatherPicker(); Weather.set(k, w); UI.toast(w ? '날씨를 기록했습니다' : '날씨를 지웠습니다'); }
-      else if (a === 'today') App.go('today', D.today());
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
       else if (a === 'rt-toggle') Routine.toggle(k, el.dataset.key);
       else if (a === 'rt-manage') App.go('more');
