@@ -53,6 +53,8 @@ const MoreView = {
     const ws = D.weekStart(today), wTo = D.add(ws, 6);
     const wks = this.stats(ws, wTo);
     const nGoogle = (typeof GOOGLE_CALENDAR_RAW !== 'undefined') ? GOOGLE_CALENDAR_RAW.length : 0;
+    const nMyIcs = s.events.filter(e => e.importId).length; // v1.2.28: 내 구글 캘린더 .ics로 가져온 일정
+    const showBuiltin = s.settings.showBuiltinGoogle !== false; // v1.2.28: 기본 내장 캘린더 표시 여부(기본 켜짐)
     const lk = LedgerLock.isUnlocked();
     const btnColor = (typeof BTN_COLORS !== 'undefined' && BTN_COLORS[s.settings.btnColor]) ? s.settings.btnColor : 'navy'; // v1.2.20: 버튼·포인트 색상
 
@@ -127,6 +129,26 @@ const MoreView = {
         ${this.routineCfgHTML()}
       </section>
 
+      <section class="section card" id="gcalConnectCard">
+        <div class="section-head"><h3><svg class="sec-gcal-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>내 구글 캘린더 연결</h3><span class="hint">.ics 불러오기</span></div>
+        <div class="gcal-status">내 .ics 일정 <b id="myIcsCount">${nMyIcs}개</b>${nMyIcs ? '' : ' · 아직 연결하지 않았습니다'}</div>
+        <div class="gcal-actions">
+          <button type="button" class="btn dark gcal-import" data-act="import-ics">내 구글 캘린더 .ics 불러오기</button>
+          <button type="button" class="btn gcal-clear" data-act="clear-ics"${nMyIcs ? '' : ' disabled'}>내 .ics 일정 지우기</button>
+        </div>
+        <details class="gcal-guide">
+          <summary>처음이신가요? 구글 캘린더 .ics 내보내기 3단계</summary>
+          <ol>
+            <li><b>PC·웹 Google 캘린더</b>(calendar.google.com)를 엽니다.</li>
+            <li>오른쪽 위 <b>⚙ 설정</b> → 왼쪽 <b>내 캘린더</b>에서 연결할 캘린더를 고르고 <b>캘린더 내보내기(.ics)</b>를 누릅니다. (또는 설정 → <b>가져오기 및 내보내기 → 내보내기</b>)</li>
+            <li>내려받은 <b>.ics</b> 파일을 위 <b>내 구글 캘린더 .ics 불러오기</b> 버튼으로 고릅니다.</li>
+          </ol>
+          <p class="small muted" style="margin:6px 0 0;line-height:1.65">스마트폰 Google 캘린더 앱에는 내보내기 메뉴가 없어 PC·웹에서 .ics 파일을 받아야 합니다. 파일을 휴대폰으로 옮긴 뒤 불러와도 되고, 이미 가져온 일정은 다시 불러와도 중복되지 않습니다.</p>
+        </details>
+        <label class="checkrow gcal-toggle"><input type="checkbox" data-act="builtin-google" ${showBuiltin ? 'checked' : ''}> <span>기본 내장 캘린더(강전도사님·교회 일정 ${nGoogle}개) 표시</span></label>
+        <p class="small muted" style="margin:2px 0 0;line-height:1.65">처음 설치한 분은 이 상자를 끄고 내 .ics 일정만 볼 수 있습니다. 끄면 오늘 일정·달력·디데이에서 기본 내장 일정이 숨겨집니다(기본값: 켜짐).</p>
+      </section>
+
       <section class="section card" id="syncCard">
         <div class="section-head"><h3>구글 드라이브 동기화</h3><span class="hint">폰 ↔ 태블릿 자동</span></div>
         <div class="sync-state"><span class="sync-dot" id="syncDot" data-state="${typeof Sync !== 'undefined' ? Sync.statusState() : 'idle'}"></span><span id="syncStatusText">${typeof Sync !== 'undefined' ? esc(Sync.statusText()) : '자동 동기화 꺼짐'}</span></div>
@@ -171,7 +193,7 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.27" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.27'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.28" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.28'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -255,6 +277,7 @@ const MoreView = {
       else if (a === 'sync-now') this.syncNow();
       else if (a === 'sync-pull') this.syncPull();
       else if (a === 'import-ics') this.importICS();
+      else if (a === 'clear-ics') this.clearICS();
       else if (a === 'export-ics') this.exportICS();
       else if (a === 'lock-unlock') LedgerLock.openUnlock();
       else if (a === 'lock-setup') LedgerLock.openChange();
@@ -286,6 +309,11 @@ const MoreView = {
     // 항목 표시/숨김 체크박스 (change)
     UI.delegate(root, 'change', 'input[data-act="rtcfg-toggle"]', (e, el) => {
       RoutineCfg.toggle(el.dataset.key);
+    });
+    // v1.2.28: 기본 내장 캘린더(강전도사님·교회 일정) 표시 켜기/끄기 — 처음 설치한 사람용
+    UI.delegate(root, 'change', 'input[data-act="builtin-google"]', (e, el) => {
+      Store.change(st => { st.settings.showBuiltinGoogle = !!el.checked; });
+      UI.toast(el.checked ? '기본 내장 캘린더를 표시합니다' : '기본 내장 캘린더를 숨겼습니다 · 내 .ics 일정만 보입니다');
     });
     const rcName = $('#rcName', root);
     rcName && rcName.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addRoutineItem(root); } });
@@ -431,23 +459,38 @@ const MoreView = {
     }
   },
 
+  // v1.2.28: 내 구글 캘린더 .ics 불러오기 — 기존 .ics 파서를 그대로 쓰고, 설명(메모) 보존·이미 가져온 일정 건너뜀 안내를 더했다
   async importICS() {
     const txt = await UI.pickFile('.ics,.ical,text/calendar'); if (!txt) return;
+    if (!txt.trim()) { UI.toast('파일이 비어 있습니다'); return; }
     let evs;
     try { evs = parseICS(txt, 'ICS 파일'); } catch (err) { UI.modal({ title: '일정을 읽지 못했습니다', body: esc(err.message) }); return; }
     if (!evs.length) { UI.toast('가져올 일정을 찾지 못했습니다'); return; }
-    const ok = await UI.confirm(`일정 <b>${evs.length}개</b>를 가져올까요?<br>이미 가져온 일정은 건너뜁니다.`, '가져오기');
+    const have = new Set(Store.s.events.filter(x => x.importId).map(x => x.importId));
+    const addList = evs.filter(e => !have.has(e.id));
+    const dup = evs.length - addList.length;
+    if (!addList.length) { UI.toast(`이미 가져온 일정 ${dup}개뿐입니다 — 새로 가져올 일정이 없습니다`); return; }
+    const ok = await UI.confirm(`내 구글 캘린더 .ics에서 일정 <b>${evs.length}개</b>를 찾았습니다.<br>${dup ? `이미 가져온 ${dup}개를 빼고 ` : ''}<b>${addList.length}개</b>를 가져올까요?`, '가져오기');
     if (!ok) return;
     let added = 0;
-    Store.change(st => evs.forEach(e => {
-      if (st.events.some(x => x.importId === e.id)) return;
+    Store.change(st => addList.forEach(e => {
       st.events.push({
         id: uid(), importId: e.id, date: e.date, start: e.start || null, end: e.end || null, allDay: !!e.allDay,
-        title: e.title || '(제목 없음)', place: e.place || '', note: ''
+        title: e.title || '(제목 없음)', place: e.place || '', note: e.note || ''
       });
       added++;
     }));
-    UI.toast(`일정 ${added}개를 가져왔습니다`);
+    UI.toast(`내 .ics 일정 ${added}개를 가져왔습니다`);
+  },
+
+  // v1.2.28: 내 .ics 일정 지우기 — .ics로 가져온 일정(importId 있음)만 지우고 직접 적은 일정은 남긴다
+  async clearICS() {
+    const n = Store.s.events.filter(e => e.importId).length;
+    if (!n) { UI.toast('지울 내 .ics 일정이 없습니다'); return; }
+    const ok = await UI.confirm(`내 .ics 일정 <b>${n}개</b>를 지울까요?<br>직접 적은 일정과 기본 내장 캘린더는 그대로 남습니다.`, '지우기');
+    if (!ok) return;
+    Store.change(st => { st.events = st.events.filter(e => !e.importId); });
+    UI.toast(`내 .ics 일정 ${n}개를 지웠습니다`);
   },
 
   exportICS() {

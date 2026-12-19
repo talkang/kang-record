@@ -1,7 +1,7 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.27';
+const VERSION = 'kang-haru-v1.2.28';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
 // v1.2.18: 구글 드라이브 자동 동기화(js/sync.js 추가) · 주요 액션 버튼 #011337 · 기도 탭 활성 필터 #011337 — 새 버전이므로 r1
 // v1.2.19: 오늘의 체크 헤더(✓·0/6)를 아이콘 타일 폭(36px)에 맞춰 가운데 정렬 — ✓ 왼쪽 끝이 이모티콘 박스 왼쪽 시작선과 일치
@@ -14,13 +14,14 @@ const VERSION = 'kang-haru-v1.2.27';
 // v1.2.25: 미니 달력 오늘/선택 날짜 동그라미(.dm-day.sel) — 고정 형광 노랑(#f4e842·#c9a000) → 고른 버튼색(var(--btn-soft-accent)) 테두리·숫자로 연동(네이비·딥 그린·레드·브라운·다크 #f4e842) — 새 버전이므로 r1
 // v1.2.26: 미니 달력 오늘 동그라미(.dm-day.sel) — v1.2.25의 버튼색 연동을 되돌려 형광 노랑 복원(라이트 #f4e842 테두리 + #c9a000 그림자, 다크 0 0 8px rgba(244,232,66,.35)). 주간 하이라이트 띠(.dm-week.this-week)는 var(--sky-soft) 연동 유지 — 새 버전이므로 r1
 // v1.2.27: 오늘 화면 디데이 배지(.dday-badge) — 연베이지(#f7ecc8/#7a5600)·금색 today를 형광 노랑(#f4e842) 바탕 + 진한 글씨(#1c1a14, 다크 #171c18)로 강조(테두리 #e5d825). 지난 디데이(.past)는 은은하게 유지 — 새 버전이므로 r1
+// v1.2.28: 미니 달력 탭 → 달력 → 월간 이동 · 날짜를 누르면 일정 추가(오늘 큰 날짜·주간 왼쪽 날짜·월간 선택 날짜 한 번 더·체크표 요일 헤더·상세 날짜 헤더) · 더보기 → 내 구글 캘린더 연결(.ics 불러오기·3단계 안내·기본 내장 캘린더 표시 켜기/끄기·내 .ics 일정 개수/지우기) — 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.27', './css/style.css?v=1.2.27',
-  './js/data.js?v=1.2.27', './js/util.js?v=1.2.27', './js/lectionary.js?v=1.2.27', './js/torah-data.js?v=1.2.27', './js/torah.js?v=1.2.27', './js/google-calendar.js?v=1.2.27', './js/store.js?v=1.2.27', './js/sync.js?v=1.2.27', './js/ui.js?v=1.2.27',
-  './js/views-shared.js?v=1.2.27', './js/views-today.js?v=1.2.27', './js/views-calendar.js?v=1.2.27', './js/views-ministry.js?v=1.2.27', './js/views-more.js?v=1.2.27', './js/app.js?v=1.2.27',
+  './', './index.html', './manifest.json?v=1.2.28', './css/style.css?v=1.2.28',
+  './js/data.js?v=1.2.28', './js/util.js?v=1.2.28', './js/lectionary.js?v=1.2.28', './js/torah-data.js?v=1.2.28', './js/torah.js?v=1.2.28', './js/google-calendar.js?v=1.2.28', './js/store.js?v=1.2.28', './js/sync.js?v=1.2.28', './js/ui.js?v=1.2.28',
+  './js/views-shared.js?v=1.2.28', './js/views-today.js?v=1.2.28', './js/views-calendar.js?v=1.2.28', './js/views-ministry.js?v=1.2.28', './js/views-more.js?v=1.2.28', './js/app.js?v=1.2.28',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2', './fonts/Jusomi.woff2',
-  './icons/icon-192.png?v=1.2.27', './icons/icon-512.png?v=1.2.27', './icons/icon-maskable-192.png?v=1.2.27', './icons/icon-maskable-512.png?v=1.2.27', './icons/apple-touch-icon.png?v=1.2.27'
+  './icons/icon-192.png?v=1.2.28', './icons/icon-512.png?v=1.2.28', './icons/icon-maskable-192.png?v=1.2.28', './icons/icon-maskable-512.png?v=1.2.28', './icons/apple-touch-icon.png?v=1.2.28'
 ];
 
 self.addEventListener('install', (e) => {

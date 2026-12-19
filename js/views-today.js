@@ -11,11 +11,12 @@ function addTaskFromInput(root, k) {
 
 function wonFmt(n) { return Math.round(+n || 0).toLocaleString('ko-KR'); }
 
-// ── 날짜 카드 미니 달력 (v1.2.12 · v1.2.13 다듬기) ──
+// ── 날짜 카드 미니 달력 (v1.2.12 · v1.2.13 다듬기 · v1.2.28 월간 달력 바로가기) ──
 // 오늘 화면 날짜 카드 왼쪽에 보고 있는 날짜(k)가 속한 달을 7열(일~토)로 담는다.
 // v1.2.13: 외곽선·배경 박스 없이 종이 위에 바로 얹고, k가 속한 한 주(일~토 7칸 전체)는
 // 끝이 네모난 형광펜 띠(테두리 없음)로 칠한다. k는 진한 원, 오늘은 작은 점으로 짚어 준다.
-// 날짜를 누르면 그 날로 바로 이동한다(data-act="mc-go").
+// v1.2.28: 미니 달력 전체가 버튼이다(role="button" · tabindex="0") — 누르면 보고 있던 날짜(App.date)가
+// 속한 달의 `달력 → 월간` 보기로 바로 이동한다(data-act="mc-month"). 날짜 칸은 표시용 span.
 function miniCalendarHTML(k) {
   const d = D.parse(k);
   const y = d.getFullYear(), m = d.getMonth();
@@ -34,12 +35,11 @@ function miniCalendarHTML(k) {
       const sel = ck === k, isToday = ck === today;
       if (sel) hasSel = true;
       const cls = ['dm-day', i === 0 ? 'sun' : i === 6 ? 'sat' : '', out ? 'out' : '', isToday ? 'today' : '', sel ? 'sel' : ''].filter(Boolean).join(' ');
-      const label = `${cur.getFullYear()}년 ${cur.getMonth() + 1}월 ${cur.getDate()}일 ${DOW[i]}요일${isToday ? ' (오늘)' : ''}`;
-      cells.push(`<button type="button" class="${cls}" data-act="mc-go" data-k="${ck}" aria-label="${label}"${sel ? ' aria-current="date"' : ''}>${cur.getDate()}</button>`);
+      cells.push(`<span class="${cls}">${cur.getDate()}</span>`);
     }
     rows.push(`<div class="dm-week${hasSel ? ' this-week' : ''}">${cells.join('')}</div>`);
   }
-  return `<div class="dc-mini" role="group" aria-label="${y}년 ${m + 1}월 미니 달력">
+  return `<div class="dc-mini" role="button" tabindex="0" data-act="mc-month" aria-label="${y}년 ${m + 1}월 미니 달력 · 눌러서 월간 달력 열기" title="눌러서 월간 달력 열기">
     <div class="dm-head"><span class="dm-month">${m + 1}월</span><span class="dm-year">${y}</span></div>
     <div class="dm-dow" aria-hidden="true">${DOW.map(x => `<span>${x}</span>`).join('')}</div>
     <div class="dm-weeks">${rows.join('')}</div>
@@ -239,7 +239,7 @@ const TodayView = {
             <div class="dc-head">
               <div class="dc-stepper">
                 <button type="button" class="btn sm icon dc-step" data-act="prev" aria-label="이전 날짜">‹</button>
-                <div class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}">${d.getDate()}</div>
+                <button type="button" class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}" data-act="ev-add" data-k="${k}" title="${D.label(k)} · 일정 추가" aria-label="${D.label(k)} 일정 추가">${d.getDate()}<span class="dc-plus" aria-hidden="true">＋</span></button>
                 <button type="button" class="btn sm icon dc-step" data-act="next" aria-label="다음 날짜">›</button>
               </div>
               <div class="dc-ymd">${d.getFullYear()}년 ${d.getMonth() + 1}월 · ${DOW[dow]}요일${Weather.buttonHTML(k)}</div>
@@ -293,7 +293,7 @@ const TodayView = {
 
         ${App.showWeekly ? `<section class="card weekly-card">
           <div class="section-head"><h3>주간 보기</h3><span class="hint">${RoutineWeek.rangeLabel()}</span><span class="spacer"></span><button type="button" class="btn sm" data-act="weekly-toggle">접기</button></div>
-          ${RoutineWeek.render()}
+          ${RoutineWeek.render(undefined, k)}
         </section>` : ''}
       </div>
 
@@ -382,7 +382,8 @@ const TodayView = {
       const a = el.dataset.act;
       if (a === 'prev') App.go('today', D.add(k, -1));
       else if (a === 'next') App.go('today', D.add(k, 1));
-      else if (a === 'mc-go') App.go('today', el.dataset.k);
+      else if (a === 'mc-month') { App.calMode = 'month'; App.go('calendar', App.date); } // v1.2.28: 미니 달력 → 달력 → 월간
+      else if (a === 'ev-add') openEventAdd(el.dataset.k || k); // v1.2.28: 날짜를 누르면 그 날짜로 일정 추가
       else if (a === 'wx-pick') this.openWeatherPicker(root, k);
       else if (a === 'wx-set') { const w = el.dataset.w || ''; this.closeWeatherPicker(); Weather.set(k, w); UI.toast(w ? '날씨를 기록했습니다' : '날씨를 지웠습니다'); }
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
@@ -401,11 +402,23 @@ const TodayView = {
       else if (a === 't-del') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.remove(t); }
       else if (a === 't-add') addTaskFromInput(root, k);
       else if (a === 'bring') TaskUI.bringLeftovers(k);
-      else if (a === 'new-event') openEventDialog({ date: k, start: '09:00', end: '10:00' }, true);
+      else if (a === 'new-event') openEventAdd(el.dataset.k || k);
       else if (a === 'ev-open') handleEventOpen(el.dataset.id);
       else if (a === 'torah-read') Torah.openReading(k);
     });
-    RoutineWeek.bindActions(root, (day) => App.go('today', day));
+    // v1.2.28: role="button" 미니 달력 — Enter·Space 키로도 월간 달력 열기
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = e.target && e.target.closest ? e.target.closest('[role="button"][data-act]') : null;
+      if (!el || !root.contains(el)) return;
+      e.preventDefault();
+      el.click();
+    });
+    // v1.2.28: 주간 체크표 날짜 헤더 — 다른 날은 그 날로 이동, 이미 보고 있는 날은 한 번 더 누르면 일정 추가
+    RoutineWeek.bindActions(root, (day) => {
+      if (day === App.date) openEventAdd(day);
+      else App.go('today', day);
+    });
 
     const inp = $('#newTask', root);
     inp && inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addTaskFromInput(root, k); } });

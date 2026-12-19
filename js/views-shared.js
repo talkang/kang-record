@@ -142,7 +142,7 @@ const Dday = {
       if (better(diff, cur.diff)) groups.set(key, { ev, diff });
     };
     (Store.s.events || []).forEach(e => { if (e.dday) consider(e, e.repeatId ? 'r:' + e.repeatId : 'e:' + e.id); });
-    if (typeof GoogleCalendar !== 'undefined') {
+    if (typeof GoogleCalendar !== 'undefined' && Store.s.settings.showBuiltinGoogle !== false) { // v1.2.28: 기본 내장 캘린더를 숨기면 디데이에서도 제외
       const map = Store.s.ddayGoogle || {};
       GoogleCalendar.all.forEach(e => { if (map[e.id]) consider(e, 'g:' + e.id); });
     }
@@ -310,11 +310,12 @@ const RoutineWeek = {
     const a = D.parse(ws), b = D.parse(D.add(ws, 6));
     return `${a.getMonth() + 1}/${a.getDate()}(일) ~ ${b.getMonth() + 1}/${b.getDate()}(토)`;
   },
-  render(ws = this.ws) {
+  // v1.2.28: sel(선택한 날짜)을 넘기면 그 요일 헤더를 .sel로 강조하고 '한 번 더 누르면 일정 추가' 안내를 붙인다
+  render(ws = this.ws, sel = '') {
     const days = this.days(ws); const today = D.today();
     const head = days.map(d => {
-      const dd = D.parse(d); const w = dd.getDay();
-      return `<th class="wk-day ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${d === today ? 'today' : '' }"><button type="button" data-act="wk-day" data-k="${d}" title="${D.label(d)} 열기"><span class="wk-dow">${DOW[w]}</span><b>${dd.getDate()}</b></button></th>`;
+      const dd = D.parse(d); const w = dd.getDay(); const isSel = d === sel;
+      return `<th class="wk-day ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${d === today ? 'today' : '' } ${isSel ? 'sel' : ''}"><button type="button" data-act="wk-day" data-k="${d}" title="${D.label(d)}${isSel ? ' · 한 번 더 누르면 일정 추가' : ' 열기'}"><span class="wk-dow">${DOW[w]}</span><b>${dd.getDate()}</b></button></th>`;
     }).join('');
     const active = RoutineCfg.active();
     const rows = active.map(it => {
@@ -518,6 +519,11 @@ function openEventDialog(e, isNew = !e.id) {
         }
       }]
   });
+}
+
+// v1.2.28: 날짜(YYYY-MM-DD)를 받아 그 날짜로 새 일정 모달을 연다 — 날짜·시작(09:00)·끝(10:00)이 미리 채워진다
+function openEventAdd(k) {
+  openEventDialog({ date: k || D.today(), start: '09:00', end: '10:00' }, true);
 }
 
 // 일정 한 줄 (오늘·달력 선택 날짜 목록에서 같이 씀)

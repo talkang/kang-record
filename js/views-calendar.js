@@ -55,10 +55,11 @@ const CalendarView = {
           const dots = [
             ...Store.eventsOn(c).slice(0, 3).map(e => `<i class="d ${e.google ? 'g' : 'u'}"></i>`),
             evs > 3 ? `<i class="d more">+</i>` : '',
-            tks ? `<i class="d t"></i>` : ''
+            tks ? `<i class="d t"></i>` : '',
+            c === sel ? '<i class="madd" aria-hidden="true">＋</i>' : '' // v1.2.28: 선택된 날짜 칸의 ＋ 힌트 — 한 번 더 누르면 일정 추가
           ].join('');
           return `<button type="button" class="mcell ${c.slice(5, 7) !== pad(m) ? 'out' : ''} ${c === sel ? 'sel' : ''} ${c === today ? 'today' : ''} ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${hol.length ? 'hol' : ''}"
-            data-act="cal-sel" data-k="${c}" title="${D.label(c)} · ${Calendar.season(c)}${hol.length ? ' · ' + esc(hol.join(', ')) : ''}${ch.length ? ' · ' + esc(ch.join(', ')) : ''}">
+            data-act="cal-sel" data-k="${c}" title="${D.label(c)} · ${Calendar.season(c)}${hol.length ? ' · ' + esc(hol.join(', ')) : ''}${ch.length ? ' · ' + esc(ch.join(', ')) : ''}${c === sel ? ' · 한 번 더 누르면 일정 추가' : ''}">
             <span class="mc-top"><span class="dn">${dd.getDate()}</span><i class="sdot" style="background:${SEASON_COLORS[season] || '#2e7d4f'}"></i></span>
             ${lunTxt ? `<span class="lun">${lunTxt}</span>` : ''}
             ${hol.length ? `<span class="hn">${esc(hol[0])}</span>` : ''}
@@ -87,13 +88,15 @@ const CalendarView = {
         ...tasks.slice(0, 3).map(t => `<span class="wr-task ${t.status === 'done' ? 'done' : ''}"><b style="color:var(--${t.pri})">${t.pri}</b> ${esc(t.title)}</span>`),
         ...(tasks.length > 3 ? [`<span class="wr-more">할 일 +${tasks.length - 3}</span>`] : [])
       ].join('');
-      return `<button type="button" class="wrow ${k === sel ? 'sel' : ''} ${k === today ? 'today' : ''} ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${hol.length ? 'hol' : ''}" data-act="cal-sel" data-k="${k}">
-        <span class="wr-date"><b>${dd.getDate()}</b><span>${DOW[w]}</span></span>
-        <span class="wr-body">
+      // v1.2.28: 행 전체가 버튼이던 것을 날짜(일정 추가 버튼)와 내용(그 날 보기 버튼)으로 나눈다
+      //  — 왼쪽 날짜/요일(.wr-date.wday)을 누르면 그 날짜로 일정 추가 모달, 오른쪽 내용(.wr-body)을 누르면 그 날 선택
+      return `<div class="wrow ${k === sel ? 'sel' : ''} ${k === today ? 'today' : ''} ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${hol.length ? 'hol' : ''}">
+        <button type="button" class="wr-date wday" data-act="ev-add" data-k="${k}" title="${D.label(k)} · 일정 추가" aria-label="${D.label(k)} 일정 추가"><b>${dd.getDate()}</b><span class="wr-dow">${DOW[w]}</span><span class="wr-add" aria-hidden="true">＋</span></button>
+        <button type="button" class="wr-body" data-act="cal-sel" data-k="${k}" title="${D.label(k)} · 이 날 보기" aria-label="${D.label(k)} 보기">
           <span class="wr-meta"><i class="sdot" style="background:${SEASON_COLORS[season] || '#2e7d4f'}"></i>${Calendar.season(k)}${hol.length ? ` · <b class="hn">${esc(hol[0])}</b>` : ''}${ch.length ? ` · <b class="cn">✝ ${esc(ch[0])}</b>` : ''}${k === today ? ' · <b class="today-tag">오늘</b>' : ''}</span>
           ${items || '<span class="wr-empty">일정 없음</span>'}
-        </span>
-      </button>`;
+        </button>
+      </div>`;
     }).join('');
     return `<div class="cal-head">
         <button type="button" class="btn sm icon" data-act="cal-prev" aria-label="이전 주">‹</button>
@@ -123,7 +126,7 @@ const CalendarView = {
 
       <section class="section card selday-card">
         <div class="section-head">
-          <h3>${D.short(sel)}</h3>
+          <h3><button type="button" class="selday-date" data-act="ev-add" data-k="${sel}" title="${D.label(sel)} · 일정 추가" aria-label="${D.label(sel)} 일정 추가">${D.short(sel)}<span class="sd-plus" aria-hidden="true">＋</span></button></h3>
           <span class="season-chip" style="background:${SEASON_COLORS[season] || '#2e7d4f'}">${season}</span>
           <span class="spacer"></span>
           <button type="button" class="btn sm" data-act="goto-day">오늘 화면 ›</button>
@@ -145,7 +148,7 @@ const CalendarView = {
 
       <section class="section card" id="routineWeekCard">
         <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 ${RoutineCfg.active().length}종 · 일~토</span></div>
-        <div class="weekly-box">${RoutineWeek.render()}</div>
+        <div class="weekly-box">${RoutineWeek.render(undefined, sel)}</div>
       </section>
     </div>`;
 
@@ -160,9 +163,15 @@ const CalendarView = {
       else if (a === 'cal-prev') { if (mode === 'month') this.shiftMonth(-1); else this.shiftWeek(-1); }
       else if (a === 'cal-next') { if (mode === 'month') this.shiftMonth(1); else this.shiftWeek(1); }
       else if (a === 'cal-today') this.selectDate(D.today());
-      else if (a === 'cal-sel') this.selectDate(el.dataset.k);
+      else if (a === 'cal-sel') {
+        const k = el.dataset.k;
+        // v1.2.28: 월간 보기에서 이미 선택된 날짜를 한 번 더 누르면 그 날짜로 일정 추가 모달
+        if (mode === 'month' && k === App.calSel) openEventAdd(k);
+        else this.selectDate(k);
+      }
+      else if (a === 'ev-add') openEventAdd(el.dataset.k || App.calSel); // v1.2.28: 주간 날짜·상세 날짜 헤더 → 그 날짜로 일정 추가
       else if (a === 'goto-day') App.go('today', App.calSel);
-      else if (a === 'new-event') openEventDialog({ date: App.calSel, start: '09:00', end: '10:00' }, true);
+      else if (a === 'new-event') openEventAdd(el.dataset.k || App.calSel);
       else if (a === 'ev-open') handleEventOpen(el.dataset.id);
       else if (a === 't-toggle') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.toggle(t); }
       else if (a === 't-edit') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.edit(t); }
@@ -170,7 +179,11 @@ const CalendarView = {
       else if (a === 't-del') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.remove(t); }
       else if (a === 'cal-t-add') this.addTask(root);
     });
-    RoutineWeek.bindActions(root, (day) => this.selectDate(day));
+    // v1.2.28: 주간 체크표 날짜 헤더 — 다른 날은 그 날 선택, 이미 선택된 날은 한 번 더 누르면 일정 추가
+    RoutineWeek.bindActions(root, (day) => {
+      if (day === App.calSel) openEventAdd(day);
+      else this.selectDate(day);
+    });
     const inp = $('#calNewTask', root);
     inp && inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addTask(root); } });
   },

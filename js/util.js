@@ -205,6 +205,7 @@ function parseICS(text, sourceName) {
       const [name, ...ps] = ln.slice(0, i).split(';'); const params = ps.join(';'); const val = ln.slice(i + 1);
       if (name === 'SUMMARY') cur.title = unescape(val);
       else if (name === 'LOCATION') cur.place = unescape(val);
+      else if (name === 'DESCRIPTION') cur.note = unescape(val); // v1.2.28: 내 구글 캘린더 .ics 가져오기 — 설명(메모)도 보존
       else if (name === 'UID') cur.uid = val;
       else if (name === 'RRULE') cur.rrule = val;
       else if (name === 'DTSTART') { const t = toLocal(val, params); cur.date = t.date; cur.start = t.time; cur.allDay = !t.time; }
@@ -215,7 +216,7 @@ function parseICS(text, sourceName) {
   const expanded = [];
   const horizon = D.add(D.today(), 400), from = D.add(D.today(), -120);
   for (const e of out) {
-    const base = { title: e.title || '(제목 없음)', place: e.place || '', start: e.start, end: e.end, allDay: e.allDay, source: sourceName, readonly: true };
+    const base = { title: e.title || '(제목 없음)', place: e.place || '', note: e.note || '', start: e.start, end: e.end, allDay: e.allDay, source: sourceName, readonly: true };
     if (!e.rrule) { expanded.push({ ...base, id: 'ics-' + (e.uid || uid()) + e.date, date: e.date }); continue; }
     const r = Object.fromEntries(e.rrule.split(';').map(p => p.split('=')));
     const until = r.UNTIL ? `${r.UNTIL.slice(0, 4)}-${r.UNTIL.slice(4, 6)}-${r.UNTIL.slice(6, 8)}` : horizon;

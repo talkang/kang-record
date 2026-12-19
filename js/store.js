@@ -17,6 +17,8 @@ const Store = (() => {
       // v1.2.20: 버튼·포인트 색상 — 'navy'(기본 딥 네이비) | 'green' | 'red' | 'brown'
       btnColor: 'navy',
       churchName: '한신교회', ownerName: '',
+      // v1.2.28: 기본 내장 구글 캘린더(강전도사님·교회 일정) 표시 여부 — 기본값 true(기존 사용자 그대로), 처음 설치한 사람이 자기 .ics만 보고 싶을 때 끈다
+      showBuiltinGoogle: true,
       // v1.2.11: 일일 체크 항목 목록 [{ key, label, short, icon, color, type?, hint?, builtin, hidden }] — 더보기에서 숨김·추가·삭제
       routineItems: ROUTINE_ITEMS.map(it => ({ ...it, builtin: true, hidden: false }))
     },
@@ -135,6 +137,7 @@ const Store = (() => {
     if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
     if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; // v1.2.13: 글꼴 (기본 'serif', 옛 저장값·백업에 없으면 기본 서체) · v1.2.21: 'pencil' 허용
     if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; // v1.2.20: 버튼색 (옛 저장값·백업에 없으면 기본 딥 네이비)
+    if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; // v1.2.28: 기본 내장 구글 캘린더 표시 (옛 저장값·백업은 켜짐)
     if (migrated) save(true, { quiet: true });
   }
 
@@ -157,9 +160,9 @@ const Store = (() => {
 
   // ── 자주 쓰는 조회 ──
   const tasksOn = (k) => state.tasks.filter(t => t.date === k).sort((a, b) => a.pri.localeCompare(b.pri) || (a.order || 0) - (b.order || 0));
-  // 그날 일정: 구글 캘린더(기본 내장, 읽기 전용) + 내가 적은 일정
+  // 그날 일정: 구글 캘린더(기본 내장, 읽기 전용 · settings.showBuiltinGoogle이 false면 숨김) + 내가 적은 일정(.ics 가져온 일정 포함)
   const eventsOn = (k) => [
-    ...(typeof GoogleCalendar !== 'undefined' ? GoogleCalendar.on(k) : []),
+    ...(typeof GoogleCalendar !== 'undefined' && state.settings.showBuiltinGoogle !== false ? GoogleCalendar.on(k) : []),
     ...state.events.filter(e => e.date === k)
   ].sort((a, b) => (a.allDay ? '00' : a.start || '99').localeCompare(b.allDay ? '00' : b.start || '99'));
   const record = (k) => {
@@ -192,6 +195,7 @@ const Store = (() => {
       if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
       if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; // v1.2.21: 'pencil' 허용
       if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; // v1.2.20: 버튼색
+      if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; // v1.2.28: 기본 내장 구글 캘린더 표시
       localStorage.setItem(KEY, JSON.stringify(state));
       syncMeta.updatedAt = Number(updatedAt) || Date.now();
       syncMeta.dirty = false;
@@ -226,7 +230,7 @@ const Store = (() => {
     get s() { return state; }, KEY, SYNC_KEY,
     load, save, change, onChange,
     tasksOn, eventsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
-    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; /* v1.2.21: 'pencil' 허용 */ if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; save(true); listeners.forEach(l => l()); },
+    replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; /* v1.2.21: 'pencil' 허용 */ if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; save(true); listeners.forEach(l => l()); },
     migrateRoutineNames,
     applyRemote, userRecordCount, getSyncMeta, beginPush, markSynced
   };
