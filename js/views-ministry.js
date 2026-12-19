@@ -6,7 +6,7 @@ const PRAYER_CATS = ['개인', '가정', '교회', '성도', '선교', '나라·
 // ── 기도 (하단 기도 탭) ──
 // 각 항목: [응답 체크칸] [일자] [기도내용] — 체크칸을 누르면 응답 날짜·응답 내용을 적는 응답 기록 시트가 열린다.
 const PrayerView = {
-  tab: 'open',
+  tab: 'all',
   draftDate: null,
   md(k) { const d = D.parse(k); return `${d.getMonth() + 1}/${d.getDate()}`; },
 
@@ -37,10 +37,10 @@ const PrayerView = {
     const s = Store.s;
     const open = s.prayers.filter(p => !p.answered);
     const done = s.prayers.filter(p => p.answered);
-    const isDone = this.tab === 'done';
-    const list = isDone
-      ? [...done].sort((a, b) => (b.answered || '').localeCompare(a.answered || '') || (b.created || '').localeCompare(a.created || ''))
-      : [...open].sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    const openSorted = [...open].sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    const doneSorted = [...done].sort((a, b) => (b.answered || '').localeCompare(a.answered || '') || (b.created || '').localeCompare(a.created || ''));
+    const tab = ['all', 'open', 'done'].includes(this.tab) ? this.tab : 'all';
+    const list = tab === 'open' ? openSorted : tab === 'done' ? doneSorted : [...openSorted, ...doneSorted];
     const todayPick = open.length ? [...open].sort((a, b) => hashStr(a.id + D.today()) - hashStr(b.id + D.today())).slice(0, 3) : [];
     root.innerHTML = `<div class="page prayer-page">
       <section class="section card today-prayer">
@@ -57,11 +57,12 @@ const PrayerView = {
           <button type="button" class="btn dark sm" data-act="p-add">추가</button>
         </div>
         <div class="chip-row">
-          <button type="button" class="chip ${!isDone ? 'on' : ''}" data-act="p-tab" data-t="open">기도 중 ${open.length}</button>
-          <button type="button" class="chip ${isDone ? 'on' : ''}" data-act="p-tab" data-t="done">응답 받음 ${done.length}</button>
+          <button type="button" class="chip ${tab === 'all' ? 'on' : ''}" data-act="p-tab" data-t="all">전체 ${s.prayers.length}</button>
+          <button type="button" class="chip ${tab === 'open' ? 'on' : ''}" data-act="p-tab" data-t="open">기도 중 ${open.length}</button>
+          <button type="button" class="chip ${tab === 'done' ? 'on' : ''}" data-act="p-tab" data-t="done">응답 받음 ${done.length}</button>
         </div>
         <div class="prayer-list">
-          ${list.length ? list.map(p => this.rowHTML(p)).join('') : `<div class="empty small">${isDone ? '응답 받은 기도제목이 아직 없습니다. 기도 중 목록에서 체크칸을 눌러 응답을 기록해 보세요.' : '기도제목이 없습니다. 위에 날짜와 기도제목을 적고 추가해 보세요.'}</div>`}
+          ${list.length ? list.map(p => this.rowHTML(p)).join('') : `<div class="empty small">${tab === 'done' ? '응답 받은 기도제목이 아직 없습니다. 체크칸을 눌러 응답을 기록해 보세요.' : '기도제목이 없습니다. 위에 날짜와 기도제목을 적고 추가해 보세요.'}</div>`}
         </div>
         <p class="small muted ptip">응답 체크칸이나 <b>응답 기록</b>을 누르면 응답 날짜와 응답 내용(감사 메모)을 적어 바로 저장할 수 있습니다.</p>
       </section>
@@ -93,7 +94,7 @@ const PrayerView = {
     const title = t.value.trim();
     if (!title) { t.focus(); UI.toast('기도제목을 적어 주세요'); return; }
     const created = ($('#pDate', root) || {}).value || D.today();
-    this.draftDate = null; this.tab = 'open';
+    this.draftDate = null;
     Store.change(s => s.prayers.push({ id: uid(), title, category: '개인', created, answered: '', answer: '' }));
     UI.toast('기도제목을 더했습니다');
     setTimeout(() => { const n = $('#pTitle'); if (n) n.focus(); }, 40);
