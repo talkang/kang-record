@@ -167,7 +167,7 @@ const Torah = (() => {
 
     if (!ps.length) {
       return `<section class="section card torah-card">
-        <div class="section-head"><h3>📜 토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : '이번 주 안식일 · '}${dateLabel(w.d)}</span></div>
+        <div class="section-head"><h3>토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : '이번 주 안식일 · '}${dateLabel(w.d)}</span></div>
         <div class="tp-title"><span class="tp-num">${w.week}주차</span> ${esc(w.n || '절기')}</div>
         <div class="tp-theme">이번 안식일은 절기라 토라포션이 따로 없습니다.</div>
         ${nextLine}
@@ -184,8 +184,11 @@ const Torah = (() => {
     const festNote = w.h ? `<div class="tp-fest">${esc(w.n || '절기')}이라 하프타라가 <b>${esc(label(w.h))}</b>(으)로 바뀝니다</div>` : '';
 
     return `<section class="section card torah-card" data-week="${w.week}">
-      <div class="section-head"><h3>📜 토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : '이번 주 안식일 · '}${dateLabel(w.d)}</span></div>
-      <div class="tp-title"><span class="tp-num">${w.week}주차</span> ${esc(ko)}</div>
+      <div class="section-head"><h3>토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : '이번 주 안식일 · '}${dateLabel(w.d)}</span></div>
+      <div class="tp-title-row">
+        <div class="tp-title"><span class="tp-num">${w.week}주차</span> ${esc(ko)}</div>
+        <button type="button" class="btn accent tp-read" data-act="torah-read" data-tp="${w.p.join(',')}">본문 읽기</button>
+      </div>
       <div class="tp-sub">포션 ${esc(nums)} · <span class="tp-he">${esc(he)}</span>${en ? ` · <i>${esc(en)}</i>` : ''}${mean ? ` · ${esc(mean)}` : ''}</div>
       ${theme ? `<p class="tp-theme">${esc(theme)}</p>` : ''}
       <div class="tp-refs">
@@ -194,9 +197,6 @@ const Torah = (() => {
         <span class="tp-k">브리뜨 하다샤<small>(신약)</small></span><span class="tp-v ref">${esc(rf.nt || '—')}</span>
       </div>
       ${festNote}
-      <div class="tp-foot">
-        <button type="button" class="btn accent tp-read" data-act="torah-read" data-tp="${w.p.join(',')}">📖 본문 읽기</button>
-      </div>
       ${nextLine}
     </section>`;
   }
@@ -237,7 +237,7 @@ const Torah = (() => {
     const merged = ps.length > 1 ? `<div class="tp-merged-note">이번 주는 합본 주간입니다 — 두 포션의 토라·하프타라·브리뜨 하다샤 본문을 모두 펼칩니다.</div>` : '';
 
     UI.modal({
-      title: `📜 토라포션 · ${esc(weekTitle(w))}`,
+      title: `토라포션 · ${esc(weekTitle(w))}`,
       wide: true,
       body: `<div class="tp-modal">
         <div class="tp-modal-head">${w.week}주차 · 포션 ${esc(w.p.join('·'))} · ${info.isSat ? '오늘' : '이번 주 안식일'} ${dateLabel(w.d)} · 표준새번역</div>

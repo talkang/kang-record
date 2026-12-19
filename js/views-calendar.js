@@ -99,7 +99,6 @@ const CalendarView = {
         <button type="button" class="btn sm icon" data-act="cal-prev" aria-label="이전 주">‹</button>
         <div class="cal-title">${D.parse(ws).getMonth() + 1}/${D.parse(ws).getDate()} ~ ${end.getMonth() + 1}/${end.getDate()} <span class="muted small">${D.isoWeek(D.add(ws, 1))}주차</span></div>
         <button type="button" class="btn sm icon" data-act="cal-next" aria-label="다음 주">›</button>
-        <button type="button" class="btn sm" data-act="cal-today">이번 주</button>
       </div>
       <div class="week-list">${rows}</div>`;
   },

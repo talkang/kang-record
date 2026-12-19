@@ -6,7 +6,7 @@ const PRAYER_CATS = ['개인', '가정', '교회', '성도', '선교', '나라·
 // ── 기도 (하단 기도 탭) ──
 // 각 항목: [응답 체크칸] [일자] [기도내용] — 체크칸을 누르면 응답 날짜·응답 내용을 적는 응답 기록 시트가 열린다.
 const PrayerView = {
-  tab: 'all',
+  tab: 'active', // v1.2.15: 기본 필터 '기도 중'(active) — '전체' 필터 삭제, 옛 'all' 상태도 'active'로 처리
   draftDate: null,
   md(k) { const d = D.parse(k); return `${d.getMonth() + 1}/${d.getDate()}`; },
 
@@ -39,8 +39,8 @@ const PrayerView = {
     const done = s.prayers.filter(p => p.answered);
     const openSorted = [...open].sort((a, b) => (b.created || '').localeCompare(a.created || ''));
     const doneSorted = [...done].sort((a, b) => (b.answered || '').localeCompare(a.answered || '') || (b.created || '').localeCompare(a.created || ''));
-    const tab = ['all', 'open', 'done'].includes(this.tab) ? this.tab : 'all';
-    const list = tab === 'open' ? openSorted : tab === 'done' ? doneSorted : [...openSorted, ...doneSorted];
+    const tab = ['active', 'done'].includes(this.tab) ? this.tab : 'active';
+    const list = tab === 'done' ? doneSorted : openSorted;
     const todayPick = open.length ? [...open].sort((a, b) => hashStr(a.id + D.today()) - hashStr(b.id + D.today())).slice(0, 3) : [];
     root.innerHTML = `<div class="page prayer-page">
       <section class="section card today-prayer">
@@ -57,8 +57,7 @@ const PrayerView = {
           <button type="button" class="btn dark sm" data-act="p-add">추가</button>
         </div>
         <div class="chip-row">
-          <button type="button" class="chip ${tab === 'all' ? 'on' : ''}" data-act="p-tab" data-t="all">전체 ${s.prayers.length}</button>
-          <button type="button" class="chip ${tab === 'open' ? 'on' : ''}" data-act="p-tab" data-t="open">기도 중 ${open.length}</button>
+          <button type="button" class="chip ${tab === 'active' ? 'on' : ''}" data-act="p-tab" data-t="active">기도 중 ${open.length}</button>
           <button type="button" class="chip ${tab === 'done' ? 'on' : ''}" data-act="p-tab" data-t="done">응답 받음 ${done.length}</button>
         </div>
         <div class="prayer-list">
@@ -631,7 +630,7 @@ const DreamView = {
 
 // ── 계획 (상단 세그먼트: 회의록 · 만다라트) — 기도·꿈은 하단 독립 탭 ──
 const MinistryView = {
-  segs: [['meetings', '📝 회의록'], ['mandal', '🎯 만다라트']],
+  segs: [['meetings', '회의록'], ['mandal', '만다라트']], // v1.2.15: 상단 세그먼트 이모티콘 삭제
   render(root) {
     const seg = this.segs.some(s => s[0] === App.ministrySeg) ? App.ministrySeg : 'meetings';
     root.innerHTML = `<div class="page">

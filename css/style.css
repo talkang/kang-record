@@ -176,10 +176,12 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dm-day.out { opacity: .34; font-weight: 400; }
 .dm-day.today { position: relative; }
 .dm-day.today::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
-.dm-day.sel { background: var(--accent); color: var(--paper); font-weight: 800; opacity: 1; box-shadow: 0 1px 4px color-mix(in srgb, var(--accent) 45%, transparent); }
+/* v1.2.15: 미니 달력 오늘/선택 날짜 — 어두운 원 채우기를 빼고 형광 노랑 동그라미로 표시(안쪽 글씨는 var(--ink), 종이색 위에서도 또렷하게 금색 테두리 보강) */
+.dm-day.sel { background: transparent; color: var(--ink); font-weight: 800; opacity: 1; border: 2px solid #f4e842; box-shadow: 0 0 0 1.5px #c9a000; }
 .dm-day.sel.today::after { display: none; }
 .dm-day:active { background: var(--accent-soft); }
-.dm-day.sel:active { background: var(--accent); }
+.dm-day.sel:active { background: color-mix(in srgb, #f4e842 24%, transparent); }
+:root[data-dark="1"] .dm-day.sel { box-shadow: 0 0 0 1.5px color-mix(in srgb, #f4e842 45%, transparent); }
 
 /* 날씨 이모지 버튼 & 팝오버 (v1.2.12 · v1.2.13: 요일 바로 옆 인라인) */
 .wx-btn { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--paper) 78%, transparent); font-size: 16px; line-height: 1; }
@@ -224,8 +226,11 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .lx-ref { font-family: var(--title-font); font-size: 13.5px; font-weight: 700; overflow-wrap: anywhere; }
 
 /* ── 토라포션 카드 · 본문 읽기 ── */
+/* v1.2.15: 토라포션 — 📜·📖 이모티콘 삭제, 전체 폭 '본문 읽기' 버튼을 제목 줄(12주차 바예히) 오른쪽 끝으로 컴팩트하게 이동 */
 .torah-card { padding: 11px 13px; }
 .torah-card .section-head { margin-bottom: 6px; }
+.tp-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tp-title-row .tp-title { flex: 1; min-width: 0; }
 .tp-title { font-family: var(--title-font); font-size: 16px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .tp-num { display: inline-block; font-family: var(--body-font); font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 2px 7px; vertical-align: 2px; margin-right: 2px; white-space: nowrap; }
 .tp-sub { font-size: 12px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; overflow-wrap: anywhere; }
@@ -237,8 +242,8 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .tp-k small { display: block; font-weight: 600; font-size: 10px; }
 .tp-v.ref { font-family: var(--title-font); font-size: 13.5px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
 .tp-fest { margin-top: 7px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; background: color-mix(in srgb, var(--B) 10%, transparent); border-left: 3px solid var(--B); border-radius: 0 4px 4px 0; padding: 5px 8px; overflow-wrap: anywhere; }
-.tp-foot { margin-top: 10px; display: flex; }
-.tp-read { flex: 1; padding: 9px 12px; font-size: 13.5px; font-weight: 700; }
+.tp-foot { display: none; }
+.tp-read { flex: none; padding: 5px 10px; font-size: 12px; font-weight: 700; border-radius: 4px; }
 :root[data-dark="1"] .tp-read { background: #f4e842; border-color: #f4e842; color: #171c18; } /* v1.2.10: 어두운 테마에서 형광 노랑 바탕 + 진한 어두운 글씨 */
 .tp-next { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); overflow-wrap: anywhere; }
 .tp-next::before { content: '▸ '; }
@@ -373,6 +378,15 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .rc-name { font-size: 13.5px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rc-name small { font-weight: 400; font-size: 10.5px; }
 .rc-row.off .rc-ic, .rc-row.off .rc-name { opacity: .42; }
+/* v1.2.15: 일일 체크 항목 이름 수정 — 각 행의 ✎로 인라인 입력(저장·취소) */
+.rc-edit-wrap { flex: 1; min-width: 0; display: none; align-items: center; gap: 5px; }
+.rc-row.editing .rc-toggle, .rc-row.editing .rc-edit, .rc-row.editing .rc-del { display: none; }
+.rc-row.editing .rc-edit-wrap { display: flex; }
+.rc-rename { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; padding: 6px 8px; border: 0; background: var(--paper); box-shadow: none; outline: none; }
+.rc-rename:focus { border: 0; background: var(--accent-soft); box-shadow: none; outline: none; }
+.rc-edit-wrap .btn { flex: none; padding: 5px 8px; font-size: 12px; border-radius: 4px; }
+.rc-edit { flex: none; border: 0; background: transparent; color: var(--ink-3); font-size: 14px; line-height: 1; padding: 6px 5px; border-radius: 4px; }
+.rc-edit:active { background: var(--accent-soft); }
 .rc-del { flex: none; border: 0; background: transparent; color: var(--ink-3); font-size: 14px; line-height: 1; padding: 6px 6px; border-radius: 4px; }
 .rc-del:active { background: color-mix(in srgb, var(--A) 15%, transparent); }
 .rc-add { border-top: 1.5px dashed var(--line); padding-top: 9px; margin-top: 2px; }
@@ -756,6 +770,11 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .lock-card .btn-grid .btn { border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); }
 .lock-card .btn-grid .btn:active { background: var(--accent-soft); }
 .about-row { display: flex; align-items: center; gap: 10px; }
+/* v1.2.15: 더보기 → 기본 정보 — 라벨과 입력 칸을 한 줄로 나란히(라벨 오른쪽 옆에 입력) */
+.set-row { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; }
+.section-head + .set-row { margin-top: 2px; }
+.set-row .f { flex: none; min-width: 62px; margin: 0; font-size: 13px; white-space: nowrap; }
+.set-row input { flex: 1; min-width: 0; font-size: 14px; }
 .about-row img { width: 42px; height: 42px; border-radius: 4px; flex: none; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 
 /* ── 모달(아래에서 올라오는 시트) ── */

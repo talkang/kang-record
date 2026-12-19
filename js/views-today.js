@@ -255,8 +255,8 @@ const TodayView = {
               <input type="text" id="ldDesc" class="ld-desc" placeholder="내역 (예: 점심)" autocomplete="off" enterkeyhint="done" aria-label="내역">
               <button type="button" class="btn dark sm ld-add" data-act="ld-add">＋ 추가</button>
             </div>
-            ${LedgerLock.isUnlocked() ? `<div class="ld-bar"><span class="ld-state">🔓 잠금 해제됨</span><span class="spacer"></span><button type="button" class="btn sm ld-lock" data-act="ld-lock">🔒 잠그기</button></div>
-            ${ledgerHTML(rec)}` : `<button type="button" class="ld-lockbtn" data-act="ld-unlock">🔒 내역·전체 보기 (비밀번호 입력)</button>
+            ${LedgerLock.isUnlocked() ? `<div class="ld-bar"><span class="ld-state">잠금 해제됨</span><span class="spacer"></span><button type="button" class="btn sm ld-lock" data-act="ld-lock">잠그기</button></div>
+            ${ledgerHTML(rec)}` : `<button type="button" class="ld-lockbtn" data-act="ld-unlock">내역·전체 보기 (비밀번호 입력)</button>
             <div class="ld-locknote">${LedgerLock.hasPin() ? '내역과 합계는 비밀번호를 입력하면 보입니다. 새 내역은 위에서 바로 적을 수 있습니다.' : '아직 비밀번호가 없습니다 · 누르면 새 비밀번호를 정합니다.'}</div>`}
           </div>
         </section>

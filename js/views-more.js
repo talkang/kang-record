@@ -94,15 +94,15 @@ const MoreView = {
         ${lk ? `<div class="stat-grid">
           <div class="stat"><b class="amt">${wonFmt(ms.income)}원</b><span>이 달 수입</span><small>${ms.inN}건</small></div>
           <div class="stat"><b class="amt">${wonFmt(ms.expense)}원</b><span>이 달 지출</span><small>${ms.outN}건 · 차액 ${ms.income - ms.expense >= 0 ? '+' : '−'}${wonFmt(Math.abs(ms.income - ms.expense))}원</small></div>
-        </div>` : `<button type="button" class="stat-locked" data-act="lock-unlock">🔒 내역·전체 보기 (비밀번호 입력)</button>`}` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
-        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.length ? wks.per.map(x => `${esc(x.it.label)} ${x.n}/7`).join(' · ') : '표시할 체크 항목 없음'}<br>${RoutineCfg.isOn('sleep') ? `이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>` : ''}이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: ${lk ? `수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)` : '🔒 잠금 상태'}</div>
+        </div>` : `<button type="button" class="stat-locked" data-act="lock-unlock">내역·전체 보기 (비밀번호 입력)</button>`}` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
+        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.length ? wks.per.map(x => `${esc(x.it.label)} ${x.n}/7`).join(' · ') : '표시할 체크 항목 없음'}<br>${RoutineCfg.isOn('sleep') ? `이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>` : ''}이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: ${lk ? `수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)` : '잠금 상태'}</div>
       </section>
 
       <section class="section card">
         <div class="section-head"><h3>테마</h3><span class="hint">밝게/어둡게 · 종이색 · 글꼴</span></div>
         <div class="seg small">
-          <button type="button" class="seg-btn ${!s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="0">☀ 밝게</button>
-          <button type="button" class="seg-btn ${s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="1">🌙 어둡게</button>
+          <button type="button" class="seg-btn ${!s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="0">밝게</button>
+          <button type="button" class="seg-btn ${s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="1">어둡게</button>
         </div>
         <div class="swatches">
           ${Object.entries(BG_THEMES).map(([name, th]) => `<button type="button" class="swatch ${s.settings.bg === name ? 'on' : ''}" data-act="theme-bg" data-bg="${name}"><i style="background:${th.paper};border-color:${th.frame};box-shadow:inset 0 0 0 3px ${th.soft}"></i><span>${name}</span></button>`).join('')}
@@ -135,22 +135,26 @@ const MoreView = {
         <div class="section-head"><h3>가계부 잠금</h3><span class="hint">수입·지출 비밀번호</span></div>
         <div class="small muted" style="line-height:1.7">수입·지출 내역·합계와 이 통계는 앱을 열 때마다 잠겨 있습니다. 비밀번호(4자리 숫자 또는 문자열)를 입력해야 내역·전체 보기를 볼 수 있습니다. 새 내역 1건 기록은 잠금 상태에서도 오늘 화면에서 바로 적을 수 있습니다.<br>지금 상태: <b>${lk ? '잠금 해제됨' : (LedgerLock.hasPin() ? '잠김' : '비밀번호 미설정 · 잠김')}</b>${LedgerLock.hint() ? ` · 힌트: ${esc(LedgerLock.hint())}` : ''}</div>
         <div class="btn-grid" style="margin-top:10px">
-          <button type="button" class="btn" data-act="lock-setup">${LedgerLock.hasPin() ? '🔑 가계부 잠금 비밀번호 변경' : '🔐 가계부 잠금 비밀번호 설정'}</button>
-          <button type="button" class="btn" data-act="lock-toggle">${lk ? '🔒 가계부 잠그기' : '🔓 가계부 잠금 풀기'}</button>
+          <button type="button" class="btn" data-act="lock-setup">${LedgerLock.hasPin() ? '가계부 잠금 비밀번호 변경' : '가계부 잠금 비밀번호 설정'}</button>
+          <button type="button" class="btn" data-act="lock-toggle">${lk ? '가계부 잠그기' : '가계부 잠금 풀기'}</button>
         </div>
       </section>
 
       <section class="section card">
         <div class="section-head"><h3>기본 정보</h3></div>
-        <label class="f">교회 이름</label>
-        <input type="text" id="setChurch" value="${esc(s.settings.churchName || '')}" placeholder="예: 한신교회" autocomplete="off">
-        <label class="f">내 이름</label>
-        <input type="text" id="setOwner" value="${esc(s.settings.ownerName || '')}" placeholder="예: 강전도사" autocomplete="off">
+        <div class="set-row">
+          <label class="f" for="setChurch">교회 이름</label>
+          <input type="text" id="setChurch" value="${esc(s.settings.churchName || '')}" placeholder="예: 한신교회" autocomplete="off">
+        </div>
+        <div class="set-row">
+          <label class="f" for="setOwner">내 이름</label>
+          <input type="text" id="setOwner" value="${esc(s.settings.ownerName || '')}" placeholder="예: 강전도사" autocomplete="off">
+        </div>
       </section>
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.14" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.14'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.15" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.15'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -162,13 +166,19 @@ const MoreView = {
     this.bind(root);
   },
 
-  // ✅ 일일 체크 항목 관리 (v1.2.11) — 기본 6종 표시/숨김 + 직접 추가한 항목 추가·삭제
+  // ✅ 일일 체크 항목 관리 (v1.2.11) — 기본 6종·직접 추가 항목 모두 표시/숨김 · 이름 수정(v1.2.15) · 추가·삭제
   routineCfgHTML() {
     const list = RoutineCfg.all();
-    const rows = list.map(it => `<div class="rc-row ${it.hidden ? 'off' : ''}">
+    const rows = list.map(it => `<div class="rc-row ${it.hidden ? 'off' : ''}" data-key="${esc(it.key)}">
         <label class="rc-toggle"><input type="checkbox" data-act="rtcfg-toggle" data-key="${esc(it.key)}" ${it.hidden ? '' : 'checked'} aria-label="${esc(it.label)} 표시">
           <span class="rc-ic" style="--c:${it.color}">${esc(it.icon)}</span>
           <span class="rc-name">${esc(it.label)}${it.builtin ? '' : ' <small class="muted">· 직접 추가</small>'}</span></label>
+        <span class="rc-edit-wrap">
+          <input type="text" class="rc-rename" maxlength="12" value="${esc(it.label)}" aria-label="${esc(it.label)} 새 이름" autocomplete="off" enterkeyhint="done">
+          <button type="button" class="btn dark sm rc-save" data-act="rtcfg-save" data-key="${esc(it.key)}">저장</button>
+          <button type="button" class="btn sm rc-cancel" data-act="rtcfg-cancel" data-key="${esc(it.key)}">취소</button>
+        </span>
+        <button type="button" class="rc-edit" data-act="rtcfg-edit" data-key="${esc(it.key)}" aria-label="${esc(it.label)} 이름 수정" title="이름 수정">✎</button>
         ${it.builtin ? '' : `<button type="button" class="rc-del" data-act="rtcfg-del" data-key="${esc(it.key)}" aria-label="${esc(it.label)} 삭제">🗑</button>`}
       </div>`).join('');
     return `<div class="rc-list">${rows}</div>
@@ -182,7 +192,15 @@ const MoreView = {
           <button type="button" class="btn dark sm" data-act="rtcfg-add">＋ 추가</button>
         </div>
       </div>
-      <p class="small muted" style="line-height:1.7;margin:8px 0 0">체크를 끄면 오늘의 체크·주간 체크표·돌아보기 통계에서 숨겨집니다. 지난 기록은 그대로 남아 있어 다시 켜면 그대로 보입니다. 이모지는 직접 적거나 위에서 골라도 됩니다. 수면시간의 0.5시간 선택은 그대로 동작합니다.</p>`;
+      <p class="small muted" style="line-height:1.7;margin:8px 0 0">체크를 끄으면 오늘의 체크·주간 체크표·돌아보기 통계에서 숨겨집니다. 지난 기록은 그대로 남아 있어 다시 켜면 그대로 보입니다. 각 항목 오른쪽의 <b>✎</b>를 누르면 기본 항목도 이름을 바꿀 수 있습니다. 이모지는 직접 적거나 위에서 골라도 됩니다. 수면시간의 0.5시간 선택은 그대로 동작합니다.</p>`;
+  },
+
+  async renameRoutineItem(key, value) {
+    const r = RoutineCfg.rename(key, value);
+    if (r.empty) { UI.toast('이름을 적어 주세요'); return; }
+    if (r.dup) { UI.toast('이미 같은 이름의 항목이 있습니다'); return; }
+    if (r.same) { UI.toast('이름이 그대로입니다'); return; }
+    if (r.ok) UI.toast(`'${r.label}' 이름으로 바꿨습니다`);
   },
 
   async addRoutineItem(root) {
@@ -225,6 +243,20 @@ const MoreView = {
       }
       else if (a === 'rtcfg-add') this.addRoutineItem(root);
       else if (a === 'rtcfg-del') this.delRoutineItem(el.dataset.key);
+      else if (a === 'rtcfg-edit') {
+        const row = el.closest('.rc-row'); if (!row) return;
+        root.querySelectorAll('.rc-row.editing').forEach(r => { if (r !== row) r.classList.remove('editing'); });
+        row.classList.add('editing');
+        const inp = row.querySelector('.rc-rename');
+        if (inp) { inp.value = (RoutineCfg.byKey(el.dataset.key) || {}).label || inp.value; inp.focus(); inp.select(); }
+      }
+      else if (a === 'rtcfg-save') {
+        const row = el.closest('.rc-row'); const inp = row && row.querySelector('.rc-rename');
+        if (inp) this.renameRoutineItem(el.dataset.key, inp.value);
+      }
+      else if (a === 'rtcfg-cancel') {
+        const row = el.closest('.rc-row'); if (row) row.classList.remove('editing');
+      }
       else if (a === 'rtcfg-emo') {
         const ic = $('#rcIcon', root); if (ic) ic.value = el.dataset.emo;
         const nm = $('#rcName', root); nm && nm.focus();
@@ -236,6 +268,18 @@ const MoreView = {
     });
     const rcName = $('#rcName', root);
     rcName && rcName.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addRoutineItem(root); } });
+    // 이름 수정 입력칸: Enter 저장 · Escape 취소 (v1.2.15)
+    root.querySelectorAll('.rc-rename').forEach((inp) => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          const row = inp.closest('.rc-row');
+          if (row) this.renameRoutineItem(row.dataset.key, inp.value);
+        } else if (e.key === 'Escape') {
+          const row = inp.closest('.rc-row'); if (row) row.classList.remove('editing');
+        }
+      });
+    });
 
     const church = $('#setChurch', root);
     church && church.addEventListener('input', (e) => { Store.s.settings.churchName = e.target.value; Store.save(); });

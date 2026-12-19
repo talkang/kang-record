@@ -224,6 +224,22 @@ const RoutineCfg = {
       Object.keys(st.routines || {}).forEach(d => { if (st.routines[d] && key in st.routines[d]) delete st.routines[d][key]; });
     });
     return true;
+  },
+  // v1.2.15: 기본 6종·직접 추가 항목 모두 이름 수정 — key·아이콘·색·체크 기록은 그대로 두고 label·short만 바꾼다
+  rename(key, label) {
+    const it = this.byKey(key);
+    if (!it) return { missing: true };
+    const clean = String(label || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (!clean) return { empty: true };
+    if (clean === it.label) return { same: true, label: clean };
+    if (this.ensure().some(x => x && x.key !== key && x.label === clean)) return { dup: true, label: clean };
+    Store.change(() => {
+      const cur = this.ensure().find(x => x && x.key === key);
+      if (!cur) return;
+      cur.label = clean;
+      cur.short = clean.slice(0, 5);
+    });
+    return { ok: true, label: clean };
   }
 };
 
