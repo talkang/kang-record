@@ -120,7 +120,57 @@ const LedgerLock = (() => {
   return { hasPin, isUnlocked, hint, verify, openUnlock, openSetup, openChange, lock() { unlocked = false; }, unlock() { unlocked = true; } };
 })();
 
-// ── 매일 체크 (5종: 움직이기·성경·기도·영양제·수면시간) ──
+// ── 디데이 (v1.2.9) ──
+// 일정에 '디데이로 표시'(ev.dday = true / 구글 일정은 Store.s.ddayGoogle[id])를 켠 것만
+// 오늘 화면 날짜 카드에 `D-3 · 성탄절` / `D-Day · …` / `D+2 · …` 배지로 나타난다. 켠 일정이 없으면 아무것도 그리지 않는다.
+// 기준일은 오늘 화면에서 보고 있는 날짜(base) — 기본은 오늘. 다가오는 디데이(오늘 포함)를 가까운 순으로 먼저, 지난 것은 그 뒤에.
+const Dday = {
+  isOn(e) { return !!(e && (e.dday || (e.google && Store.s.ddayGoogle && Store.s.ddayGoogle[e.id]))); },
+  setGoogle(e, on) {
+    if (!Store.s.ddayGoogle) Store.s.ddayGoogle = {};
+    if (on) Store.s.ddayGoogle[e.id] = true; else delete Store.s.ddayGoogle[e.id];
+  },
+  // 반복 일정(같은 repeatId)은 기준일에 가장 가까운 인스턴스 하나만 남긴다
+  list(base) {
+    const groups = new Map();
+    const consider = (ev, key) => {
+      if (!ev || !ev.date) return;
+      const diff = D.diff(ev.date, base);
+      const cur = groups.get(key);
+      if (!cur) { groups.set(key, { ev, diff }); return; }
+      const better = (a, b) => (a >= 0 && b >= 0) ? a < b : a >= 0 ? true : b >= 0 ? false : a > b;
+      if (better(diff, cur.diff)) groups.set(key, { ev, diff });
+    };
+    (Store.s.events || []).forEach(e => { if (e.dday) consider(e, e.repeatId ? 'r:' + e.repeatId : 'e:' + e.id); });
+    if (typeof GoogleCalendar !== 'undefined') {
+      const map = Store.s.ddayGoogle || {};
+      GoogleCalendar.all.forEach(e => { if (map[e.id]) consider(e, 'g:' + e.id); });
+    }
+    return [...groups.values()].sort((a, b) => {
+      const ap = a.diff < 0, bp = b.diff < 0;
+      if (ap !== bp) return ap ? 1 : -1;
+      return ap ? b.diff - a.diff : a.diff - b.diff;
+    });
+  },
+  label(diff) { return diff > 0 ? `D-${diff}` : diff === 0 ? 'D-Day' : `D+${-diff}`; },
+  // 오늘 화면 날짜 카드에 넣을 배지 (디데이가 없으면 빈 문자열 → 아무것도 안 보임)
+  badgesHTML(base, max = 2) {
+    const all = this.list(base);
+    if (!all.length) return '';
+    const shown = all.slice(0, max); const more = all.length - shown.length;
+    return `<div class="dc-ddays" aria-label="디데이">${shown.map(it => `<button type="button" class="dday-badge ${it.diff === 0 ? 'today' : it.diff < 0 ? 'past' : ''}" data-act="dday-go" data-k="${it.ev.date}" title="${esc(D.label(base))} 기준 · ${esc(D.label(it.ev.date))} ${esc(it.ev.title)}"><b>${this.label(it.diff)}</b> · <span class="t">${esc(it.ev.title)}</span></button>`).join('')}${more > 0 ? `<button type="button" class="dday-more" data-act="dday-all" aria-label="디데이 ${all.length}개 모두 보기">+${more}</button>` : ''}</div>`;
+  },
+  openAll(base) {
+    const all = this.list(base);
+    if (!all.length) return;
+    UI.sheet('디데이', all.map(it => ({
+      label: `<span class="dday-sheet-row"><b>${this.label(it.diff)}</b> · ${esc(it.ev.title)} <small class="muted">${D.short(it.ev.date)}</small></span>`,
+      onClick: () => App.go('today', it.ev.date)
+    })));
+  }
+};
+
+// ── 매일 체크 (6종: 움직이기·성경·기도·영양제·수면시간·다이어트) ──
 const Routine = {
   items: ROUTINE_ITEMS,
   on(k, key) {
@@ -151,7 +201,7 @@ const Routine = {
   }
 };
 
-// ── 주간 루틴 체크표 (일~토 7일 × 5종) ──
+// ── 주간 루틴 체크표 (일~토 7일 × 6종) ──
 const RoutineWeek = {
   ws: D.weekStart(D.today()),
   reset(ws) { this.ws = D.weekStart(ws || D.today()); },
@@ -300,6 +350,7 @@ function evSourceChip(e) {
 function openEventDetail(e) {
   const when = e.allDay ? `${D.label(e.date)} · 종일` : `${D.label(e.date)} · ${e.start}${e.end ? ' ~ ' + e.end : ''}`;
   const desc = (e.note || '').trim();
+  const on = Dday.isOn(e);
   UI.modal({
     title: esc(e.title),
     body: `<div class="ev-detail">
@@ -307,8 +358,21 @@ function openEventDetail(e) {
       ${e.place ? `<div class="ev-place">📍 ${esc(e.place)}</div>` : ''}
       <div class="row" style="margin:8px 0"><span class="src-chip google">📅 구글 캘린더</span><span class="small muted">기본으로 들어 있는 구글 캘린더 일정</span></div>
       ${desc ? `<div class="ev-desc">${esc(desc).replace(/\n/g, '<br>')}</div>` : ''}
-      <p class="small muted" style="margin-top:10px">구글 캘린더에서 가져온 일정이라 여기서는 고칠 수 없습니다. 바꾸려면 구글 캘린더에서 고쳐 주세요.</p>
-    </div>`
+      <label class="checkrow" style="margin-top:12px"><input type="checkbox" id="evDday" ${on ? 'checked' : ''}> <span>⭐ 디데이로 표시</span></label>
+      <p class="small muted" style="margin-top:2px;line-height:1.6">켜 두면 오늘 화면 날짜 옆에 <b>D-…</b> 배지가 나타납니다.</p>
+      <p class="small muted" style="margin-top:8px">구글 캘린더에서 가져온 일정이라 제목·날짜는 여기서 고칠 수 없습니다. 바꾸려면 구글 캘린더에서 고쳐 주세요.</p>
+    </div>`,
+    actions: [
+      { label: '닫기' },
+      { label: '저장', cls: 'dark', onClick: (el) => {
+          const v = !!(el.querySelector('#evDday') || {}).checked;
+          Store.change(s => {
+            if (!s.ddayGoogle || typeof s.ddayGoogle !== 'object') s.ddayGoogle = {};
+            if (v) s.ddayGoogle[e.id] = true; else delete s.ddayGoogle[e.id];
+          });
+          UI.toast(v ? '디데이로 표시했습니다' : '디데이 표시를 껐습니다');
+      } }
+    ]
   });
 }
 
@@ -322,6 +386,7 @@ function openEventDialog(e, isNew = !e.id) {
       { key: 'start', label: '시작', type: 'time', value: e.start || '' },
       { key: 'end', label: '끝', type: 'time', value: e.end || '' },
       { key: 'allDay', label: '', type: 'checkbox', text: '종일 일정', value: !!e.allDay },
+      { key: 'dday', label: '', type: 'checkbox', text: '⭐ 디데이로 표시 (날짜 옆 D-day 배지)', value: !!e.dday },
       { key: 'place', label: '장소', value: e.place || '' },
       { key: 'repeat', label: '반복', type: 'select', options: [['', '반복 안 함'], ['weekly', '매주'], ['monthly', '매월'], ['yearly', '매년']], value: e.repeat || '' },
       { key: 'note', label: '메모', type: 'textarea', value: e.note || '', rows: 2 }
@@ -335,7 +400,7 @@ function openEventDialog(e, isNew = !e.id) {
           if (!f.title) { UI.toast('제목을 적어 주세요'); return false; }
           if (!f.date) { UI.toast('날짜를 정해 주세요'); return false; }
           Store.change(s => {
-            const base = { title: f.title, start: f.allDay ? null : (f.start || null), end: f.allDay ? null : (f.end || null), allDay: f.allDay, place: f.place, note: f.note };
+            const base = { title: f.title, start: f.allDay ? null : (f.start || null), end: f.allDay ? null : (f.end || null), allDay: f.allDay, dday: !!f.dday, place: f.place, note: f.note };
             if (isNew) {
               if (f.repeat) {
                 const rid = uid(); let k = f.date;
@@ -359,7 +424,7 @@ function eventRowHTML(e) {
   const label = e.allDay ? '종일' : `${e.start || ''}${e.end ? '–' + e.end : ''}`;
   return `<button type="button" class="ev-row ${e.google ? 'g' : ''}" data-act="ev-open" data-id="${esc(e.id)}">
     <span class="ev-time">${label}</span>
-    <span class="ev-title">${esc(e.title)}</span>
+    <span class="ev-title">${Dday.isOn(e) ? '<span class="ev-dday" aria-label="디데이">⭐</span> ' : ''}${esc(e.title)}</span>
     ${evSourceChip(e)}
   </button>`;
 }
@@ -369,7 +434,7 @@ function eventListHTML(events) {
   if (!events.length) return '<div class="empty small">일정이 없습니다.</div>';
   const allday = events.filter(e => e.allDay);
   const timed = events.filter(e => !e.allDay);
-  return (allday.length ? `<div class="allday-row">${allday.map(e => `<button type="button" class="allday-chip ${e.google ? 'g' : ''}" data-act="ev-open" data-id="${esc(e.id)}">${e.google ? '📅 ' : ''}${esc(e.title)}</button>`).join('')}</div>` : '')
+  return (allday.length ? `<div class="allday-row">${allday.map(e => `<button type="button" class="allday-chip ${e.google ? 'g' : ''}" data-act="ev-open" data-id="${esc(e.id)}">${e.google ? '📅 ' : ''}${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}</button>`).join('')}</div>` : '')
     + timed.map(eventRowHTML).join('');
 }
 

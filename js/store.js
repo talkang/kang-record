@@ -13,9 +13,10 @@ const Store = (() => {
       churchName: '한신교회', ownerName: ''
     },
     tasks: [],        // { id, date(YYYY-MM-DD|null), pri(A|B|C), title, status(todo|done|doing|cancelled|forwarded), order, note }
-    events: [],       // { id, date, start, end, allDay, title, place, repeat, repeatId, note }
+    events: [],       // { id, date, start, end, allDay, title, place, repeat, repeatId, note, dday(디데이로 표시) }
+    ddayGoogle: {},   // 구글 캘린더 일정 id → true (이 기기에서 디데이로 표시한 구글 일정 · 읽기 전용 일정은 여기에만 기록)
     records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '', ledger: [{ id, type('expense'|'income'), desc, amount }] } — 오늘 기록(text) · 감사 · 수입·지출(옛 기록에는 ledger가 없을 수 있음)
-    routines: {},     // 'YYYY-MM-DD': { move, bible, prayer, vitamin, sleep(시간, 0=미체크) }
+    routines: {},     // 'YYYY-MM-DD': { move, bible, prayer, vitamin, diet, sleep(시간, 0=미체크) }
     prayers: [],      // { id, title, category, created, answered, answer }
     meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
     mandals: [],      // { id, name, center, subs: [{ title, items: [{ text, done }] }] }

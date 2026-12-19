@@ -23,7 +23,9 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
-body { font-family: var(--body-font); color: var(--ink); background: #1d2620; font-size: 14px; line-height: 1.5; overflow: hidden; }
+/* v1.2.9: 안드로이드 시스템 바(하단 내비게이션 바·상태 바) 영역이 앱 종이색으로 물들지 않게 검정 바탕 — 앱 화면(#app)은 종이색 그대로 */
+html { background: #000; }
+body { font-family: var(--body-font); color: var(--ink); background: #000; font-size: 14px; line-height: 1.5; overflow: hidden; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3 { font-family: var(--title-font); margin: 0; }
@@ -115,6 +117,8 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 
 /* ── 하단 6탭 ── */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; width: 100%; max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--paper) 94%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
+/* v1.2.9: 엣지-투-엣지에서 하단 내비게이션 바 뒤에 비치는 인셋 영역은 검정 바탕으로 */
+.tabbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: #000; pointer-events: none; }
 .tab-btn { border: 0; background: transparent; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; color: var(--ink-3); padding: 5px 0 3px; font-weight: 700; }
 .tab-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .tab-btn.on { color: var(--accent); }
@@ -135,6 +139,22 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dc-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
 .dc-nav { display: flex; gap: 4px; flex: none; align-items: center; }
 .dc-nav .btn { padding: 5px 7px; font-size: 12px; }
+
+/* 디데이 배지 (v1.2.9) — '디데이로 표시'를 켠 일정이 있을 때만 날짜 옆에 나타난다 */
+.dc-ddays { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-top: 4px; }
+.dday-badge { display: inline-block; max-width: 100%; min-width: 0; border: 1px solid #e2c467; background: #f7ecc8; color: #7a5600; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.dday-badge b { font-family: var(--title-font); font-weight: 700; font-size: 12.5px; letter-spacing: .01em; }
+.dday-badge .t { font-weight: 700; }
+.dday-badge.today { background: #c9a227; border-color: #c9a227; color: #fff; }
+.dday-badge.past { background: var(--accent-soft); border-color: var(--line); color: var(--ink-2); }
+.dday-badge:active { transform: translateY(1px); }
+.dday-more { border: 1px dashed var(--line); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; line-height: 1.4; }
+.dday-sheet-row b { font-family: var(--title-font); color: #8a6200; }
+.ev-dday { font-size: 10px; }
+:root[data-dark="1"] .dday-badge { background: #4a3d17; border-color: #6b5a25; color: #f2d886; }
+:root[data-dark="1"] .dday-badge.today { background: #c9a227; border-color: #c9a227; color: #1d1700; }
+:root[data-dark="1"] .dday-badge.past { background: var(--accent-soft); border-color: var(--line); color: var(--ink-2); }
+:root[data-dark="1"] .dday-sheet-row b { color: #f2d886; }
 
 /* 성서일과 카드 */
 .lection { padding: 11px 13px; }
@@ -628,10 +648,13 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 
 /* ── 처음 화면 (스플래시: 역상 십자가 아이콘 · 레마 노트 · RHEMA NOTE) ── */
 .splash { position: fixed; inset: 0; z-index: 95; background: var(--paper); display: grid; place-items: center; transition: opacity .45s ease; }
-.splash-inner { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+.splash::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: #000; pointer-events: none; }
+.splash-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
 .splash-icon { width: 76px; height: 76px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .16); }
-.splash-title { font-family: var(--title-font); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink); margin-top: 18px; }
-.splash-sub { font-size: 10.5px; font-weight: 700; letter-spacing: .42em; padding-left: .42em; color: var(--accent); margin-top: 8px; }
+.splash-title { font-family: var(--title-font); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink); -webkit-text-fill-color: var(--ink); margin-top: 18px; opacity: 1; visibility: visible; }
+/* v1.2.9: 영문 RHEMA NOTE는 금색 — 밝은 바탕에서는 진한 금색, 어두운 바탕에서는 밝은 금색으로 선명하게 */
+.splash-sub { font-weight: 700; font-size: 10.5px; letter-spacing: .42em; padding-left: .42em; color: #8a6200; -webkit-text-fill-color: #8a6200; margin-top: 8px; opacity: 1; visibility: visible; }
+:root[data-dark="1"] .splash-sub { color: #e6c453; -webkit-text-fill-color: #e6c453; }
 .splash.off { opacity: 0; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 :root[data-dark="1"] .toast { background: #e4ebe5; color: #171c18; }

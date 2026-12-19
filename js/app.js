@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.8';
+const APP_VERSION = '1.2.9';
 
 const App = {
   tab: 'today',
@@ -77,7 +77,8 @@ const App = {
       ['--paper', '--grid', '--frame', '--accent', '--accent-soft'].forEach(p => r.style.removeProperty(p));
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', s.dark ? '#0d120f' : th.frame);
+    // v1.2.9: 안드로이드 하단 시스템 내비게이션 바가 종이색(황토색)으로 물들지 않도록 항상 검정 바탕
+    if (meta) meta.setAttribute('content', '#000000');
   }
 };
 
@@ -143,10 +144,10 @@ const QuickInput = {
     }
   }, 60000);
 
-  // 서비스 워커 (오프라인 캐시)
+  // 서비스 워커 (오프라인 캐시) — sw.js는 HTTP 캐시를 거치지 않고 늘 새로 확인한다
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('서비스 워커 등록 실패', err));
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => { if (reg && reg.update) reg.update().catch(() => {}); }).catch((err) => console.warn('서비스 워커 등록 실패', err));
     });
   }
 

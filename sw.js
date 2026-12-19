@@ -1,14 +1,14 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.8';
+const VERSION = 'kang-haru-v1.2.9';
 const CACHE = VERSION;
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.8', './css/style.css?v=1.2.8',
-  './js/data.js?v=1.2.8', './js/util.js?v=1.2.8', './js/lectionary.js?v=1.2.8', './js/torah-data.js?v=1.2.8', './js/torah.js?v=1.2.8', './js/google-calendar.js?v=1.2.8', './js/store.js?v=1.2.8', './js/ui.js?v=1.2.8',
-  './js/views-shared.js?v=1.2.8', './js/views-today.js?v=1.2.8', './js/views-calendar.js?v=1.2.8', './js/views-ministry.js?v=1.2.8', './js/views-more.js?v=1.2.8', './js/app.js?v=1.2.8',
+  './', './index.html', './manifest.json?v=1.2.9', './css/style.css?v=1.2.9',
+  './js/data.js?v=1.2.9', './js/util.js?v=1.2.9', './js/lectionary.js?v=1.2.9', './js/torah-data.js?v=1.2.9', './js/torah.js?v=1.2.9', './js/google-calendar.js?v=1.2.9', './js/store.js?v=1.2.9', './js/ui.js?v=1.2.9',
+  './js/views-shared.js?v=1.2.9', './js/views-today.js?v=1.2.9', './js/views-calendar.js?v=1.2.9', './js/views-ministry.js?v=1.2.9', './js/views-more.js?v=1.2.9', './js/app.js?v=1.2.9',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.8', './icons/icon-512.png?v=1.2.8', './icons/icon-maskable-192.png?v=1.2.8', './icons/icon-maskable-512.png?v=1.2.8', './icons/apple-touch-icon.png?v=1.2.8'
+  './icons/icon-192.png?v=1.2.9', './icons/icon-512.png?v=1.2.9', './icons/icon-maskable-192.png?v=1.2.9', './icons/icon-maskable-512.png?v=1.2.9', './icons/apple-touch-icon.png?v=1.2.9'
 ];
 
 self.addEventListener('install', (e) => {

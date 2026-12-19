@@ -56,7 +56,7 @@ function routineRowsHTML(k) {
     }
     const on = Routine.on(k, it.key);
     return `<div class="rt-row ${on ? 'on' : ''}">
-      <button type="button" class="rt-btn" data-act="rt-toggle" data-key="${it.key}" aria-pressed="${on}" aria-label="${it.label} ${on ? '체크 해제' : '체크'}">
+      <button type="button" class="rt-btn" data-act="rt-toggle" data-key="${it.key}" aria-pressed="${on}" aria-label="${it.label}${it.hint ? ' (' + it.hint + ')' : ''} ${on ? '체크 해제' : '체크'}" title="${it.label}${it.hint ? ' · ' + it.hint : ''}">
         <span class="rt-ic" style="--c:${it.color}"><span class="rt-emo" aria-hidden="true">${it.icon}</span><span class="rt-ok" aria-hidden="true">✓</span></span>
         <span class="rt-lb">${it.label}</span>
       </button>
@@ -81,6 +81,7 @@ const TodayView = {
     const rec = Store.record(k);
     const lun = Lunar.label(k);
     const doy = D.dayOfYear(k), diy = D.daysInYear(k);
+    const rTotal = ROUTINE_ITEMS.length;
 
     root.innerHTML = `<div class="page today-page">
       <section class="datecard">
@@ -88,6 +89,7 @@ const TodayView = {
           <div class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}">${d.getDate()}</div>
           <div class="dc-info">
             <div class="dc-ymd">${d.getFullYear()}년 ${d.getMonth() + 1}월 · ${DOW[dow]}요일</div>
+            ${Dday.badgesHTML(k)}
             <div class="dc-meta">${lun ? esc(lun) + ' · ' : ''}올해 ${doy}번째 날 · ${diy - doy}일 남음</div>
             <div class="dc-chips">
               <span class="season-chip" style="background:${SEASON_COLORS[season] || '#2e7d4f'}">${season}</span>
@@ -133,9 +135,9 @@ const TodayView = {
         </section>
 
         <section class="card routine-card" aria-label="오늘의 체크">
-          <div class="section-head"><h3>체크</h3><span class="spacer"></span><span class="pill ${rDone === 5 ? 'gold' : ''}">${rDone}/5</span></div>
+          <div class="section-head"><h3>체크</h3><span class="spacer"></span><span class="pill ${rDone === rTotal ? 'gold' : ''}">${rDone}/${rTotal}</span></div>
           <div class="routine-list">${routineRowsHTML(k)}</div>
-          <div class="routine-bar"><i style="width:${rDone / 5 * 100}%"></i></div>
+          <div class="routine-bar"><i style="width:${rDone / rTotal * 100}%"></i></div>
           <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle" aria-label="주간 보기">${App.showWeekly ? '주간▴' : '주간▾'}</button>
         </section>
 
@@ -214,6 +216,8 @@ const TodayView = {
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
       else if (a === 'rt-toggle') Routine.toggle(k, el.dataset.key);
       else if (a === 'rt-sleep-pick') this.openSleepPicker(k);
+      else if (a === 'dday-go') App.go('today', el.dataset.k);
+      else if (a === 'dday-all') Dday.openAll(k);
       else if (a === 'ld-unlock') LedgerLock.openUnlock();
       else if (a === 'ld-lock') { LedgerLock.lock(); App.refresh(); UI.toast('가계부를 잠갔습니다'); }
       else if (a === 'ld-add') this.addLedger(root, k);

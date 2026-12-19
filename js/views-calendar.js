@@ -82,7 +82,7 @@ const CalendarView = {
       const season = Calendar.season(k);
       const evs = Store.eventsOn(k); const tasks = Store.tasksOn(k).filter(t => !['cancelled', 'forwarded'].includes(t.status));
       const items = [
-        ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}"><i>${e.allDay ? '종일' : e.start}</i>${esc(e.title)}${e.google ? ' <em>📅</em>' : ''}</span>`),
+        ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}"><i>${e.allDay ? '종일' : e.start}</i>${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}${e.google ? ' <em>📅</em>' : ''}</span>`),
         ...(evs.length > 4 ? [`<span class="wr-more">일정 +${evs.length - 4}</span>`] : []),
         ...tasks.slice(0, 3).map(t => `<span class="wr-task ${t.status === 'done' ? 'done' : ''}"><b style="color:var(--${t.pri})">${t.pri}</b> ${esc(t.title)}</span>`),
         ...(tasks.length > 3 ? [`<span class="wr-more">할 일 +${tasks.length - 3}</span>`] : [])
@@ -145,7 +145,7 @@ const CalendarView = {
       </section>
 
       <section class="section card" id="routineWeekCard">
-        <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 5종 · 일~토</span></div>
+        <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 ${ROUTINE_ITEMS.length}종 · 일~토</span></div>
         <div class="weekly-box">${RoutineWeek.render()}</div>
       </section>
     </div>`;
