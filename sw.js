@@ -1,7 +1,7 @@
 // 강전도사의 하루 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.0.4';
+const VERSION = 'kang-haru-v1.0.5';
 const CACHE = VERSION;
 const ASSETS = [
   './', './index.html', './manifest.json', './css/style.css',

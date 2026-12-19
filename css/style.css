@@ -339,7 +339,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .mmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 5px; border-radius: 12px; background: var(--accent-soft); }
 .mm-block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; border-radius: 7px; border: 2px solid transparent; background: var(--paper); }
 .mm-block.sel { border-color: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 28%, transparent); }
-.mm-cell { height: 21px; border-radius: 3px; background: color-mix(in srgb, var(--line) 55%, transparent); }
+.mm-cell { height: 20px; border-radius: 3px; background: color-mix(in srgb, var(--line) 55%, transparent); }
 .mm-cell.filled { background: color-mix(in srgb, var(--c, var(--accent)) 32%, transparent); }
 .mm-cell.core.filled { background: var(--accent); }
 .mm-cell.sub.filled { background: color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); }
@@ -350,7 +350,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .zoom-title { flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; line-height: 1.3; }
 .zoom-title b { font-family: var(--title-font); font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zoom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.zcell { position: relative; min-height: 74px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); padding: 6px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; overflow: hidden; }
+.zcell { position: relative; min-height: 66px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); padding: 6px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; overflow: hidden; }
 .zcell.center { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); }
 .zcell.core { background: var(--accent); border-color: var(--accent); color: #fff; }
 .zcell.sub { background: color-mix(in srgb, var(--c) 15%, var(--card)); font-weight: 700; }
