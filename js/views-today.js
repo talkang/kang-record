@@ -46,21 +46,36 @@ function miniCalendarHTML(k) {
   </div>`;
 }
 
-// ── 날씨 이모지 (v1.2.12) ──
+// ── 날씨 아이콘 (v1.2.12 · 선 아이콘 SVG v1.2.23) ──
 // 직접 고른 날씨는 records[k].weather 에 저장하고(JSON 백업·복원 자동 포함),
 // 고른 적 없는 날(오늘~앞으로 7일)은 Open-Meteo 무료 API(용인시 · 키 불필요)의 WMO weather_code 를
-// ☀️/⛅/☁️/🌧️/❄️ 로 바꿔 세션 캐시에 담아 보여 준다. 실패하거나 오프라인이면 조용히 🌤️ 선택 버튼만.
+// sun/partly/cloud/rain/snow/thunder/fog 키로 바꿔 세션 캐시에 담아 보여 준다. 실패하거나 오프라인이면 조용히 선택 버튼만.
 const Weather = (() => {
   const API = 'https://api.open-meteo.com/v1/forecast?latitude=37.2411&longitude=127.1776&daily=weather_code&timezone=Asia/Seoul&forecast_days=8';
   const OPTIONS = [
-    { e: '☀️', label: '맑음', short: '맑음' },
-    { e: '⛅', label: '구름조금', short: '구름' },
-    { e: '☁️', label: '흐림', short: '흐림' },
-    { e: '🌧️', label: '비', short: '비' },
-    { e: '❄️', label: '눈', short: '눈' }
+    { key: 'sun',     label: '맑음',     short: '맑음' },
+    { key: 'partly',  label: '구름조금', short: '구름' },
+    { key: 'cloud',   label: '흐림',     short: '흐림' },
+    { key: 'rain',    label: '비',       short: '비' },
+    { key: 'snow',    label: '눈',       short: '눈' },
+    { key: 'thunder', label: '천둥',     short: '천둥' },
+    { key: 'fog',     label: '안개',     short: '안개' }
   ];
-  const NONE = '🌤️';
-  const auto = new Map(); // 'YYYY-MM-DD' → 이모지 (세션 캐시)
+  // v1.2.23: v1.2.12~v1.2.22에 저장된 이모지 값을 그대로 키로 읽어 들인다(백업·동기화 호환)
+  const LEGACY = { '☀️': 'sun', '⛅': 'partly', '☁️': 'cloud', '🌧️': 'rain', '❄️': 'snow', '⛈️': 'thunder', '🌫️': 'fog', '🌤️': 'partly' };
+  // 하단 탭 아이콘과 같은 결의 미니멀 선 아이콘(viewBox 24, stroke currentColor 1.75, 둥근 끝)
+  const SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  const ICONS = {
+    sun: `<svg class="wx-ico" ${SV}><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>`,
+    partly: `<svg class="wx-ico" ${SV}><circle cx="8.6" cy="8.8" r="2.8"/><path d="M8.6 3.4v1.5M3.4 8.8h1.5M4.9 5.1l1.1 1.1M12.3 5.1l-1.1 1.1"/><path d="M9.8 19.4h7.8a3.25 3.25 0 0 0 .45-6.46 4.65 4.65 0 0 0-8.85-1.38A3.75 3.75 0 0 0 9.8 19.4z"/></svg>`,
+    cloud: `<svg class="wx-ico" ${SV}><path d="M7.4 18.8h9.9a3.7 3.7 0 0 0 .5-7.37 5.2 5.2 0 0 0-9.95-1.55A4.3 4.3 0 0 0 7.4 18.8z"/></svg>`,
+    rain: `<svg class="wx-ico" ${SV}><path d="M7.4 16.4h9.9a3.7 3.7 0 0 0 .5-7.37 5.2 5.2 0 0 0-9.95-1.55A4.3 4.3 0 0 0 7.4 16.4z"/><path d="M8.8 18.4l-1 2.4M12.2 18.4l-1 2.4M15.6 18.4l-1 2.4"/></svg>`,
+    snow: `<svg class="wx-ico" ${SV}><path d="M12 3.2v17.6M4.4 7.8l15.2 8.4M19.6 7.8L4.4 16.2"/><path d="M9.5 4.7 12 6.5l2.5-1.8M9.5 19.3 12 17.5l2.5 1.8M5 10.5l2.5.5-.5 2.5M19 13.5l-2.5-.5.5-2.5M5.3 14.3l2.1-1.4 1.4 2.1M18.7 9.7l-2.1 1.4-1.4-2.1"/></svg>`,
+    thunder: `<svg class="wx-ico" ${SV}><path d="M7.4 15.8h9.9a3.7 3.7 0 0 0 .5-7.37 5.2 5.2 0 0 0-9.95-1.55A4.3 4.3 0 0 0 7.4 15.8z"/><path d="M13.1 15.9l-2.4 3.5h2.4l-1.3 3.1 3.9-4.4h-2.4l1.3-2.2z"/></svg>`,
+    fog: `<svg class="wx-ico" ${SV}><path d="M4 8.4c1.3-.9 2.7-.9 4 0s2.7.9 4 0 2.7-.9 4 0 2.7.9 4 0M4 12.2c1.3-.9 2.7-.9 4 0s2.7.9 4 0 2.7-.9 4 0 2.7.9 4 0M5.5 16c1.3-.9 2.7-.9 4 0s2.7.9 4 0 2.7-.9 4 0 2.7.9 4 0"/></svg>`
+  };
+  const NONE = 'partly';
+  const auto = new Map(); // 'YYYY-MM-DD' → 날씨 키 (세션 캐시)
   const SS_KEY = 'kang-record-weather-v1';
   let pending = false, tried = false;
   // 탭 세션 동안은 다시 받지 않는다 (같은 날 sessionStorage 캐시가 있으면 그대로 사용)
@@ -68,44 +83,52 @@ const Weather = (() => {
     const saved = JSON.parse(sessionStorage.getItem(SS_KEY) || 'null');
     if (saved && saved.today === D.today() && saved.map) { Object.keys(saved.map).forEach(k => auto.set(k, saved.map[k])); tried = true; }
   } catch { }
+  function normalize(v) {
+    if (!v || typeof v !== 'string') return '';
+    if (ICONS[v]) return v;
+    return LEGACY[v] || '';
+  }
   function fromWmo(c) {
     if (c == null) return null;
-    if (c === 0) return '☀️';
-    if (c === 1 || c === 2) return '⛅';
-    if (c === 3 || c === 45 || c === 48) return '☁️';
-    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return '❄️';
-    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return '🌧️';
+    if (c === 0) return 'sun';
+    if (c === 1 || c === 2) return 'partly';
+    if (c === 3) return 'cloud';
+    if (c === 45 || c === 48) return 'fog';
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow';
+    if (c >= 95) return 'thunder';
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return 'rain';
     return null;
   }
   function inAutoRange(k) { const t = D.today(); return k >= t && k <= D.add(t, 7); }
-  function manual(k) { const r = Store.s.records && Store.s.records[k]; return (r && typeof r.weather === 'string') ? r.weather : ''; }
+  function manual(k) { const r = Store.s.records && Store.s.records[k]; return (r && typeof r.weather === 'string') ? normalize(r.weather) : ''; }
   function display(k) {
     const m = manual(k);
-    if (m) return { emoji: m, kind: 'manual' };
-    if (inAutoRange(k) && auto.has(k)) return { emoji: auto.get(k), kind: 'auto' };
-    return { emoji: NONE, kind: 'none' };
+    if (m) return { key: m, kind: 'manual' };
+    if (inAutoRange(k) && auto.has(k)) { const a = normalize(auto.get(k)); if (a) return { key: a, kind: 'auto' }; }
+    return { key: NONE, kind: 'none' };
   }
-  function labelOf(e) { const o = OPTIONS.find(x => x.e === e); return o ? o.label : e; }
+  function labelOf(key) { const o = OPTIONS.find(x => x.key === key); return o ? o.label : key; }
+  function iconOf(key) { return ICONS[key] || ICONS[NONE]; }
   function ariaOf(s) {
-    if (s.kind === 'manual') return `날씨: ${labelOf(s.emoji)} (직접 고름) · 눌러서 바꾸기`;
-    if (s.kind === 'auto') return `날씨: ${labelOf(s.emoji)} (자동) · 눌러서 고르기`;
+    if (s.kind === 'manual') return `날씨: ${labelOf(s.key)} (직접 고름) · 눌러서 바꾸기`;
+    if (s.kind === 'auto') return `날씨: ${labelOf(s.key)} (자동) · 눌러서 고르기`;
     return '날씨 고르기';
   }
   function load() {
     if (tried || pending) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) return; // 오프라인: 요청 없이 조용히 🌤️
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return; // 오프라인: 요청 없이 조용히 선택 버튼만
     pending = true;
     fetch(API).then(r => r.ok ? r.json() : null).then(j => {
       const d = j && j.daily, ts = (d && d.time) || [], cs = (d && d.weather_code) || [];
       for (let i = 0; i < ts.length; i++) { const e = fromWmo(cs[i]); if (e) auto.set(ts[i], e); }
       if (auto.size) { try { sessionStorage.setItem(SS_KEY, JSON.stringify({ today: D.today(), map: Object.fromEntries(auto) })); } catch { } }
-    }).catch(() => { /* 조용히 무시 — 실패 시 🌤️ 버튼만 */ }).finally(() => { tried = true; pending = false; sync(); });
+    }).catch(() => { /* 조용히 무시 — 실패 시 선택 버튼만 */ }).finally(() => { tried = true; pending = false; sync(); });
   }
   function sync() {
     $$('.wx-btn').forEach(b => {
       const k = b.dataset.k; if (!k) return;
       const s = display(k);
-      const emo = b.querySelector('.wx-emo'); if (emo) emo.textContent = s.emoji;
+      const emo = b.querySelector('.wx-emo'); if (emo) emo.innerHTML = iconOf(s.key);
       b.classList.toggle('manual', s.kind === 'manual');
       b.classList.toggle('auto', s.kind === 'auto');
       b.classList.toggle('none', s.kind === 'none');
@@ -117,12 +140,12 @@ const Weather = (() => {
     const s = display(k);
     if (s.kind === 'none' && inAutoRange(k)) load();
     const al = ariaOf(s);
-    return `<button type="button" class="wx-btn ${s.kind}" data-act="wx-pick" data-k="${k}" aria-label="${al}" title="${al}"><span class="wx-emo" aria-hidden="true">${s.emoji}</span></button>`;
+    return `<button type="button" class="wx-btn ${s.kind}" data-act="wx-pick" data-k="${k}" aria-label="${al}" title="${al}"><span class="wx-emo" aria-hidden="true">${iconOf(s.key)}</span></button>`;
   }
   function pickerHTML(k) {
     const cur = manual(k);
     return `<div class="wx-pop" role="dialog" aria-label="날씨 선택">
-      ${OPTIONS.map(o => `<button type="button" class="wx-opt ${cur === o.e ? 'on' : ''}" data-act="wx-set" data-k="${k}" data-w="${o.e}" aria-label="${o.label}" title="${o.label}"><span class="wx-emo" aria-hidden="true">${o.e}</span><span class="wx-lb">${o.short}</span></button>`).join('')}
+      ${OPTIONS.map(o => `<button type="button" class="wx-opt ${cur === o.key ? 'on' : ''}" data-act="wx-set" data-k="${k}" data-w="${o.key}" aria-label="${o.label}" title="${o.label}"><span class="wx-emo" aria-hidden="true">${ICONS[o.key]}</span><span class="wx-lb">${o.short}</span></button>`).join('')}
       <button type="button" class="wx-clear" data-act="wx-set" data-k="${k}" data-w="" aria-label="날씨 지우기">지우기</button>
     </div>`;
   }
@@ -265,7 +288,7 @@ const TodayView = {
           <div class="section-head"><h3 class="check-head"><svg class="check-head-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="체크"><path d="M5 12.5l4.5 4.5 9.5-10"/></svg></h3><span class="spacer"></span><span class="pill ${rTotal && rDone === rTotal ? 'gold' : ''}">${rDone}/${rTotal}</span></div>
           <div class="routine-list">${routineRowsHTML(k)}</div>
           <div class="routine-bar"><i style="width:${rTotal ? rDone / rTotal * 100 : 0}%"></i></div>
-          <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle" aria-label="주간 보기">${App.showWeekly ? '주간▴' : '주간▾'}</button>
+          <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle" aria-label="주간 보기" aria-expanded="${App.showWeekly ? 'true' : 'false'}">주간</button>
         </section>
 
         ${App.showWeekly ? `<section class="card weekly-card">

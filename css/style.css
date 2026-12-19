@@ -2,9 +2,10 @@
 @font-face { font-family: 'Gowun Batang'; src: url(../fonts/GowunBatang-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Gowun Batang'; src: url(../fonts/GowunBatang-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Gowun Dodum'; src: url(../fonts/GowunDodum.woff2) format('woff2'); font-display: swap; }
-/* v1.2.21: 3번째 글꼴 '연필체' — 나눔바른펜(NanumBarunpen, 네이버 나눔글꼴·OFL) woff를 jsDelivr CDN에서 불러온다.
-   index.html CSP font-src에 https://cdn.jsdelivr.net 허용. 글꼴이 없는 글자(히브리어 원어 등)는 뒤의 산세리프로 넘어간다. */
-@font-face { font-family: 'Nanum Barunpen'; src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumBarunpen.woff) format('woff'); font-weight: 400; font-display: swap; }
+/* v1.2.23: 3번째 글꼴 '연필체' — 개구체(Gaegu, 손글씨·연필 느낌)를 Google Fonts에서 불러온다.
+   index.html에서 https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap 스타일시트로 연결하고,
+   CSP style-src에 https://fonts.googleapis.com · font-src에 https://fonts.gstatic.com을 허용한다.
+   글꼴이 없는 글자(히브리어 원어 등)는 뒤의 산세리프로 넘어간다. */
 
 :root {
   --paper: #fbf8f1; --grid: #e6ddcc; --frame: #6b4a34;
@@ -15,7 +16,7 @@
   --btn-soft-accent: #011337; --btn-soft-accent-active: #0b2558; --btn-soft-accent-ink: #ffffff; /* v1.2.18: 주요 액션 버튼 색 — 진한 남색(#011337, 사용자 견본 RGB(1,19,55)) · v1.2.20: 버튼색(btnColor) 4종 */
   --A: #b3372b; --B: #c07a12; --C: #2f6f9f; --church: #6b3fa0;
   --card: rgba(255, 255, 255, .62);
-  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif; /* v1.2.21: 산세리프 대체 글꼴 묶음(시스템 폰트·연필체 fallback) */
+  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif; /* v1.2.21: 산세리프 대체 글꼴 묶음(시스템 폰트·연필체 fallback) · v1.2.23: 개구체(Gaegu) fallback */
   --title-font: 'Gowun Batang', 'Batang', serif;
   --body-font: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
   --tab-h: 60px; --top-h: 48px;
@@ -25,13 +26,16 @@
   --title-font: var(--font-sans);
   --body-font: var(--font-sans);
 }
-/* v1.2.21: 더보기 → 테마 → 글꼴 '연필체' — 나눔바른펜(손글씨·연필 느낌)으로 제목·본문·입력창·버튼을 바꾼다.
-   글꼴에 없는 글자는 var(--font-sans)로 넘어가고, 미니 달력 숫자(.dm-day)와 토라포션 히브리어 원어(.tp-he·.tp-d-he)는
+/* v1.2.21: 더보기 → 테마 → 글꼴 '연필체' · v1.2.23: 나눔바른펜 → 개구체(Gaegu, 손글씨·연필 느낌)로 교체
+   제목·본문·입력창·버튼을 개구체로 바꾼다. 글꼴에 없는 글자는 var(--font-sans)로 넘어가고,
+   미니 달력 숫자(.dm-day)와 토라포션 히브리어 원어(.tp-he·.tp-d-he)는
    작은 크기에서도 또렷하고 정렬이 흐트러지지 않도록 산세리프를 그대로 쓴다. */
 :root[data-font="pencil"] {
-  --title-font: 'Nanum Barunpen', var(--font-sans);
-  --body-font: 'Nanum Barunpen', var(--font-sans);
+  --title-font: 'Gaegu', var(--font-sans);
+  --body-font: 'Gaegu', var(--font-sans);
 }
+/* v1.2.23: 개구체(Gaegu)는 같은 px에서 글자 폭이 약 6% 작고 획이 가늘어 보여 본문 영역을 106%로 살짝 키운다 */
+:root[data-font="pencil"] .view { zoom: 1.06; }
 :root[data-font="pencil"] .dm-day,
 :root[data-font="pencil"] .tp-he,
 :root[data-font="pencil"] .tp-d-he { font-family: var(--font-sans); }
@@ -144,9 +148,9 @@ img { max-width: 100%; }
 .src-chip.google { background: var(--sky-soft); color: var(--btn-soft-accent); } /* v1.2.20: 구글 배지 — 연동 하이라이트·버튼색에 맞춤 */
 :root[data-dark="1"] .src-chip.google { background: #22364a; color: #8fc3f0; }
 
-.seg { display: flex; gap: 3px; padding: 3px; border-radius: 4px; background: var(--accent-soft); }
+.seg { display: flex; gap: 3px; padding: 3px; border-radius: 4px; background: var(--sky-soft); } /* v1.2.23: 고정 민트 틴트(--accent-soft) → 고른 버튼색 연동 하이라이트(--sky-soft) */
 .seg-btn { flex: 1; border: 0; background: transparent; padding: 9px 6px; border-radius: 3px; font-size: 14px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
-.seg-btn.on { background: var(--paper); color: var(--accent); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.seg-btn.on { background: var(--paper); color: var(--btn-soft-accent); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); } /* v1.2.23: 활성 글씨도 고른 버튼색에 맞춤 */
 .seg.small .seg-btn { padding: 7px 6px; font-size: 13px; }
 
 .chip-row { display: flex; gap: 6px; margin: 4px 0 10px; flex-wrap: wrap; }
@@ -192,7 +196,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dc-num.hol { color: var(--A); }
 /* v1.2.19: 날짜 카드 요일 줄 — 날씨 이모지를 요일 글씨 높이에 맞춰 15→19px(버튼 23→26px)로 키우고 flex 세로 가운데 정렬 */
 .dc-ymd { min-width: 0; max-width: 100%; font-family: var(--title-font); font-size: 14.5px; font-weight: 700; line-height: 1.3; word-break: keep-all; padding-top: 1px; text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 3px; flex-wrap: nowrap; white-space: nowrap; }
-.dc-ymd .wx-btn { display: inline-grid; width: 26px; height: 26px; margin-left: 0; border-radius: 4px; font-size: 19px; flex: none; }
+.dc-ymd .wx-btn { display: inline-grid; width: 26px; height: 26px; margin-left: 0; border-radius: 4px; flex: none; }
 .dc-meta { font-size: 11px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; word-break: keep-all; text-align: right; }
 .dc-foot { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; margin-top: 5px; }
 .dc-foot .dc-chips { margin-top: 0; justify-content: flex-end; }
@@ -210,7 +214,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dm-dow span:last-child { color: color-mix(in srgb, var(--C) 66%, var(--ink-3) 34%); }
 .dm-weeks { display: flex; flex-direction: column; gap: 1px; }
 .dm-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; height: 18px; border: 0; border-radius: 0; outline: 0; }
-.dm-week.this-week { background: color-mix(in srgb, var(--accent) 20%, transparent); border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+.dm-week.this-week { background: var(--sky-soft); border: 0; border-radius: 0; outline: 0; box-shadow: none; } /* v1.2.23: 미니 달력 주간 하이라이트 — 고른 버튼색 연동 하이라이트(네이비=연하늘·그린=연세이지·레드=연로즈·브라운=연베이지) */
 .dm-day { height: 18px; min-width: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center; font-family: var(--body-font); font-size: 10px; font-weight: 700; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .dm-day.sun { color: color-mix(in srgb, var(--A) 72%, var(--ink) 28%); }
 .dm-day.sat { color: color-mix(in srgb, var(--C) 78%, var(--ink) 22%); }
@@ -225,17 +229,22 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 :root[data-dark="1"] .dm-day.sel { box-shadow: 0 0 0 1.5px color-mix(in srgb, #f4e842 45%, transparent); }
 
 /* 날씨 이모지 버튼 & 팝오버 (v1.2.12 · v1.2.13: 요일 바로 옆 인라인) */
-.wx-btn { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--paper) 78%, transparent); font-size: 16px; line-height: 1; }
-.wx-btn .wx-emo { line-height: 1; }
+.wx-btn { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--paper) 78%, transparent); line-height: 1; }
+.wx-btn .wx-emo { line-height: 1; display: grid; place-items: center; }
+/* v1.2.23: 날씨 이모지 → 하단 탭과 같은 결의 미니멀 선 아이콘 SVG */
+.wx-btn .wx-ico { width: 20px; height: 20px; display: block; }
+.wx-btn.none .wx-ico { opacity: .55; }
 .wx-btn.auto { border: 0; }
 .wx-btn.manual { border: 0; background: var(--accent-soft); }
 .wx-btn:active { transform: translateY(1px); }
 .wx-pop { position: absolute; z-index: 30; top: 44px; right: 6px; max-width: calc(100% - 12px); display: flex; align-items: stretch; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); box-shadow: 0 10px 26px rgba(0, 0, 0, .22); }
 .wx-opt { width: 36px; padding: 4px 0 3px; border: 0; border-radius: 3px; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 1px; }
-.wx-opt .wx-emo { font-size: 17px; line-height: 1.1; }
+.wx-opt .wx-emo { line-height: 1; display: grid; place-items: center; }
+.wx-opt .wx-ico { width: 18px; height: 18px; display: block; }
 .wx-opt .wx-lb { font-size: 8.5px; font-weight: 700; color: var(--ink-2); line-height: 1.1; white-space: nowrap; }
 .wx-opt.on { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .wx-opt.on .wx-lb { color: var(--accent); }
+.wx-opt.on .wx-ico { color: var(--accent); }
 .wx-opt:active { background: var(--accent-soft); }
 .wx-clear { border: 0; border-left: 1px solid var(--line); margin-left: 2px; padding: 4px 7px 4px 8px; border-radius: 0 3px 3px 0; background: transparent; color: var(--ink-2); font-size: 11px; font-weight: 700; white-space: nowrap; }
 .wx-clear:active { background: var(--accent-soft); }
@@ -384,6 +393,8 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 /* v1.2.16: 오늘의 체크 헤더 '체크' 글씨 → 테두리 없는 V 체크 선 아이콘(박스·원 없음) */
 .routine-card .section-head h3.check-head { display: inline-flex; align-items: center; line-height: 0; font-size: 0; }
 .check-head-ico { width: 16px; height: 16px; display: block; color: var(--ink); }
+/* v1.2.23: 더보기 → 일일 체크 항목 관리 제목 앞 초록 ✅ 이모지 → 고른 버튼색에 어우러지는 선 체크 아이콘 */
+.sec-check-ico { width: 16px; height: 16px; display: inline-block; vertical-align: -2.5px; margin-right: 5px; color: var(--btn-soft-accent); }
 .routine-card .pill { font-size: 9px; padding: 1px 3.5px; }
 .routine-list { display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; gap: 3px; flex: 1; }
 .rt-row { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; min-width: 0; }

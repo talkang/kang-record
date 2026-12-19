@@ -12,7 +12,7 @@ const Store = (() => {
     version: 1,
     settings: {
       bg: '아이보리', dark: false,
-      // v1.2.13: 글꼴 — 'serif'(기본 서체: 고운바탕·고운돋움) | 'system'(기기 시스템 폰트) · v1.2.21: 'pencil'(연필체: 나눔바른펜)
+      // v1.2.13: 글꼴 — 'serif'(기본 서체: 고운바탕·고운돋움) | 'system'(기기 시스템 폰트) · v1.2.21: 'pencil'(연필체) · v1.2.23: 개구체(Gaegu)
       font: 'serif',
       // v1.2.20: 버튼·포인트 색상 — 'navy'(기본 딥 네이비) | 'green' | 'red' | 'brown'
       btnColor: 'navy',
@@ -23,7 +23,7 @@ const Store = (() => {
     tasks: [],        // { id, date(YYYY-MM-DD|null), pri(A|B|C), title, status(todo|done|doing|cancelled|forwarded), order, note }
     events: [],       // { id, date, start, end, allDay, title, place, repeat, repeatId, note, dday(디데이로 표시) }
     ddayGoogle: {},   // 구글 캘린더 일정 id → true (이 기기에서 디데이로 표시한 구글 일정 · 읽기 전용 일정은 여기에만 기록)
-    records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '', ledger: [{ id, type('expense'|'income'), desc, amount }], weather: '' } — 오늘 기록(text) · 감사 · 수입·지출(옛 기록에는 ledger가 없을 수 있음) · 날씨 이모지(v1.2.12)
+    records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '', ledger: [{ id, type('expense'|'income'), desc, amount }], weather: '' } — 오늘 기록(text) · 감사 · 수입·지출(옛 기록에는 ledger가 없을 수 있음) · 날씨(v1.2.12 이모지 → v1.2.23 sun/partly/cloud/rain/snow/thunder/fog 키)
     routines: {},     // 'YYYY-MM-DD': { move, bible, prayer, vitamin, diet, sleep(시간, 0=미체크), 직접 추가 항목 key: true }
     prayers: [],      // { id, title, category, created, answered, answer }
     meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
@@ -167,7 +167,7 @@ const Store = (() => {
     if (typeof r.gratitude !== 'string') r.gratitude = '';
     if (typeof r.text !== 'string') r.text = '';
     if (!Array.isArray(r.ledger)) r.ledger = []; // 옛 백업·옛 기록 호환 (수입·지출 목록 없으면 빈 배열)
-    if (typeof r.weather !== 'string') r.weather = ''; // v1.2.12: 날씨 이모지 ('' = 직접 고르지 않음 → 자동 표시)
+    if (typeof r.weather !== 'string') r.weather = ''; // v1.2.12: 날씨 ('' = 직접 고르지 않음 → 자동 표시) · v1.2.23: 키 저장(옛 이모지 값도 Weather.normalize로 호환)
     return r;
   };
   const routinePeek = (k) => state.routines[k] || {};

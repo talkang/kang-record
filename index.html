@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self' https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="레마 노트 — 오늘·달력·기도·꿈·계획·매일 체크를 한 손에 담은 모바일 플래너">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,10 +11,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="레마 노트">
 <title>레마 노트</title>
-<link rel="manifest" href="manifest.json?v=1.2.22">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.2.22">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.2.22">
-<link rel="stylesheet" href="css/style.css?v=1.2.22">
+<link rel="manifest" href="manifest.json?v=1.2.23">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.2.23">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.2.23">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=1.2.23">
 <style>
 /* v1.2.10: 첫 화면(스플래시) 글씨가 어떤 캐시·테마·글꼴 상황에서도 보이도록 핵심 스타일을 HTML에 함께 둔다.
    아이콘은 안드로이드 OS 스플래시 실측(그림 폭 257/1080px = 23.8%, 화면 정중앙)에 맞춘다.
@@ -35,7 +38,7 @@
 <body>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <div class="brand"><img src="icons/icon-192.png?v=1.2.22" alt=""><span class="brand-name">레마 노트</span></div>
+    <div class="brand"><img src="icons/icon-192.png?v=1.2.23" alt=""><span class="brand-name">레마 노트</span></div>
     <span class="top-date" id="topDate"></span>
     <button type="button" class="top-btn hidden" id="btnToday">오늘</button>
   </header>
@@ -46,26 +49,26 @@
 <div id="modalRoot"></div>
 <div id="toast" class="toast" role="status"></div>
 <div class="splash" id="splash" aria-hidden="true">
-  <img class="splash-icon" src="icons/icon-192.png?v=1.2.22" alt="">
+  <img class="splash-icon" src="icons/icon-192.png?v=1.2.23" alt="">
   <div class="splash-text">
     <div class="splash-title">레마 노트</div>
     <div class="splash-sub">RHEMA NOTE</div>
   </div>
 </div>
-<script src="js/data.js?v=1.2.22"></script>
-<script src="js/util.js?v=1.2.22"></script>
-<script src="js/lectionary.js?v=1.2.22"></script>
-<script src="js/torah-data.js?v=1.2.22"></script>
-<script src="js/torah.js?v=1.2.22"></script>
-<script src="js/google-calendar.js?v=1.2.22"></script>
-<script src="js/store.js?v=1.2.22"></script>
-<script src="js/sync.js?v=1.2.22"></script>
-<script src="js/ui.js?v=1.2.22"></script>
-<script src="js/views-shared.js?v=1.2.22"></script>
-<script src="js/views-today.js?v=1.2.22"></script>
-<script src="js/views-calendar.js?v=1.2.22"></script>
-<script src="js/views-ministry.js?v=1.2.22"></script>
-<script src="js/views-more.js?v=1.2.22"></script>
-<script src="js/app.js?v=1.2.22"></script>
+<script src="js/data.js?v=1.2.23"></script>
+<script src="js/util.js?v=1.2.23"></script>
+<script src="js/lectionary.js?v=1.2.23"></script>
+<script src="js/torah-data.js?v=1.2.23"></script>
+<script src="js/torah.js?v=1.2.23"></script>
+<script src="js/google-calendar.js?v=1.2.23"></script>
+<script src="js/store.js?v=1.2.23"></script>
+<script src="js/sync.js?v=1.2.23"></script>
+<script src="js/ui.js?v=1.2.23"></script>
+<script src="js/views-shared.js?v=1.2.23"></script>
+<script src="js/views-today.js?v=1.2.23"></script>
+<script src="js/views-calendar.js?v=1.2.23"></script>
+<script src="js/views-ministry.js?v=1.2.23"></script>
+<script src="js/views-more.js?v=1.2.23"></script>
+<script src="js/app.js?v=1.2.23"></script>
 </body>
 </html>
