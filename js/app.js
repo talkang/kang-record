@@ -1,4 +1,4 @@
-// 레마 노트 (모바일) - 앱 본체 (하단 5탭 · 빠른 입력 · 테마 · 시작)
+// 레마 노트 (모바일) - 앱 본체 (하단 6탭 · 빠른 입력 · 테마 · 시작)
 'use strict';
 
 // 화면 오류 조용히 모아 두기 (문제 생겼을 때 확인용)
@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.7';
+const APP_VERSION = '1.2.8';
 
 const App = {
   tab: 'today',
@@ -16,12 +16,13 @@ const App = {
   calSel: D.today(),
   ministrySeg: 'meetings',
   showWeekly: false,
-  views: { today: TodayView, calendar: CalendarView, prayer: PrayerView, ministry: MinistryView, more: MoreView },
+  views: { today: TodayView, calendar: CalendarView, prayer: PrayerView, dreams: DreamView, ministry: MinistryView, more: MoreView },
   tabDefs: [
     ['today', '오늘', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>'],
     ['calendar', '달력', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M8 2.8v4M16 2.8v4M3.2 10h17.6"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/></svg>'],
     ['prayer', '기도', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-1.4-1-7.4-5.3-7.4-10.3A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.4 2.3c0 5-6 9.3-7.4 10.3z"/><path d="M12 9.6v4.4M9.9 11.8h4.2"/></svg>'],
-    ['ministry', '사역·계획', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>'],
+    ['dreams', '꿈', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 18.8h9.9a3.7 3.7 0 0 0 .5-7.37 5.2 5.2 0 0 0-9.95-1.55A4.3 4.3 0 0 0 7.4 18.8z"/><path d="M19.2 2.0 20.0 3.7 21.9 3.9 20.5 5.2 20.8 7.1 19.2 6.2 17.6 7.1 17.9 5.2 16.5 3.9 18.4 3.7 Z"/></svg>'],
+    ['ministry', '계획', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>'],
     ['more', '더보기', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>']
   ],
 
@@ -36,35 +37,6 @@ const App = {
     if (el) el.textContent = D.short(this.tab === 'today' ? this.date : this.tab === 'calendar' ? this.calSel : D.today());
     const btn = $('#btnToday');
     if (btn) btn.classList.toggle('hidden', this.tab === 'today' && this.date === D.today());
-    const mb = $('#btnMonth');
-    if (mb) mb.classList.toggle('on', this.tab === 'calendar' && this.calMode === 'month');
-    const db = $('#btnDream');
-    if (db) db.classList.toggle('on', this.tab === 'ministry' && this.ministrySeg === 'dreams');
-  },
-
-  // 상단 📅 월간 바로가기: 어느 탭·스크롤 위치에서든 달력 탭의 월간 보기 맨 위로
-  goMonth() {
-    this.calMode = 'month';
-    this.calDate = D.monthStart(this.calSel || D.today());
-    this.tab = 'calendar';
-    RoutineWeek.reset(D.weekStart(this.calSel));
-    this.renderTabbar();
-    this.refresh(true);
-    const v = $('#view'); if (v) v.scrollTop = 0;
-  },
-
-  // 상단 🌙 꿈 바로가기: 사역·계획 탭의 꿈 기록 화면으로 가서 오늘 날짜 입력 칸을 바로 연다
-  goDreams() {
-    this.ministrySeg = 'dreams';
-    this.tab = 'ministry';
-    DreamView.prepareToday();
-    this.renderTabbar();
-    this.refresh(true);
-    const v = $('#view'); if (v) v.scrollTop = 0;
-    setTimeout(() => {
-      const d = $('#dreamDate'); if (d) d.value = DreamView.draftNow().date;
-      const t = $('#dreamContent'); if (t) { t.focus(); }
-    }, 80);
   },
 
   go(tab, date) {
@@ -74,6 +46,7 @@ const App = {
       if (date) { this.calSel = date; this.calDate = this.calMode === 'month' ? D.monthStart(date) : D.weekStart(date); }
       RoutineWeek.reset(D.weekStart(this.calSel));
     }
+    if (tab === 'dreams') DreamView.prepareToday();
     this.tab = tab;
     this.renderTabbar();
     this.refresh(tabChanged);
@@ -158,8 +131,6 @@ const QuickInput = {
   });
   $('#fab').addEventListener('click', () => QuickInput.open());
   $('#btnToday').addEventListener('click', () => App.go('today', D.today()));
-  $('#btnMonth').addEventListener('click', () => App.goMonth());
-  $('#btnDream').addEventListener('click', () => App.goDreams());
 
   // 날짜가 바뀌면 오늘 화면을 새 날짜로
   let lastDay = D.today();

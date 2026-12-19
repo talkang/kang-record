@@ -1,4 +1,4 @@
-// 레마 노트 (모바일) - 사역·계획 (회의록 · 만다라트 · 꿈) · 기도 탭
+// 레마 노트 (모바일) - 기도 탭 · 꿈 탭 · 계획(회의록 · 만다라트) 탭
 'use strict';
 
 const PRAYER_CATS = ['개인', '가정', '교회', '성도', '선교', '나라·민족'];
@@ -528,7 +528,7 @@ const DreamView = {
     const list = this.sorted();
     const today = D.today();
 
-    root.innerHTML = `
+    root.innerHTML = `<div class="page dream-page">
       <section class="section card dream-entry">
         <div class="section-head"><h3>꿈 기록</h3><span class="hint">오늘 꾼 꿈을 적어 두세요</span></div>
         <div class="dream-date-row">
@@ -563,7 +563,8 @@ const DreamView = {
             ${x.note ? `<div class="di-note">📝 ${esc(x.note)}</div>` : ''}
           </div>`).join('') || '<div class="empty small">아직 적어 둔 꿈이 없습니다. 위에서 오늘 꿈을 적어 보세요.</div>'}
         </div>
-      </section>`;
+      </section>
+    </div>`;
 
     // 입력은 화면을 다시 그리지 않고 초안에만 담아 둔다
     const bind = (id, key) => { const el = $('#' + id, root); if (el) el.addEventListener('input', () => { this.draftNow()[key] = el.value; }); };
@@ -626,13 +627,13 @@ const DreamView = {
   }
 };
 
-// ── 사역·계획 (상단 세그먼트: 회의록 · 만다라트 · 꿈) — 기도는 하단 독립 탭 ──
+// ── 계획 (상단 세그먼트: 회의록 · 만다라트) — 기도·꿈은 하단 독립 탭 ──
 const MinistryView = {
-  segs: [['meetings', '📝 회의록'], ['mandal', '🎯 만다라트'], ['dreams', '🌙 꿈']],
+  segs: [['meetings', '📝 회의록'], ['mandal', '🎯 만다라트']],
   render(root) {
     const seg = this.segs.some(s => s[0] === App.ministrySeg) ? App.ministrySeg : 'meetings';
     root.innerHTML = `<div class="page">
-      <div class="seg small min-seg" role="tablist" aria-label="사역·계획">
+      <div class="seg small min-seg" role="tablist" aria-label="계획">
         ${this.segs.map(([k, label]) => `<button type="button" class="seg-btn ${seg === k ? 'on' : ''}" data-act="min-seg" data-s="${k}">${label}</button>`).join('')}
       </div>
       <div id="segBody"></div>
@@ -640,7 +641,6 @@ const MinistryView = {
     UI.delegate(root, 'click', '[data-act="min-seg"]', (e, el) => { App.ministrySeg = el.dataset.s; App.refresh(); });
     const body = $('#segBody', root);
     if (seg === 'meetings') MeetingsView.render(body);
-    else if (seg === 'dreams') DreamView.render(body);
     else MandalView.render(body);
   }
 };
