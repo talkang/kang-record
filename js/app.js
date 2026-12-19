@@ -1,4 +1,4 @@
-// 강전도사의 하루 (모바일) - 앱 본체 (하단 4탭 · 빠른 입력 · 테마 · 시작)
+// 레마 노트 (모바일) - 앱 본체 (하단 4탭 · 빠른 입력 · 테마 · 시작)
 'use strict';
 
 // 화면 오류 조용히 모아 두기 (문제 생겼을 때 확인용)
@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.2';
+const APP_VERSION = '1.2.3';
 
 const App = {
   tab: 'today',
@@ -35,6 +35,19 @@ const App = {
     if (el) el.textContent = D.short(this.tab === 'today' ? this.date : this.tab === 'calendar' ? this.calSel : D.today());
     const btn = $('#btnToday');
     if (btn) btn.classList.toggle('hidden', this.tab === 'today' && this.date === D.today());
+    const mb = $('#btnMonth');
+    if (mb) mb.classList.toggle('on', this.tab === 'calendar' && this.calMode === 'month');
+  },
+
+  // 상단 📅 월간 바로가기: 어느 탭·스크롤 위치에서든 달력 탭의 월간 보기 맨 위로
+  goMonth() {
+    this.calMode = 'month';
+    this.calDate = D.monthStart(this.calSel || D.today());
+    this.tab = 'calendar';
+    RoutineWeek.reset(D.weekStart(this.calSel));
+    this.renderTabbar();
+    this.refresh(true);
+    const v = $('#view'); if (v) v.scrollTop = 0;
   },
 
   go(tab, date) {
@@ -128,6 +141,7 @@ const QuickInput = {
   });
   $('#fab').addEventListener('click', () => QuickInput.open());
   $('#btnToday').addEventListener('click', () => App.go('today', D.today()));
+  $('#btnMonth').addEventListener('click', () => App.goMonth());
 
   // 날짜가 바뀌면 오늘 화면을 새 날짜로
   let lastDay = D.today();

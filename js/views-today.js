@@ -1,4 +1,4 @@
-// 강전도사의 하루 (모바일) - 오늘 화면
+// 레마 노트 (모바일) - 오늘 화면
 'use strict';
 
 function addTaskFromInput(root, k) {

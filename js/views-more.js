@@ -1,4 +1,4 @@
-// 강전도사의 하루 (모바일) - 더보기 (돌아보기 · 테마 · 데이터 백업/복원 · .ics · 기본 정보)
+// 레마 노트 (모바일) - 더보기 (돌아보기 · 테마 · 데이터 백업/복원 · .ics · 기본 정보)
 'use strict';
 
 function buildICS(events) {
@@ -117,7 +117,7 @@ const MoreView = {
       </section>
 
       <section class="section card about">
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.2" alt=""><div><b>강전도사의 하루</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.2'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.3" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.3'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2027-03-31, 개인·교회 공용)<br>
           · 기장 2027년 성서일과 · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -157,7 +157,7 @@ const MoreView = {
   },
 
   exportJSON() {
-    const name = `강전도사의-하루-백업-${D.today()}.json`;
+    const name = `레마-노트-백업-${D.today()}.json`;
     UI.download(name, JSON.stringify(Store.s, null, 1), 'application/json');
     UI.toast('JSON 백업 파일을 내려받았습니다');
   },
@@ -166,7 +166,7 @@ const MoreView = {
     const txt = await UI.pickFile('.json,application/json'); if (!txt) return;
     try {
       const obj = JSON.parse(txt);
-      if (!obj || !obj.settings || !Array.isArray(obj.tasks)) throw new Error('강전도사의 하루 백업 파일이 아닙니다.');
+      if (!obj || !obj.settings || !Array.isArray(obj.tasks)) throw new Error('레마 노트 백업 파일이 아닙니다.');
       const recDays = Object.values(obj.records || {}).filter(r => r && ((r.text || '').trim() || (r.gratitude || '').trim())).length;
       const ok = await UI.confirm(`이 백업으로 되돌릴까요?<br>할 일 ${obj.tasks.length}개 · 일정 ${(obj.events || []).length}개 · 기도 ${(obj.prayers || []).length}개 · 회의 ${(obj.meetings || []).length}개 · 일일 기록 ${recDays}일<br><b>지금 자료가 이 백업으로 바뀝니다.</b>`, '되돌리기');
       if (!ok) return;
@@ -199,7 +199,7 @@ const MoreView = {
   exportICS() {
     const mine = Store.s.events;
     if (!mine.length) { UI.toast('내보낼 내 일정이 없습니다'); return; }
-    const name = `강전도사의-하루-일정-${D.today()}.ics`;
+    const name = `레마-노트-일정-${D.today()}.ics`;
     UI.download(name, buildICS(mine), 'text/calendar');
     UI.toast(`내 일정 ${mine.length}개를 .ics로 내보냈습니다`);
   }

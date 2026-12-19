@@ -1,4 +1,4 @@
-// 강전도사의 하루 - 구글 캘린더 일정 (2026-12-01 ~ 2027-03-31 · 개인 및 교회 공용 달력)
+// 레마 노트 - 구글 캘린더 일정 (2026-12-01 ~ 2027-03-31 · 개인 및 교회 공용 달력)
 // 출처: haram-planner-src/google-calendar-events.json (Google Calendar API events.list 형식 그대로)
 'use strict';
 
