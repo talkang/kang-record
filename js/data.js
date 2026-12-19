@@ -34,6 +34,16 @@ const BTN_COLORS = {
   brown: { label: '브라운', accent: '#5A3E36', active: '#47302a', ink: '#ffffff', soft: '#f2ebe5', softActive: '#e6dcd3' }
 };
 
+// v1.2.31: 글씨 크기 조절(- 100% +) — settings.fontScale: 5%씩, 최소 85% ~ 최대 130%, 기본 100%
+// 더보기 → 테마 → 글씨 크기에서 -/+ 버튼으로 조절하고 가운데 % 배지를 누르면 100%로 돌아온다.
+// html의 data-font-scale·--font-scale로 앱 전체 글씨(본문·입력창·설교노트·기도·꿈·일정·팝업)를 조절한다.
+const FONT_SCALE_MIN = 85, FONT_SCALE_MAX = 130, FONT_SCALE_STEP = 5, FONT_SCALE_DEFAULT = 100;
+function clampFontScale(v) {
+  if (v == null || v === '' || !isFinite(Number(v))) return FONT_SCALE_DEFAULT;
+  const snapped = Math.round(Number(v) / FONT_SCALE_STEP) * FONT_SCALE_STEP;
+  return Math.max(FONT_SCALE_MIN, Math.min(FONT_SCALE_MAX, snapped));
+}
+
 // 매일 체크 6종 — 앞의 다섯은 원탭 체크, 마지막 수면시간은 시간(0.5시간 단위)까지 기록
 // v1.2.9: 여섯째 '다이어트' 추가 (18시 이후 금식 — hint는 툴팁·읽어주기용)
 // v1.2.11: 더보기 → 일일 체크 항목 관리에서 기본 항목을 숨기거나 새 항목을 추가할 수 있다 (기본값은 그대로)

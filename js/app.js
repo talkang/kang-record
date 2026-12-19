@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.30';
+const APP_VERSION = '1.2.31';
 
 const App = {
   tab: 'today',
@@ -92,6 +92,11 @@ const App = {
     const cur = Store.s.settings.font;
     const f = (cur === 'system' || cur === 'pencil') ? cur : 'serif';
     document.documentElement.dataset.font = f;
+    // v1.2.31: 글씨 크기 — settings.fontScale(85~130, 5% 단위, 기본 100)을 html의 data-font-scale·--font-scale에 반영
+    // (css/style.css의 모든 font-size가 calc(Npx * var(--font-scale, 1))라 앱 전체 글씨가 함께 조절된다)
+    const fs = (typeof clampFontScale === 'function') ? clampFontScale(Store.s.settings.fontScale) : 100;
+    document.documentElement.dataset.fontScale = String(fs);
+    document.documentElement.style.setProperty('--font-scale', String(fs / 100));
   }
 };
 
@@ -101,7 +106,7 @@ const QuickInput = {
     const base = App.tab === 'today' ? App.date : D.today();
     const m = UI.modal({
       title: '＋ 빠른 입력',
-      body: `<input type="text" id="qi" placeholder="내일 오후 3시 회의, A 주보 원고" style="font-size:16px;padding:11px 12px" autocomplete="off" enterkeyhint="done">
+      body: `<input type="text" id="qi" placeholder="내일 오후 3시 회의, A 주보 원고" style="font-size:calc(16px * var(--font-scale, 1));padding:11px 12px" autocomplete="off" enterkeyhint="done">
         <div class="quick-preview" id="qp"></div>
         <div class="qi-more"><button type="button" class="btn sm" id="qiSermon">＋ 설교노트 쓰기</button></div>
         <p class="small muted" style="margin-top:12px;line-height:1.75">

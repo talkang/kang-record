@@ -61,6 +61,7 @@ const MoreView = {
     const showBuiltin = s.settings.showBuiltinGoogle !== false; // v1.2.28: 기본 내장 캘린더 표시 여부(기본 켜짐)
     const lk = LedgerLock.isUnlocked();
     const btnColor = (typeof BTN_COLORS !== 'undefined' && BTN_COLORS[s.settings.btnColor]) ? s.settings.btnColor : 'navy'; // v1.2.20: 버튼·포인트 색상
+    const curScale = (typeof clampFontScale === 'function') ? clampFontScale(s.settings.fontScale) : 100; // v1.2.31: 글씨 크기(- 100% +)
 
     root.innerHTML = `<div class="page more-page">
       <section class="section card review-card">
@@ -109,7 +110,7 @@ const MoreView = {
       </section>
 
       <section class="section card">
-        <div class="section-head"><h3>테마</h3><span class="hint">밝게/어둡게 · 종이색 · 버튼색 · 글꼴</span></div>
+        <div class="section-head"><h3>테마</h3><span class="hint">밝게/어둡게 · 종이색 · 버튼색 · 글꼴 · 글씨 크기</span></div>
         <div class="seg small">
           <button type="button" class="seg-btn ${!s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="0">밝게</button>
           <button type="button" class="seg-btn ${s.settings.dark ? 'on' : ''}" data-act="theme-dark" data-v="1">어둡게</button>
@@ -129,6 +130,13 @@ const MoreView = {
           <button type="button" class="seg-btn ${s.settings.font === 'pencil' ? 'on' : ''}" data-act="font-set" data-v="pencil">연필체</button>
         </div>
         <p class="small muted" style="margin:6px 0 0;line-height:1.6">기본 서체는 고운바탕·고운돋움 글꼴, 시스템 폰트는 이 기기의 기본 글꼴입니다. 연필체는 주소미체(손글씨·연필 느낌) 글꼴입니다.</p>
+        <label class="f">글씨 크기</label>
+        <div class="font-scale-ctl" role="group" aria-label="글씨 크기 조절">
+          <button type="button" class="fs-btn" data-act="font-scale-step" data-step="-1" aria-label="글씨 작게"${curScale <= FONT_SCALE_MIN ? ' disabled' : ''}>−</button>
+          <button type="button" class="fs-val" data-act="font-scale-reset" title="누르면 기본 100%로" aria-label="글씨 크기 ${curScale}% — 누르면 기본 100%로">${curScale}%</button>
+          <button type="button" class="fs-btn" data-act="font-scale-step" data-step="1" aria-label="글씨 크게"${curScale >= FONT_SCALE_MAX ? ' disabled' : ''}>＋</button>
+        </div>
+        <p class="small muted" style="margin:6px 0 0;line-height:1.6">− · ＋ 를 누를 때마다 5%씩 조절됩니다(최소 ${FONT_SCALE_MIN}% ~ 최대 ${FONT_SCALE_MAX}%). 가운데 <b>${curScale}%</b> 배지를 누르면 기본 100%로 돌아갑니다. 앱 전체 글씨(본문·입력창·설교노트·기도·꿈·일정·팝업)가 바로 바뀌고, 상단바·하단 탭바·날짜 카드는 자리를 지키도록 그대로 둡니다.</p>
       </section>
 
       <section class="section card" id="routineCfgCard">
@@ -200,7 +208,7 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.30" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.30'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.31" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.31'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -279,6 +287,8 @@ const MoreView = {
       else if (a === 'theme-bg') { Store.change(st => { st.settings.bg = el.dataset.bg; }); App.applyTheme(); }
       else if (a === 'theme-btn') { Store.change(st => { st.settings.btnColor = el.dataset.btnColor; }); App.applyTheme(); } // v1.2.20: 버튼·포인트 색상 4종 — 누르는 즉시 저장·동기화
       else if (a === 'font-set') { Store.change(st => { const v = el.dataset.v; st.settings.font = (v === 'system' || v === 'pencil') ? v : 'serif'; }); App.applyFont(); } // v1.2.21: 'pencil' 연필체 추가 · v1.2.23: 개구체(Gaegu) · v1.2.24: 주소미체(Jusomi)
+      else if (a === 'font-scale-step') { const d = Number(el.dataset.step) || 0; Store.change(st => { st.settings.fontScale = clampFontScale(Number(st.settings.fontScale) + d * FONT_SCALE_STEP); }); App.applyFont(); } // v1.2.31: 글씨 크기 −/＋ (5%씩, 85~130%)
+      else if (a === 'font-scale-reset') { Store.change(st => { st.settings.fontScale = FONT_SCALE_DEFAULT; }); App.applyFont(); UI.toast('글씨 크기를 기본 100%로 되돌렸습니다'); } // v1.2.31: 가운데 % 배지 — 누르면 100%로 복귀
       else if (a === 'export-json') this.exportJSON();
       else if (a === 'import-json') this.importJSON();
       else if (a === 'sync-now') this.syncNow();

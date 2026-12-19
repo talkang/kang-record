@@ -16,6 +16,8 @@ const Store = (() => {
       font: 'serif',
       // v1.2.20: 버튼·포인트 색상 — 'navy'(기본 딥 네이비) | 'green' | 'red' | 'brown'
       btnColor: 'navy',
+      // v1.2.31: 글씨 크기 — 90(작게) | 100(보통, 기본) | 112(크게) | 125(아주 크게) · 더보기 → 테마 → 글씨 크기
+      fontScale: 100,
       churchName: '한신교회', ownerName: '',
       // v1.2.28: 기본 내장 구글 캘린더(강전도사님·교회 일정) 표시 여부 — 기본값 true(기존 사용자 그대로), 처음 설치한 사람이 자기 .ics만 보고 싶을 때 끈다
       showBuiltinGoogle: true,
@@ -94,6 +96,13 @@ const Store = (() => {
     }));
   }
 
+  // v1.2.31: 글씨 크기 설정값 정리 — 옛 저장값·백업·동기화 자료에 없거나 잘못된 값이면 기본 100(보통),
+  // 85~130 범위를 벗어나면 범위 안쪽·5% 단위로 맞춘다 (data.js의 clampFontScale)
+  function normalizeFontScale(st) {
+    if (!st.settings || typeof st.settings !== 'object') st.settings = {};
+    st.settings.fontScale = (typeof clampFontScale === 'function') ? clampFontScale(st.settings.fontScale) : 100;
+  }
+
   function newMandal(name) {
     return { id: uid(), name, center: '', subs: [...Array(8)].map(() => ({ title: '', items: [...Array(8)].map(() => ({ text: '', done: false })) })) };
   }
@@ -149,6 +158,7 @@ const Store = (() => {
     if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; // v1.2.13: 글꼴 (기본 'serif', 옛 저장값·백업에 없으면 기본 서체) · v1.2.21: 'pencil' 허용
     if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; // v1.2.20: 버튼색 (옛 저장값·백업에 없으면 기본 딥 네이비)
     if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; // v1.2.28: 기본 내장 구글 캘린더 표시 (옛 저장값·백업은 켜짐)
+    normalizeFontScale(state); // v1.2.31: 글씨 크기 (옛 저장값·백업에 없으면 보통 100)
     if (migrated) save(true, { quiet: true });
   }
 
@@ -212,6 +222,7 @@ const Store = (() => {
       if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; // v1.2.21: 'pencil' 허용
       if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; // v1.2.20: 버튼색
       if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; // v1.2.28: 기본 내장 구글 캘린더 표시
+      normalizeFontScale(state); // v1.2.31: 글씨 크기 (동기화 자료에 없으면 보통 100)
       localStorage.setItem(KEY, JSON.stringify(state));
       syncMeta.updatedAt = Number(updatedAt) || Date.now();
       syncMeta.dirty = false;
@@ -246,7 +257,7 @@ const Store = (() => {
     get s() { return state; }, KEY, SYNC_KEY,
     load, save, change, onChange,
     tasksOn, eventsOn, sermonsOn, dreamsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
-    replaceAll(obj) { state = merge(blank(), obj); normalizeSermons(state); migrateRoutineNames(state); if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; /* v1.2.21: 'pencil' 허용 */ if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; save(true); listeners.forEach(l => l()); },
+    replaceAll(obj) { state = merge(blank(), obj); normalizeSermons(state); migrateRoutineNames(state); if (state.settings.font !== 'system' && state.settings.font !== 'pencil') state.settings.font = 'serif'; /* v1.2.21: 'pencil' 허용 */ if (typeof BTN_COLORS === 'undefined' || !BTN_COLORS[state.settings.btnColor]) state.settings.btnColor = 'navy'; if (typeof state.settings.showBuiltinGoogle !== 'boolean') state.settings.showBuiltinGoogle = true; normalizeFontScale(state); /* v1.2.31: 글씨 크기 (백업에 없으면 보통 100) */ save(true); listeners.forEach(l => l()); },
     migrateRoutineNames,
     applyRemote, userRecordCount, getSyncMeta, beginPush, markSynced
   };
