@@ -1,16 +1,16 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.15';
+const VERSION = 'kang-haru-v1.2.16';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
-// v1.2.15: 계획 세그먼트 이모티콘 삭제·일일 체크 이름 수정·기본 정보 한 줄·미니 달력 형광 노랑 링·토라포션 이모티콘/본문 읽기 이동·주간 '이번 주' 삭제·기도 필터 정리 — 새 버전이므로 r1
+// v1.2.16: 오늘 화면 오늘의 체크 헤더 '체크' 글씨를 테두리 없는 V 체크 선 아이콘으로 교체 — 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.15', './css/style.css?v=1.2.15',
-  './js/data.js?v=1.2.15', './js/util.js?v=1.2.15', './js/lectionary.js?v=1.2.15', './js/torah-data.js?v=1.2.15', './js/torah.js?v=1.2.15', './js/google-calendar.js?v=1.2.15', './js/store.js?v=1.2.15', './js/ui.js?v=1.2.15',
-  './js/views-shared.js?v=1.2.15', './js/views-today.js?v=1.2.15', './js/views-calendar.js?v=1.2.15', './js/views-ministry.js?v=1.2.15', './js/views-more.js?v=1.2.15', './js/app.js?v=1.2.15',
+  './', './index.html', './manifest.json?v=1.2.16', './css/style.css?v=1.2.16',
+  './js/data.js?v=1.2.16', './js/util.js?v=1.2.16', './js/lectionary.js?v=1.2.16', './js/torah-data.js?v=1.2.16', './js/torah.js?v=1.2.16', './js/google-calendar.js?v=1.2.16', './js/store.js?v=1.2.16', './js/ui.js?v=1.2.16',
+  './js/views-shared.js?v=1.2.16', './js/views-today.js?v=1.2.16', './js/views-calendar.js?v=1.2.16', './js/views-ministry.js?v=1.2.16', './js/views-more.js?v=1.2.16', './js/app.js?v=1.2.16',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.15', './icons/icon-512.png?v=1.2.15', './icons/icon-maskable-192.png?v=1.2.15', './icons/icon-maskable-512.png?v=1.2.15', './icons/apple-touch-icon.png?v=1.2.15'
+  './icons/icon-192.png?v=1.2.16', './icons/icon-512.png?v=1.2.16', './icons/icon-maskable-192.png?v=1.2.16', './icons/icon-maskable-512.png?v=1.2.16', './icons/apple-touch-icon.png?v=1.2.16'
 ];
 
 self.addEventListener('install', (e) => {

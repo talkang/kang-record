@@ -262,7 +262,7 @@ const TodayView = {
         </section>
 
         <section class="card routine-card" aria-label="오늘의 체크">
-          <div class="section-head"><h3>체크</h3><span class="spacer"></span><span class="pill ${rTotal && rDone === rTotal ? 'gold' : ''}">${rDone}/${rTotal}</span></div>
+          <div class="section-head"><h3 class="check-head"><svg class="check-head-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="체크"><path d="M5 12.5l4.5 4.5 9.5-10"/></svg></h3><span class="spacer"></span><span class="pill ${rTotal && rDone === rTotal ? 'gold' : ''}">${rDone}/${rTotal}</span></div>
           <div class="routine-list">${routineRowsHTML(k)}</div>
           <div class="routine-bar"><i style="width:${rTotal ? rDone / rTotal * 100 : 0}%"></i></div>
           <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle" aria-label="주간 보기">${App.showWeekly ? '주간▴' : '주간▾'}</button>

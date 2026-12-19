@@ -341,6 +341,9 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .routine-card, .today-top > .routine-card { padding: 9px 4px 9px 5px; }
 .routine-card .section-head { padding-bottom: 4px; margin-bottom: 5px; gap: 2px; }
 .routine-card .section-head h3 { font-size: 12px; }
+/* v1.2.16: 오늘의 체크 헤더 '체크' 글씨 → 테두리 없는 V 체크 선 아이콘(박스·원 없음) */
+.routine-card .section-head h3.check-head { display: inline-flex; align-items: center; line-height: 0; font-size: 0; }
+.check-head-ico { width: 16px; height: 16px; display: block; color: var(--ink); }
 .routine-card .pill { font-size: 9px; padding: 1px 4px; }
 .routine-list { display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; gap: 3px; flex: 1; }
 .rt-row { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; min-width: 0; }
