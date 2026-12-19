@@ -11,18 +11,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="레마 노트">
 <title>레마 노트</title>
-<link rel="manifest" href="manifest.json?v=1.2.9">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.2.9">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.2.9">
-<link rel="stylesheet" href="css/style.css?v=1.2.9">
+<link rel="manifest" href="manifest.json?v=1.2.10">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.2.10">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1.2.10">
+<link rel="stylesheet" href="css/style.css?v=1.2.10">
 <style>
-/* v1.2.9: 첫 화면(스플래시) 글씨가 어떤 캐시·테마·글꼴 상황에서도 보이도록 핵심 스타일을 HTML에 함께 둔다 */
-#splash { position: fixed; inset: 0; z-index: 95; background: var(--paper, #fbf8f1); display: grid; place-items: center; opacity: 1; visibility: visible; }
-#splash .splash-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 99px 24px 24px; } /* 위쪽에 글씨 높이만큼 여백 → 아이콘이 OS 스플래시처럼 화면 한가운데에 오도록 */
-#splash .splash-icon { width: 76px; height: 76px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .16); }
-#splash .splash-title { font-family: var(--title-font, 'Gowun Batang', Batang, serif); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink, #1c1917); -webkit-text-fill-color: var(--ink, #1c1917); margin-top: 18px; opacity: 1; visibility: visible; }
+/* v1.2.10: 첫 화면(스플래시) 글씨가 어떤 캐시·테마·글꼴 상황에서도 보이도록 핵심 스타일을 HTML에 함께 둔다.
+   아이콘은 안드로이드 OS 스플래시 실측(그림 폭 257/1080px = 23.8%, 화면 정중앙)에 맞춘다.
+   icon-192.png는 그림이 가로 85.4%를 차지하므로 전체 박스 = 23.8% / 0.854 = 27.9vw. */
+#splash { position: fixed; inset: 0; z-index: 95; background: var(--paper, #fbf8f1); overflow: hidden; opacity: 1; visibility: visible; }
+#splash .splash-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: var(--splash-icon-size, clamp(100px, 27.9vw, 152px)); height: var(--splash-icon-size, clamp(100px, 27.9vw, 152px)); border: 0; border-radius: 0; background: transparent; box-shadow: none; mix-blend-mode: multiply; }
+#splash .splash-text { position: absolute; left: 0; right: 0; top: calc(50% + var(--splash-icon-size, clamp(100px, 27.9vw, 152px)) / 2 + 18px); text-align: center; }
+#splash .splash-title { font-family: var(--title-font, 'Gowun Batang', Batang, serif); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink, #1c1917); -webkit-text-fill-color: var(--ink, #1c1917); margin: 0; opacity: 1; visibility: visible; }
 #splash .splash-sub { font-weight: 700; font-size: 10.5px; letter-spacing: .42em; padding-left: .42em; color: #8a6200; -webkit-text-fill-color: #8a6200; margin-top: 8px; opacity: 1; visibility: visible; }
 :root[data-dark="1"] #splash { background: #171c18; }
+:root[data-dark="1"] #splash .splash-icon { mix-blend-mode: normal; background: #fff; border-radius: 23%; }
 :root[data-dark="1"] #splash .splash-title { color: #e4ebe5; -webkit-text-fill-color: #e4ebe5; }
 :root[data-dark="1"] #splash .splash-sub { color: #e6c453; -webkit-text-fill-color: #e6c453; }
 #splash.off { opacity: 0; pointer-events: none; }
@@ -31,7 +34,7 @@
 <body>
 <div class="app" id="app">
   <header class="topbar" id="topbar">
-    <div class="brand"><img src="icons/icon-192.png?v=1.2.9" alt=""><span class="brand-name">레마 노트</span></div>
+    <div class="brand"><img src="icons/icon-192.png?v=1.2.10" alt=""><span class="brand-name">레마 노트</span></div>
     <span class="top-date" id="topDate"></span>
     <button type="button" class="top-btn hidden" id="btnToday">오늘</button>
   </header>
@@ -42,25 +45,25 @@
 <div id="modalRoot"></div>
 <div id="toast" class="toast" role="status"></div>
 <div class="splash" id="splash" aria-hidden="true">
-  <div class="splash-inner">
-    <img class="splash-icon" src="icons/icon-192.png?v=1.2.9" alt="">
+  <img class="splash-icon" src="icons/icon-192.png?v=1.2.10" alt="">
+  <div class="splash-text">
     <div class="splash-title">레마 노트</div>
     <div class="splash-sub">RHEMA NOTE</div>
   </div>
 </div>
-<script src="js/data.js?v=1.2.9"></script>
-<script src="js/util.js?v=1.2.9"></script>
-<script src="js/lectionary.js?v=1.2.9"></script>
-<script src="js/torah-data.js?v=1.2.9"></script>
-<script src="js/torah.js?v=1.2.9"></script>
-<script src="js/google-calendar.js?v=1.2.9"></script>
-<script src="js/store.js?v=1.2.9"></script>
-<script src="js/ui.js?v=1.2.9"></script>
-<script src="js/views-shared.js?v=1.2.9"></script>
-<script src="js/views-today.js?v=1.2.9"></script>
-<script src="js/views-calendar.js?v=1.2.9"></script>
-<script src="js/views-ministry.js?v=1.2.9"></script>
-<script src="js/views-more.js?v=1.2.9"></script>
-<script src="js/app.js?v=1.2.9"></script>
+<script src="js/data.js?v=1.2.10"></script>
+<script src="js/util.js?v=1.2.10"></script>
+<script src="js/lectionary.js?v=1.2.10"></script>
+<script src="js/torah-data.js?v=1.2.10"></script>
+<script src="js/torah.js?v=1.2.10"></script>
+<script src="js/google-calendar.js?v=1.2.10"></script>
+<script src="js/store.js?v=1.2.10"></script>
+<script src="js/ui.js?v=1.2.10"></script>
+<script src="js/views-shared.js?v=1.2.10"></script>
+<script src="js/views-today.js?v=1.2.10"></script>
+<script src="js/views-calendar.js?v=1.2.10"></script>
+<script src="js/views-ministry.js?v=1.2.10"></script>
+<script src="js/views-more.js?v=1.2.10"></script>
+<script src="js/app.js?v=1.2.10"></script>
 </body>
 </html>
