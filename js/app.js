@@ -18,7 +18,7 @@ const App = {
   showWeekly: false,
   views: { today: TodayView, calendar: CalendarView, prayer: PrayerView, dreams: DreamView, ministry: MinistryView, more: MoreView },
   tabDefs: [
-    ['today', '오늘', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>'],
+    ['today', '오늘', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="M14.5 5.5l4 4"/></svg>'], // v1.2.15: 햇살 → 기록 펜(만년필 + 밑줄) 선 아이콘
     ['calendar', '달력', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M8 2.8v4M16 2.8v4M3.2 10h17.6"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/></svg>'],
     ['prayer', '기도', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-1.4-1-7.4-5.3-7.4-10.3A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.4 2.3c0 5-6 9.3-7.4 10.3z"/><path d="M12 9.6v4.4M9.9 11.8h4.2"/></svg>'],
     ['dreams', '꿈', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 18.8h9.9a3.7 3.7 0 0 0 .5-7.37 5.2 5.2 0 0 0-9.95-1.55A4.3 4.3 0 0 0 7.4 18.8z"/><path d="M19.2 2.0 20.0 3.7 21.9 3.9 20.5 5.2 20.8 7.1 19.2 6.2 17.6 7.1 17.9 5.2 16.5 3.9 18.4 3.7 Z"/></svg>'],
