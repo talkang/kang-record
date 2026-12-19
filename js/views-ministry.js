@@ -321,7 +321,8 @@ const MandalView = {
     this.cur = m.id; return m;
   },
   subIndex(block) { return this.POS.indexOf(block); },
-  color(block) { return block === 4 ? 'var(--accent)' : this.COLORS[this.POS.indexOf(block)]; },
+  // v1.2.19: 가운데 블록(핵심 목표)은 주요 버튼 색(--btn-soft-accent: 라이트 #011337 · 다크 #f4e842)으로 통일
+  color(block) { return block === 4 ? 'var(--btn-soft-accent)' : this.COLORS[this.POS.indexOf(block)]; },
   // 칸 하나의 자료: { kind: 'core'|'sub'|'item', obj, key, text, done }
   cell(block, c) {
     const m = this.current();

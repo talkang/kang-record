@@ -712,7 +712,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .mm-block.sel { border-color: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 28%, transparent); }
 .mm-cell { height: 16px; border-radius: 3px; background: color-mix(in srgb, var(--line) 55%, transparent); }
 .mm-cell.filled { background: color-mix(in srgb, var(--c, var(--accent)) 32%, transparent); }
-.mm-cell.core.filled { background: var(--accent); }
+.mm-cell.core.filled { background: var(--btn-soft-accent); } /* v1.2.19: 미니맵 가운데 블록 핵심 칸 — 주요 버튼 색(#011337 / 다크 #f4e842) */
 .mm-cell.sub.filled { background: color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); }
 .mm-cell.item.done { background: var(--c, var(--accent)); }
 .mm-cell.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -723,7 +723,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .zoom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .zcell { position: relative; min-height: 60px; padding-right: 4px; border-radius: 4px; border: 1.5px solid var(--line); background: var(--card); padding: 6px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; overflow: hidden; }
 .zcell.center { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); }
-.zcell.core { background: var(--accent); border-color: var(--accent); color: #fff; }
+.zcell.core { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 만다라트 핵심 목표 칸 — 주요 버튼 색 통일 */
 .zcell.sub { background: color-mix(in srgb, var(--c) 15%, var(--card)); font-weight: 700; }
 .zcell.item.done { background: color-mix(in srgb, var(--c) 16%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, transparent); }
 .zcell.item.done .zc-text { text-decoration: line-through; color: var(--ink-2); }
@@ -731,7 +731,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .zcell.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .zc-kind { font-size: 9px; color: var(--ink-3); letter-spacing: .02em; line-height: 1.2; }
 .zc-kind:empty { display: none; }
-.zcell.core .zc-kind { color: rgba(255, 255, 255, .8); }
+.zcell.core .zc-kind { color: color-mix(in srgb, var(--btn-soft-accent-ink) 82%, transparent); } /* v1.2.19: 핵심 목표 칸 라벨 — 주요 버튼 글씨 색 기준 */
 .zc-text { font-size: 12.5px; line-height: 1.35; overflow-wrap: anywhere; white-space: pre-wrap; max-height: 4.1em; overflow: hidden; }
 .zcell.core .zc-text { font-family: var(--title-font); font-size: 14px; font-weight: 700; }
 .zcell.sub .zc-text { font-family: var(--title-font); font-size: 14px; }
