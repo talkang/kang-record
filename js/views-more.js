@@ -131,7 +131,7 @@ const MoreView = {
         <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도(응답 날짜·응답 기록 포함)·회의록·만다라트·꿈 기록·매일 체크·일일 기록(오늘 기록·감사·수입·지출·날씨)이 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
       </section>
 
-      <section class="section card">
+      <section class="section card lock-card">
         <div class="section-head"><h3>가계부 잠금</h3><span class="hint">수입·지출 비밀번호</span></div>
         <div class="small muted" style="line-height:1.7">수입·지출 내역·합계와 이 통계는 앱을 열 때마다 잠겨 있습니다. 비밀번호(4자리 숫자 또는 문자열)를 입력해야 내역·전체 보기를 볼 수 있습니다. 새 내역 1건 기록은 잠금 상태에서도 오늘 화면에서 바로 적을 수 있습니다.<br>지금 상태: <b>${lk ? '잠금 해제됨' : (LedgerLock.hasPin() ? '잠김' : '비밀번호 미설정 · 잠김')}</b>${LedgerLock.hint() ? ` · 힌트: ${esc(LedgerLock.hint())}` : ''}</div>
         <div class="btn-grid" style="margin-top:10px">

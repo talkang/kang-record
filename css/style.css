@@ -73,8 +73,8 @@ img { max-width: 100%; }
 .section-head .spacer { flex: 1; }
 
 /* ── 공통 단추·표시 ── */
-.btn { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 7px 12px; font-size: 13px; color: var(--ink); white-space: nowrap; }
-.btn:active { transform: translateY(1px); }
+.btn { border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); border-radius: 10px; padding: 7px 12px; font-size: 13px; color: var(--ink); white-space: nowrap; }
+.btn:active { background: var(--accent-soft); transform: translateY(1px); }
 .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 9px; }
 .btn.icon { padding: 4px 10px; font-size: 17px; line-height: 1.2; }
 .btn.dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -109,14 +109,15 @@ img { max-width: 100%; }
 .seg.small .seg-btn { padding: 7px 6px; font-size: 13px; }
 
 .chip-row { display: flex; gap: 6px; margin: 4px 0 10px; flex-wrap: wrap; }
-.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; white-space: nowrap; }
-.chip.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+.chip { border: 0; background: var(--paper); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; white-space: nowrap; }
+.chip.on { background: var(--accent); color: #fff; font-weight: 700; } /* v1.2.13: 버튼·칩 테두리 선 없이 배경 톤으로 구분 */
 
 /* ── 입력 ── */
+/* v1.2.13: 앱 전체 입력 칸 — 사각 테두리 선 없이 종이 톤 배경으로 통일, 포커스 시 은은한 강조 배경만 */
 input[type=text], input[type=date], input[type=time], input[type=number], input[type=tel], input[type=url], input:not([type]), select, textarea {
-  border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 10px; color: var(--ink); outline: none; min-width: 0;
+  border: 0; background: var(--paper); border-radius: 10px; padding: 8px 10px; color: var(--ink); outline: none; min-width: 0; box-shadow: none;
 }
-input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input:focus, select:focus, textarea:focus { border: 0; background: var(--accent-soft); box-shadow: none; outline: none; }
 textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .f { display: block; font-size: 12px; color: var(--ink-2); margin: 10px 0 4px; font-weight: 700; }
 .checkrow { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13.5px; }
@@ -180,10 +181,10 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dm-day.sel:active { background: var(--accent); }
 
 /* 날씨 이모지 버튼 & 팝오버 (v1.2.12 · v1.2.13: 요일 바로 옆 인라인) */
-.wx-btn { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 10px; background: color-mix(in srgb, var(--paper) 62%, transparent); font-size: 16px; line-height: 1; }
+.wx-btn { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--paper) 78%, transparent); font-size: 16px; line-height: 1; }
 .wx-btn .wx-emo { line-height: 1; }
-.wx-btn.auto { border-style: solid; }
-.wx-btn.manual { border-style: solid; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
+.wx-btn.auto { border: 0; }
+.wx-btn.manual { border: 0; background: var(--accent-soft); }
 .wx-btn:active { transform: translateY(1px); }
 .wx-pop { position: absolute; z-index: 30; top: 44px; right: 6px; max-width: calc(100% - 12px); display: flex; align-items: stretch; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 10px 26px rgba(0, 0, 0, .22); }
 .wx-opt { width: 36px; padding: 4px 0 3px; border: 0; border-radius: 10px; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 1px; }
@@ -197,13 +198,13 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 
 /* 디데이 배지 (v1.2.9) — '디데이로 표시'를 켠 일정이 있을 때만 날짜 옆에 나타난다 */
 .dc-ddays { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-top: 4px; }
-.dday-badge { display: inline-block; max-width: 100%; min-width: 0; border: 1px solid #e2c467; background: #f7ecc8; color: #7a5600; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.dday-badge { display: inline-block; max-width: 100%; min-width: 0; border: 0; background: #f7ecc8; color: #7a5600; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 .dday-badge b { font-family: var(--title-font); font-weight: 700; font-size: 12.5px; letter-spacing: .01em; }
 .dday-badge .t { font-weight: 700; }
 .dday-badge.today { background: #c9a227; border-color: #c9a227; color: #fff; }
 .dday-badge.past { background: var(--accent-soft); border-color: var(--line); color: var(--ink-2); }
 .dday-badge:active { transform: translateY(1px); }
-.dday-more { border: 1px dashed var(--line); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; line-height: 1.4; }
+.dday-more { border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); color: var(--ink-2); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; line-height: 1.4; }
 .dday-sheet-row b { font-family: var(--title-font); color: #8a6200; }
 .ev-dday { font-size: 10px; }
 :root[data-dark="1"] .dday-badge { background: #4a3d17; border-color: #6b5a25; color: #f2d886; }
@@ -304,7 +305,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .ld-t.in { background: var(--accent-soft); color: var(--accent); }
 .ld-t.out { background: color-mix(in srgb, var(--A) 13%, transparent); color: var(--A); }
 .ld-list { display: flex; flex-direction: column; margin-top: 5px; }
-.ld-item { display: flex; align-items: flex-start; gap: 4px; padding: 4px 0; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.4; }
+.ld-item { display: flex; align-items: flex-start; gap: 4px; padding: 4px 0; border-top: 0; font-size: 11.5px; line-height: 1.4; }
 .ld-badge { flex: none; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 6px; white-space: nowrap; margin-top: 1px; }
 .ld-item.expense .ld-badge { background: color-mix(in srgb, var(--A) 14%, transparent); color: var(--A); }
 .ld-item.income .ld-badge { background: var(--accent-soft); color: var(--accent); }
@@ -319,12 +320,12 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .ld-del:active { background: color-mix(in srgb, var(--A) 15%, transparent); color: var(--A); }
 .ld-empty { font-size: 10.5px; color: var(--ink-3); padding: 4px 0 0; }
 /* 가계부 잠금 (수입·지출 비밀번호) */
-.ld-lockbtn { width: 100%; display: block; border: 1px dashed var(--line); background: var(--card); color: var(--ink-2); border-radius: 10px; padding: 9px 6px; font-size: 11.5px; font-weight: 700; line-height: 1.45; text-align: center; }
-.ld-lockbtn:active { background: var(--accent-soft); }
+.ld-lockbtn { width: 100%; display: block; border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); color: var(--ink-2); border-radius: 10px; padding: 9px 6px; font-size: 11.5px; font-weight: 700; line-height: 1.45; text-align: center; }
+.ld-lockbtn:active { background: var(--accent-soft); } /* v1.2.13: 테두리 선 없이 은은한 배경 톤으로 */
 .ld-locknote { font-size: 10px; color: var(--ink-3); margin-top: 5px; line-height: 1.45; }
 .ld-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
 .ld-state { font-size: 10.5px; font-weight: 700; color: var(--accent); }
-.ld-lock { padding: 3px 7px; font-size: 11px; border-radius: 8px; }
+.ld-lock { padding: 3px 7px; font-size: 11px; border-radius: 8px; border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); }
 .stat-locked { width: 100%; border: 1px dashed var(--line); background: var(--card); color: var(--ink-2); border-radius: 12px; padding: 12px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center; }
 .stat-locked:active { background: var(--accent-soft); }
 
@@ -481,8 +482,8 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .addbar input { flex: 1; min-width: 0; }
 .addbar .btn { flex: none; }
 .task-list { display: flex; flex-direction: column; }
-.task { display: flex; align-items: center; gap: 8px; padding: 7px 1px; border-bottom: 1px solid var(--line); }
-.task:last-child { border-bottom: 0; }
+.task { display: flex; align-items: center; gap: 8px; padding: 7px 1px; border-bottom: 0; }
+.task:last-child { border-bottom: 0; } /* v1.2.13: 할 일 목록 항목 구분선 삭제 */
 .task-box { width: 26px; height: 26px; border-radius: 8px; border: 1.8px solid var(--line); background: transparent; flex: none; font-size: 14px; font-weight: 700; color: var(--accent); display: grid; place-items: center; }
 .task.done .task-box { background: var(--accent); border-color: var(--accent); color: #fff; }
 .task.doing .task-box { border-color: var(--accent); }
@@ -752,6 +753,9 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .swatch.on i { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .btn-grid .btn { padding: 10px 6px; font-size: 13px; white-space: normal; }
+/* v1.2.13: 가계부 잠금 카드 버튼 — 테두리 선 없이 부드러운 배경 톤으로 */
+.lock-card .btn-grid .btn { border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); }
+.lock-card .btn-grid .btn:active { background: var(--accent-soft); }
 .about-row { display: flex; align-items: center; gap: 10px; }
 .about-row img { width: 42px; height: 42px; border-radius: 11px; flex: none; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 
