@@ -1,16 +1,16 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.17';
+const VERSION = 'kang-haru-v1.2.18';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
-// v1.2.17: 앱 전체 주요 액션 버튼(+ 추가·저장·본문 읽기·+ 플로팅) 색상을 부드러운 스틸 블루(#6282a3)로 통일 — 새 버전이므로 r1
+// v1.2.18: 구글 드라이브 자동 동기화(js/sync.js 추가) · 주요 액션 버튼 #011337 · 기도 탭 활성 필터 #011337 — 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.17', './css/style.css?v=1.2.17',
-  './js/data.js?v=1.2.17', './js/util.js?v=1.2.17', './js/lectionary.js?v=1.2.17', './js/torah-data.js?v=1.2.17', './js/torah.js?v=1.2.17', './js/google-calendar.js?v=1.2.17', './js/store.js?v=1.2.17', './js/ui.js?v=1.2.17',
-  './js/views-shared.js?v=1.2.17', './js/views-today.js?v=1.2.17', './js/views-calendar.js?v=1.2.17', './js/views-ministry.js?v=1.2.17', './js/views-more.js?v=1.2.17', './js/app.js?v=1.2.17',
+  './', './index.html', './manifest.json?v=1.2.18', './css/style.css?v=1.2.18',
+  './js/data.js?v=1.2.18', './js/util.js?v=1.2.18', './js/lectionary.js?v=1.2.18', './js/torah-data.js?v=1.2.18', './js/torah.js?v=1.2.18', './js/google-calendar.js?v=1.2.18', './js/store.js?v=1.2.18', './js/sync.js?v=1.2.18', './js/ui.js?v=1.2.18',
+  './js/views-shared.js?v=1.2.18', './js/views-today.js?v=1.2.18', './js/views-calendar.js?v=1.2.18', './js/views-ministry.js?v=1.2.18', './js/views-more.js?v=1.2.18', './js/app.js?v=1.2.18',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png?v=1.2.17', './icons/icon-512.png?v=1.2.17', './icons/icon-maskable-192.png?v=1.2.17', './icons/icon-maskable-512.png?v=1.2.17', './icons/apple-touch-icon.png?v=1.2.17'
+  './icons/icon-192.png?v=1.2.18', './icons/icon-512.png?v=1.2.18', './icons/icon-maskable-192.png?v=1.2.18', './icons/icon-maskable-512.png?v=1.2.18', './icons/apple-touch-icon.png?v=1.2.18'
 ];
 
 self.addEventListener('install', (e) => {

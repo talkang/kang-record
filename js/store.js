@@ -3,6 +3,8 @@
 
 const Store = (() => {
   const KEY = 'kang-record-v1';
+  // v1.2.18: 구글 드라이브 자동 동기화용 메타 저장 키 — { updatedAt: 마지막 수정 시각(ms), dirty: 아직 서버에 안 올린 변경 여부 }
+  const SYNC_KEY = 'kang-record-v1-sync';
   // v1.2.6까지 첫 설치 때 넣던 기본 샘플 할 일 3개 (v1.2.7부터는 넣지 않음)
   const OLD_SAMPLE_TASKS = ['주일 예배 주보 원고 마무리', '교역자 회의 자료 정리', '서재 책 정리'];
 
@@ -31,6 +33,22 @@ const Store = (() => {
   let state = blank();
   const listeners = [];
   let saveTimer = null;
+  let syncMeta = { updatedAt: 0, dirty: false }; // v1.2.18: 드라이브 동기화 메타
+
+  function loadSyncMeta() {
+    try {
+      const m = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null');
+      syncMeta = { updatedAt: (m && Number(m.updatedAt)) || 0, dirty: !!(m && m.dirty) };
+    } catch (e) { syncMeta = { updatedAt: 0, dirty: false }; }
+  }
+  function saveSyncMeta() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); } catch (e) { } }
+  // 사용자가 저장할 때마다 마지막 수정 시각을 새로 찍고, 서버에 아직 안 올린 변경(dirty)으로 표시 → Sync가 1.5초 디바운스로 올린다
+  function markLocalDirty() {
+    syncMeta.updatedAt = Date.now();
+    syncMeta.dirty = true;
+    saveSyncMeta();
+    if (typeof Sync !== 'undefined' && Sync.schedulePush) Sync.schedulePush();
+  }
 
   function merge(base, saved) {
     for (const k of Object.keys(saved || {})) {
@@ -106,21 +124,24 @@ const Store = (() => {
 
   function load() {
     let migrated = false;
+    loadSyncMeta();
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) { state = merge(blank(), JSON.parse(raw)); migrated = cleanOldSampleTasks(); if (migrateRoutineNames(state)) migrated = true; }
-      else { seed(); save(true); }
+      else { seed(); save(true, { quiet: true }); }
     } catch (e) { console.warn('불러오기 실패', e); }
     if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
     if (state.settings.font !== 'system') state.settings.font = 'serif'; // v1.2.13: 글꼴 (기본 'serif', 옛 저장값·백업에 없으면 기본 서체)
-    if (migrated) save(true);
+    if (migrated) save(true, { quiet: true });
   }
 
-  function save(immediate) {
+  function save(immediate, opts) {
     clearTimeout(saveTimer);
+    const quiet = !!(opts && opts.quiet); // 첫 설치·옛 자료 이전 저장은 동기화 변경으로 치지 않는다
     const run = () => {
       try { localStorage.setItem(KEY, JSON.stringify(state)); setStatus('저장됨 ' + new Date().toTimeString().slice(0, 5)); }
       catch (e) { setStatus('저장 실패'); console.warn(e); }
+      if (!quiet) markLocalDirty();
     };
     if (immediate) return run();
     setStatus('저장 중…');
@@ -160,11 +181,47 @@ const Store = (() => {
     state.tasks.push(t); return t;
   }
 
+  // v1.2.18: 드라이브에 있는 최신 자료를 이 기기에 안전하게 반영 (사용자 변경으로 기록하지 않고 dirty=false)
+  function applyRemote(obj, updatedAt) {
+    try {
+      state = merge(blank(), JSON.parse(JSON.stringify(obj || {})));
+      migrateRoutineNames(state);
+      if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
+      if (state.settings.font !== 'system') state.settings.font = 'serif';
+      localStorage.setItem(KEY, JSON.stringify(state));
+      syncMeta.updatedAt = Number(updatedAt) || Date.now();
+      syncMeta.dirty = false;
+      saveSyncMeta();
+    } catch (e) { console.warn('동기화 반영 실패', e); return false; }
+    listeners.forEach(l => l());
+    return true;
+  }
+  // 이 기기에 사용자가 남긴 기록이 있는지 — 처음 설치 직후의 기본 샘플(기도제목 3개·만다라트 1개)은 세지 않는다
+  const SEED_PRAYER_TITLES = ['담임목사님과 교역자들의 건강과 사역', '주일 예배에 함께하는 성도들의 마음', '가정의 평안과 감사'];
+  function userRecordCount() {
+    let n = 0;
+    n += (state.tasks || []).length + (state.events || []).length + (state.meetings || []).length + (state.dreams || []).length;
+    Object.values(state.records || {}).forEach(r => { if (r && ((r.text || '').trim() || (r.gratitude || '').trim() || (Array.isArray(r.ledger) && r.ledger.length) || (r.weather || '').trim())) n++; });
+    Object.values(state.routines || {}).forEach(r => { if (r && Object.keys(r).some(k => k === 'sleep' ? Number(r[k]) > 0 : !!r[k])) n++; });
+    (state.prayers || []).forEach(p => { if (p && (!SEED_PRAYER_TITLES.includes(p.title) || p.answered || (p.answer || '').trim())) n++; });
+    (state.mandals || []).forEach(m => { if (m && m.name !== '2026 핵심 목표') n++; });
+    return n;
+  }
+  function getSyncMeta() { return { updatedAt: syncMeta.updatedAt, dirty: syncMeta.dirty }; }
+  function beginPush() { if (!syncMeta.updatedAt) { syncMeta.updatedAt = Date.now(); saveSyncMeta(); } return syncMeta.updatedAt; }
+  function markSynced(serverUpdatedAt, sentUpdatedAt) {
+    if (sentUpdatedAt != null && syncMeta.updatedAt !== sentUpdatedAt) return; // 올리는 사이 새로 바뀐 내용이 있으면 dirty 유지
+    syncMeta.updatedAt = Number(serverUpdatedAt) || syncMeta.updatedAt;
+    syncMeta.dirty = false;
+    saveSyncMeta();
+  }
+
   return {
-    get s() { return state; }, KEY,
+    get s() { return state; }, KEY, SYNC_KEY,
     load, save, change, onChange,
     tasksOn, eventsOn, record, routine, routinePeek, nextOrder, addTask, newMandal, seed,
     replaceAll(obj) { state = merge(blank(), obj); migrateRoutineNames(state); if (state.settings.font !== 'system') state.settings.font = 'serif'; save(true); listeners.forEach(l => l()); },
-    migrateRoutineNames
+    migrateRoutineNames,
+    applyRemote, userRecordCount, getSyncMeta, beginPush, markSynced
   };
 })();

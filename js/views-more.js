@@ -120,8 +120,18 @@ const MoreView = {
         ${this.routineCfgHTML()}
       </section>
 
+      <section class="section card" id="syncCard">
+        <div class="section-head"><h3>구글 드라이브 동기화</h3><span class="hint">폰 ↔ 태블릿 자동</span></div>
+        <div class="sync-state"><span class="sync-dot" id="syncDot" data-state="${typeof Sync !== 'undefined' ? Sync.statusState() : 'idle'}"></span><span id="syncStatusText">${typeof Sync !== 'undefined' ? esc(Sync.statusText()) : '자동 동기화 꺼짐'}</span></div>
+        <div class="btn-grid">
+          <button type="button" class="btn" data-act="sync-now">지금 동기화</button>
+          <button type="button" class="btn" data-act="sync-pull">드라이브에서 가져오기</button>
+        </div>
+        <p class="small muted" style="line-height:1.7;margin:10px 0 0">이 계정의 Google 드라이브에 <b>rhema-note-sync.json</b> 파일로 저장됩니다. 앱을 켜거나 화면으로 돌아올 때, 그리고 무엇이든 저장할 때마다 자동으로 폰과 태블릿이 같은 자료를 주고받습니다.</p>
+      </section>
+
       <section class="section card">
-        <div class="section-head"><h3>데이터 백업 · 복원</h3><span class="hint">이 기기의 브라우저에만 저장</span></div>
+        <div class="section-head"><h3>데이터 백업 · 복원</h3><span class="hint">백업 파일 내보내기·불러오기</span></div>
         <div class="btn-grid">
           <button type="button" class="btn" data-act="export-json">JSON 내보내기</button>
           <button type="button" class="btn" data-act="import-json">JSON 불러오기</button>
@@ -154,11 +164,11 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.17" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.17'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.18" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.18'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
-          · 모든 자료는 이 기기의 브라우저(localStorage)에만 저장되고 어디로도 보내지 않습니다.
+          · 모든 자료는 이 기기의 브라우저(localStorage)에 저장되고, 내 Google 계정의 드라이브 파일(rhema-note-sync.json)로 폰·태블릿 사이에만 자동 동기화됩니다.
         </div>
       </section>
     </div>`;
@@ -233,6 +243,8 @@ const MoreView = {
       else if (a === 'font-set') { Store.change(st => { st.settings.font = el.dataset.v === 'system' ? 'system' : 'serif'; }); App.applyFont(); }
       else if (a === 'export-json') this.exportJSON();
       else if (a === 'import-json') this.importJSON();
+      else if (a === 'sync-now') this.syncNow();
+      else if (a === 'sync-pull') this.syncPull();
       else if (a === 'import-ics') this.importICS();
       else if (a === 'export-ics') this.exportICS();
       else if (a === 'lock-unlock') LedgerLock.openUnlock();
@@ -293,6 +305,31 @@ const MoreView = {
     const d = new Date(y, m - 1 + dir, 1);
     this.month = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
     App.refresh();
+  },
+
+  // v1.2.18: 지금 동기화 — 드라이브와 견주어 받거나 올린다
+  async syncNow() {
+    UI.toast('동기화하는 중…');
+    const r = await Sync.pull();
+    if (r.applied) UI.toast('드라이브의 최신 자료를 받았습니다');
+    else if (r.pushed) UI.toast('드라이브에 저장했습니다');
+    else if (r.checked) UI.toast('드라이브와 같은 상태입니다');
+    else if (r.offline || r.error) UI.toast('지금은 연결할 수 없습니다 · 온라인이 되면 다시 시도합니다');
+  },
+
+  // v1.2.18: 드라이브에서 가져오기 — 드라이브에 저장된 자료로 이 기기를 바꾼다(확인 후)
+  async syncPull() {
+    const r = await Sync.fetchServer();
+    if (r.error) { UI.toast('드라이브에 연결하지 못했습니다'); return; }
+    if (!r.data) { UI.toast('드라이브에 저장된 자료가 없습니다'); return; }
+    const d = r.data;
+    const recDays = Object.values(d.records || {}).filter(rr => rr && ((rr.text || '').trim() || (rr.gratitude || '').trim() || (Array.isArray(rr.ledger) && rr.ledger.length))).length;
+    const when = r.updatedAt ? new Date(r.updatedAt).toLocaleString('ko-KR') : '';
+    const ok = await UI.confirm(`드라이브에 저장된 자료를 이 기기로 가져올까요?<br>할 일 ${(d.tasks || []).length}개 · 일정 ${(d.events || []).length}개 · 기도 ${(d.prayers || []).length}개 · 회의 ${(d.meetings || []).length}개 · 꿈 ${(d.dreams || []).length}개 · 일일 기록 ${recDays}일${when ? `<br><span class="small muted">마지막 동기화 ${esc(when)}</span>` : ''}<br><b>지금 이 기기의 자료가 드라이브 자료로 바뀝니다.</b>`, '가져오기');
+    if (!ok) return;
+    Store.applyRemote(d, r.updatedAt);
+    App.applyTheme(); App.applyFont(); App.refresh();
+    UI.toast('드라이브 자료를 가져왔습니다');
   },
 
   exportJSON() {

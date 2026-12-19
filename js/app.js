@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.17';
+const APP_VERSION = '1.2.18';
 
 const App = {
   tab: 'today',
@@ -134,6 +134,16 @@ const QuickInput = {
   App.renderTabbar();
   App.refresh(true);
   Store.onChange(() => App.refresh());
+
+  // v1.2.18: 구글 드라이브 자동 동기화 — 더보기 상태 표시를 갱신하고, 앱을 켜면 바로 한 번 맞춰 본다
+  if (typeof Sync !== 'undefined') {
+    Sync.onChange(() => {
+      const dot = $('#syncDot'), txt = $('#syncStatusText');
+      if (dot) dot.dataset.state = Sync.statusState();
+      if (txt) txt.textContent = Sync.statusText();
+    });
+    Sync.init();
+  }
 
   $('#tabbar').addEventListener('click', (e) => {
     const b = e.target.closest('[data-tab]'); if (b) App.go(b.dataset.tab);
