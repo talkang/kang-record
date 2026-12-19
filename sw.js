@@ -1,14 +1,14 @@
 // 강전도사의 하루 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.0';
+const VERSION = 'kang-haru-v1.2.1';
 const CACHE = VERSION;
 const ASSETS = [
-  './', './index.html', './manifest.json', './css/style.css?v=1.2.0',
-  './js/data.js?v=1.2.0', './js/util.js?v=1.2.0', './js/lectionary.js?v=1.2.0', './js/google-calendar.js?v=1.2.0', './js/store.js?v=1.2.0', './js/ui.js?v=1.2.0',
-  './js/views-shared.js?v=1.2.0', './js/views-today.js?v=1.2.0', './js/views-calendar.js?v=1.2.0', './js/views-ministry.js?v=1.2.0', './js/views-more.js?v=1.2.0', './js/app.js?v=1.2.0',
+  './', './index.html', './manifest.json?v=1.2.1', './css/style.css?v=1.2.1',
+  './js/data.js?v=1.2.1', './js/util.js?v=1.2.1', './js/lectionary.js?v=1.2.1', './js/google-calendar.js?v=1.2.1', './js/store.js?v=1.2.1', './js/ui.js?v=1.2.1',
+  './js/views-shared.js?v=1.2.1', './js/views-today.js?v=1.2.1', './js/views-calendar.js?v=1.2.1', './js/views-ministry.js?v=1.2.1', './js/views-more.js?v=1.2.1', './js/app.js?v=1.2.1',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
+  './icons/icon-192.png?v=1.2.1', './icons/icon-512.png?v=1.2.1', './icons/icon-maskable-192.png?v=1.2.1', './icons/icon-maskable-512.png?v=1.2.1', './icons/apple-touch-icon.png?v=1.2.1'
 ];
 
 self.addEventListener('install', (e) => {

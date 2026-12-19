@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.2.1';
 
 const App = {
   tab: 'today',
@@ -74,7 +74,7 @@ const App = {
       ['--paper', '--grid', '--frame', '--accent', '--accent-soft'].forEach(p => r.style.removeProperty(p));
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', s.dark ? '#161b18' : '#2e7d4f');
+    if (meta) meta.setAttribute('content', s.dark ? '#0d120f' : th.frame);
   }
 };
 
