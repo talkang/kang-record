@@ -37,7 +37,7 @@
 
 ## PWA
 
-- `manifest.json`, `sw.js`(오프라인 캐시, 버전 `kang-haru-v1.2.9`), 아이콘 192/512(마스크용 포함)
+- `manifest.json`, `sw.js`(오프라인 캐시, 버전 `kang-haru-v1.2.9`, 캐시 이름 `kang-haru-v1.2.9-r2`), 아이콘 192/512(마스크용 포함)
 - 데이터는 이 기기의 브라우저 `localStorage`(키 `kang-record-v1`)에만 저장됩니다.
 - 고운바탕(GowunBatang)·고운돋움(GowunDodum) 글꼴을 `fonts/`에 포함했습니다(각 라이선스 파일 참고).
 
