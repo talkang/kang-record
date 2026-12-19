@@ -113,7 +113,6 @@ const CalendarView = {
     const events = Store.eventsOn(sel);
     const tasks = Store.tasksOn(sel);
     const counters = { A: 0, B: 0, C: 0 };
-    const lx = Lectionary.on(sel);
 
     root.innerHTML = `<div class="page">
       <div class="seg" role="tablist" aria-label="달력 보기">
@@ -132,7 +131,6 @@ const CalendarView = {
         </div>
         <div class="sel-meta small muted">${D.label(sel)}${sel === today ? ' · 오늘' : ''}${Lunar.label(sel) ? ' · ' + esc(Lunar.label(sel)) : ''}</div>
         ${(hol.length || ch.length) ? `<div class="dc-chips" style="margin-top:6px">${hol.map(h => `<span class="holiday-chip">${esc(h)}</span>`).join('')}${ch.map(c => `<span class="church-chip">✝ ${esc(c)}</span>`).join('')}</div>` : ''}
-        ${lx ? `<div style="margin-top:10px">${lectionCard(lx, { title: '예배력' })}</div>` : ''}
 
         <div class="detail-sub"><b>일정</b> <span class="hint">${events.length}</span><span class="spacer"></span><button type="button" class="btn sm" data-act="new-event">＋ 일정</button></div>
         <div class="ev-list">${eventListHTML(events)}</div>

@@ -1,4 +1,4 @@
-// 레마 노트 (모바일) - 사역·계획 (기도 · 회의록 · 만다라트)
+// 레마 노트 (모바일) - 사역·계획 (기도 · 회의록 · 만다라트 · 꿈)
 'use strict';
 
 const PRAYER_CATS = ['개인', '가정', '교회', '성도', '선교', '나라·민족'];
@@ -430,13 +430,136 @@ const MandalView = {
   }
 };
 
-// ── 사역·계획 (상단 세그먼트: 기도 · 회의록 · 만다라트) ──
+// ── 꿈 기록 ──
+const DreamView = {
+  draft: null,
+  blankDraft() { return { date: D.today(), title: '', content: '', note: '' }; },
+  draftNow() {
+    if (!this.draft) this.draft = this.blankDraft();
+    if (!this.draft.date) this.draft.date = D.today();
+    return this.draft;
+  },
+  // 아직 아무것도 안 적은 빈 초안이면 날짜를 오늘로 맞춘다 (날이 바뀌었을 때 대비)
+  prepareToday() {
+    if (!this.draft) { this.draft = this.blankDraft(); return; }
+    if (!this.draft.title && !this.draft.content && !this.draft.note) this.draft.date = D.today();
+    if (!this.draft.date) this.draft.date = D.today();
+  },
+  sorted() {
+    return [...(Store.s.dreams || [])].sort((a, b) =>
+      (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+  },
+
+  render(root) {
+    const dr = this.draftNow();
+    const list = this.sorted();
+    const today = D.today();
+
+    root.innerHTML = `
+      <section class="section card dream-entry">
+        <div class="section-head"><h3>꿈 기록</h3><span class="hint">오늘 꾼 꿈을 적어 두세요</span></div>
+        <div class="dream-date-row">
+          <label class="f" for="dreamDate">날짜</label>
+          <input type="date" id="dreamDate" value="${esc(dr.date || today)}" aria-label="꿈 날짜">
+          <button type="button" class="btn sm" data-act="dr-today">오늘</button>
+        </div>
+        <label class="f" for="dreamTitle">제목 · 키워드 <span class="muted">(선택)</span></label>
+        <input type="text" id="dreamTitle" value="${esc(dr.title || '')}" placeholder="예: 하늘의 문, 강가에서" autocomplete="off">
+        <label class="f" for="dreamContent">꿈 내용</label>
+        <textarea id="dreamContent" rows="4" placeholder="꿈에서 본 것, 들은 것, 느낀 것을 적어 보세요…">${esc(dr.content || '')}</textarea>
+        <label class="f" for="dreamNote">메모 · 묵상 <span class="muted">(선택)</span></label>
+        <input type="text" id="dreamNote" value="${esc(dr.note || '')}" placeholder="나중에 덧붙일 메모 (선택)" autocomplete="off">
+        <div class="dream-actions">
+          <span class="small muted">Ctrl/⌘+Enter 로도 저장</span><span class="spacer"></span>
+          <button type="button" class="btn dark sm" data-act="dr-save">＋ 꿈 기록 저장</button>
+        </div>
+      </section>
+
+      <section class="section card">
+        <div class="section-head"><h3>모은 꿈</h3><span class="hint">${list.length}개 · 최신순</span></div>
+        <div class="dream-list">
+          ${list.map(x => `<div class="dream-item" data-id="${x.id}">
+            <div class="di-head">
+              <span class="di-date">${D.short(x.date)}</span>
+              ${x.title ? `<b class="di-title">${esc(x.title)}</b>` : ''}
+              <span class="spacer"></span>
+              <button type="button" class="icon-btn" data-act="dr-edit" aria-label="꿈 기록 고치기">✎</button>
+              <button type="button" class="icon-btn danger" data-act="dr-del" aria-label="꿈 기록 지우기">🗑</button>
+            </div>
+            <div class="di-content">${esc(x.content || '')}</div>
+            ${x.note ? `<div class="di-note">📝 ${esc(x.note)}</div>` : ''}
+          </div>`).join('') || '<div class="empty small">아직 적어 둔 꿈이 없습니다. 위에서 오늘 꿈을 적어 보세요.</div>'}
+        </div>
+      </section>`;
+
+    // 입력은 화면을 다시 그리지 않고 초안에만 담아 둔다
+    const bind = (id, key) => { const el = $('#' + id, root); if (el) el.addEventListener('input', () => { this.draftNow()[key] = el.value; }); };
+    bind('dreamDate', 'date'); bind('dreamTitle', 'title'); bind('dreamContent', 'content'); bind('dreamNote', 'note');
+    const ta = $('#dreamContent', root);
+    ta && ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this.save(root); } });
+
+    UI.delegate(root, 'click', '[data-act]', async (e, el) => {
+      const a = el.dataset.act;
+      if (a === 'dr-today') {
+        const d = $('#dreamDate', root); if (d) d.value = D.today();
+        this.draftNow().date = D.today();
+      }
+      else if (a === 'dr-save') this.save(root);
+      else if (a === 'dr-edit') { const x = (Store.s.dreams || []).find(d => d.id === el.closest('[data-id]').dataset.id); x && this.edit(x); }
+      else if (a === 'dr-del') {
+        const x = (Store.s.dreams || []).find(d => d.id === el.closest('[data-id]').dataset.id); if (!x) return;
+        if (await UI.confirm(`“${esc(x.title || D.short(x.date) + ' 꿈')}” 기록을 지울까요?`, '지우기'))
+          Store.change(s => { s.dreams = s.dreams.filter(d => d.id !== x.id); });
+      }
+    });
+  },
+
+  save(root) {
+    const dr = this.draftNow();
+    const dateEl = $('#dreamDate', root), titleEl = $('#dreamTitle', root), contentEl = $('#dreamContent', root), noteEl = $('#dreamNote', root);
+    const date = (dateEl && dateEl.value) || dr.date || D.today();
+    const title = ((titleEl ? titleEl.value : dr.title) || '').trim();
+    const content = ((contentEl ? contentEl.value : dr.content) || '').trim();
+    const note = ((noteEl ? noteEl.value : dr.note) || '').trim();
+    if (!content && !title) { UI.toast('꿈 내용을 적어 주세요'); contentEl && contentEl.focus(); return; }
+    this.draft = this.blankDraft();
+    Store.change(s => {
+      if (!Array.isArray(s.dreams)) s.dreams = [];
+      s.dreams.push({ id: uid(), date, title, content, note, createdAt: Date.now() });
+    });
+    UI.toast('꿈 기록을 저장했습니다');
+    setTimeout(() => { const n = $('#dreamContent'); if (n) n.focus(); }, 60);
+  },
+
+  edit(x) {
+    UI.modal({
+      title: '꿈 기록 고치기',
+      body: UI.form([
+        { key: 'date', label: '날짜', type: 'date', value: x.date || D.today() },
+        { key: 'title', label: '제목 · 키워드 (선택)', value: x.title || '', ph: '예: 하늘의 문' },
+        { key: 'content', label: '꿈 내용', type: 'textarea', rows: 5, value: x.content || '' },
+        { key: 'note', label: '메모 · 묵상 (선택)', value: x.note || '', ph: '나중에 덧붙일 메모 (선택)' }
+      ]),
+      actions: [
+        { label: '지우기', cls: 'danger', onClick: async () => { if (await UI.confirm('이 꿈 기록을 지울까요?', '지우기')) Store.change(s => { s.dreams = s.dreams.filter(d => d.id !== x.id); }); } },
+        { label: '취소' },
+        { label: '저장', cls: 'dark', onClick: (el) => {
+          const f = UI.readForm(el);
+          if (!f.content && !f.title) { UI.toast('꿈 내용을 적어 주세요'); return false; }
+          Store.change(() => { x.date = f.date || x.date || D.today(); x.title = f.title; x.content = f.content; x.note = f.note; });
+        } }
+      ]
+    });
+  }
+};
+
+// ── 사역·계획 (상단 세그먼트: 기도 · 회의록 · 만다라트 · 꿈) ──
 const MinistryView = {
-  segs: [['prayer', '🙏 기도'], ['meetings', '📝 회의록'], ['mandal', '🎯 만다라트']],
+  segs: [['prayer', '🙏 기도'], ['meetings', '📝 회의록'], ['mandal', '🎯 만다라트'], ['dreams', '🌙 꿈']],
   render(root) {
     const seg = App.ministrySeg || 'prayer';
     root.innerHTML = `<div class="page">
-      <div class="seg" role="tablist" aria-label="사역·계획">
+      <div class="seg small min-seg" role="tablist" aria-label="사역·계획">
         ${this.segs.map(([k, label]) => `<button type="button" class="seg-btn ${seg === k ? 'on' : ''}" data-act="min-seg" data-s="${k}">${label}</button>`).join('')}
       </div>
       <div id="segBody"></div>
@@ -445,6 +568,7 @@ const MinistryView = {
     const body = $('#segBody', root);
     if (seg === 'prayer') PrayerView.render(body);
     else if (seg === 'meetings') MeetingsView.render(body);
+    else if (seg === 'dreams') DreamView.render(body);
     else MandalView.render(body);
   }
 };

@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.3';
+const APP_VERSION = '1.2.5';
 
 const App = {
   tab: 'today',
@@ -37,6 +37,8 @@ const App = {
     if (btn) btn.classList.toggle('hidden', this.tab === 'today' && this.date === D.today());
     const mb = $('#btnMonth');
     if (mb) mb.classList.toggle('on', this.tab === 'calendar' && this.calMode === 'month');
+    const db = $('#btnDream');
+    if (db) db.classList.toggle('on', this.tab === 'ministry' && this.ministrySeg === 'dreams');
   },
 
   // 상단 📅 월간 바로가기: 어느 탭·스크롤 위치에서든 달력 탭의 월간 보기 맨 위로
@@ -48,6 +50,20 @@ const App = {
     this.renderTabbar();
     this.refresh(true);
     const v = $('#view'); if (v) v.scrollTop = 0;
+  },
+
+  // 상단 🌙 꿈 바로가기: 사역·계획 탭의 꿈 기록 화면으로 가서 오늘 날짜 입력 칸을 바로 연다
+  goDreams() {
+    this.ministrySeg = 'dreams';
+    this.tab = 'ministry';
+    DreamView.prepareToday();
+    this.renderTabbar();
+    this.refresh(true);
+    const v = $('#view'); if (v) v.scrollTop = 0;
+    setTimeout(() => {
+      const d = $('#dreamDate'); if (d) d.value = DreamView.draftNow().date;
+      const t = $('#dreamContent'); if (t) { t.focus(); }
+    }, 80);
   },
 
   go(tab, date) {
@@ -142,6 +158,7 @@ const QuickInput = {
   $('#fab').addEventListener('click', () => QuickInput.open());
   $('#btnToday').addEventListener('click', () => App.go('today', D.today()));
   $('#btnMonth').addEventListener('click', () => App.goMonth());
+  $('#btnDream').addEventListener('click', () => App.goDreams());
 
   // 날짜가 바뀌면 오늘 화면을 새 날짜로
   let lastDay = D.today();

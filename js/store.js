@@ -1,4 +1,4 @@
-// 하람 플래너 (모바일) - 자료 저장소 (localStorage 자동 저장)
+// 레마 노트 (모바일) - 자료 저장소 (localStorage 자동 저장)
 'use strict';
 
 const Store = (() => {
@@ -17,6 +17,7 @@ const Store = (() => {
     prayers: [],      // { id, title, category, created, answered, answer }
     meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
     mandals: [],      // { id, name, center, subs: [{ title, items: [{ text, done }] }] }
+    dreams: [],       // { id, date, title, content, note, createdAt } — 꿈 기록
     meta: {}
   });
 

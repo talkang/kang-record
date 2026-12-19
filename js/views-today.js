@@ -43,7 +43,6 @@ const TodayView = {
     const hol = Calendar.holidays(k);
     const church = Calendar.church(k).filter(c => !hol.includes(c));
     const season = Calendar.season(k);
-    const lx = Lectionary.upcoming(k);
     const rDone = Routine.done(k);
     const tasks = Store.tasksOn(k);
     const counters = { A: 0, B: 0, C: 0 };
@@ -77,7 +76,7 @@ const TodayView = {
         </div>
       </section>
 
-      ${lx ? lectionCard(lx) : ''}
+      ${Torah.torahCardHTML(k)}
 
       <section class="section card routine-card">
         <div class="section-head">
@@ -140,6 +139,7 @@ const TodayView = {
       else if (a === 'bring') TaskUI.bringLeftovers(k);
       else if (a === 'new-event') openEventDialog({ date: k, start: '09:00', end: '10:00' }, true);
       else if (a === 'ev-open') handleEventOpen(el.dataset.id);
+      else if (a === 'torah-read') Torah.openReading(k);
     });
     RoutineWeek.bindActions(root, (day) => App.go('today', day));
 
