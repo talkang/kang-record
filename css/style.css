@@ -649,7 +649,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 /* ── 처음 화면 (스플래시: 역상 십자가 아이콘 · 레마 노트 · RHEMA NOTE) ── */
 .splash { position: fixed; inset: 0; z-index: 95; background: var(--paper); display: grid; place-items: center; transition: opacity .45s ease; }
 .splash::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: #000; pointer-events: none; }
-.splash-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+.splash-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 99px 24px 24px; } /* 위쪽에 글씨 높이만큼 여백 → 아이콘이 OS 스플래시처럼 화면 한가운데에 오도록 */
 .splash-icon { width: 76px; height: 76px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .16); }
 .splash-title { font-family: var(--title-font); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink); -webkit-text-fill-color: var(--ink); margin-top: 18px; opacity: 1; visibility: visible; }
 /* v1.2.9: 영문 RHEMA NOTE는 금색 — 밝은 바탕에서는 진한 금색, 어두운 바탕에서는 밝은 금색으로 선명하게 */

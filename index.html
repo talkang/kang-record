@@ -18,7 +18,7 @@
 <style>
 /* v1.2.9: 첫 화면(스플래시) 글씨가 어떤 캐시·테마·글꼴 상황에서도 보이도록 핵심 스타일을 HTML에 함께 둔다 */
 #splash { position: fixed; inset: 0; z-index: 95; background: var(--paper, #fbf8f1); display: grid; place-items: center; opacity: 1; visibility: visible; }
-#splash .splash-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+#splash .splash-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 99px 24px 24px; } /* 위쪽에 글씨 높이만큼 여백 → 아이콘이 OS 스플래시처럼 화면 한가운데에 오도록 */
 #splash .splash-icon { width: 76px; height: 76px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .16); }
 #splash .splash-title { font-family: var(--title-font, 'Gowun Batang', Batang, serif); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink, #1c1917); -webkit-text-fill-color: var(--ink, #1c1917); margin-top: 18px; opacity: 1; visibility: visible; }
 #splash .splash-sub { font-weight: 700; font-size: 10.5px; letter-spacing: .42em; padding-left: .42em; color: #8a6200; -webkit-text-fill-color: #8a6200; margin-top: 8px; opacity: 1; visibility: visible; }

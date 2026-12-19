@@ -11,8 +11,8 @@ const APP_VERSION = '1.2.9';
 const App = {
   tab: 'today',
   date: D.today(),
-  calMode: 'month',
-  calDate: D.monthStart(D.today()),
+  calMode: 'week',
+  calDate: D.weekStart(D.today()),
   calSel: D.today(),
   ministrySeg: 'meetings',
   showWeekly: false,
