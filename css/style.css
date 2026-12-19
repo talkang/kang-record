@@ -251,19 +251,20 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .wx-clear { border: 0; border-left: 1px solid var(--line); margin-left: 2px; padding: 4px 7px 4px 8px; border-radius: 0 3px 3px 0; background: transparent; color: var(--ink-2); font-size: 11px; font-weight: 700; white-space: nowrap; }
 .wx-clear:active { background: var(--sky-soft); }
 
-/* 디데이 배지 (v1.2.9) — '디데이로 표시'를 켠 일정이 있을 때만 날짜 옆에 나타난다 */
+/* 디데이 배지 (v1.2.9) — '디데이로 표시'를 켠 일정이 있을 때만 날짜 옆에 나타난다
+   v1.2.27: 사용자 요청 — 형광펜 노랑(#f4e842) 바탕 + 진한 글씨(#1c1a14)로 한눈에 띄게 (D-N·D-Day 모두 · 다크 테마도 같은 형광 노랑 + #171c18) */
 .dc-ddays { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin-top: 4px; }
-.dday-badge { display: inline-block; max-width: 100%; min-width: 0; border: 0; background: #f7ecc8; color: #7a5600; border-radius: 4px; padding: 2px 9px; font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.dday-badge { display: inline-block; max-width: 100%; min-width: 0; border: 1px solid #e5d825; background: #f4e842; color: #1c1a14; border-radius: 4px; padding: 2px 9px; font-size: 12px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 .dday-badge b { font-family: var(--title-font); font-weight: 700; font-size: 12.5px; letter-spacing: .01em; }
 .dday-badge .t { font-weight: 700; }
-.dday-badge.today { background: #c9a227; border-color: #c9a227; color: #fff; }
+.dday-badge.today { background: #f4e842; border-color: #e5d825; color: #1c1a14; }
 .dday-badge.past { background: var(--sky-soft); border-color: var(--line); color: var(--ink-2); }
 .dday-badge:active { transform: translateY(1px); }
 .dday-more { border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); color: var(--ink-2); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; line-height: 1.4; }
 .dday-sheet-row b { font-family: var(--title-font); color: #8a6200; }
 .ev-dday { font-size: 10px; }
-:root[data-dark="1"] .dday-badge { background: #4a3d17; border-color: #6b5a25; color: #f2d886; }
-:root[data-dark="1"] .dday-badge.today { background: #c9a227; border-color: #c9a227; color: #1d1700; }
+:root[data-dark="1"] .dday-badge { background: #f4e842; border-color: #e5d825; color: #171c18; }
+:root[data-dark="1"] .dday-badge.today { background: #f4e842; border-color: #e5d825; color: #171c18; }
 :root[data-dark="1"] .dday-badge.past { background: var(--sky-soft); border-color: var(--line); color: var(--ink-2); }
 :root[data-dark="1"] .dday-sheet-row b { color: #f2d886; }
 
