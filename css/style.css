@@ -7,6 +7,7 @@
   --paper: #fbf8f1; --grid: #e6ddcc; --frame: #6b4a34;
   --ink: #2b2620; --ink-2: #62594e; --ink-3: #91877a; --line: #e3d9c7;
   --accent: #2f6b4f; --accent-soft: #e2efe6;
+  --sky-soft: #e4effb; /* v1.2.15: 백업·가계부 잠금 버튼의 옅은 하늘색 하이라이트(오늘 일정 구글 하이라이트 계열) */
   --A: #b3372b; --B: #c07a12; --C: #2f6f9f; --church: #6b3fa0;
   --card: rgba(255, 255, 255, .62);
   --title-font: 'Gowun Batang', 'Batang', serif;
@@ -22,6 +23,7 @@
   --paper: #171c18; --grid: #2a332e; --frame: #0d120f;
   --ink: #e4ebe5; --ink-2: #aebbb2; --ink-3: #7d8c82; --line: #34423a;
   --accent: #6cc290; --accent-soft: #24382c;
+  --sky-soft: #1f3044; /* v1.2.15: 다크 테마 — 어두운 남청 하이라이트 */
   --A: #ef7b6e; --B: #e0a94b; --C: #7fb4e6; --church: #c7a6f2;
   --card: rgba(255, 255, 255, .045);
 }
@@ -326,14 +328,14 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .ld-del:active { background: color-mix(in srgb, var(--A) 15%, transparent); color: var(--A); }
 .ld-empty { font-size: 10.5px; color: var(--ink-3); padding: 4px 0 0; }
 /* 가계부 잠금 (수입·지출 비밀번호) */
-.ld-lockbtn { width: 100%; display: block; border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); color: var(--ink-2); border-radius: 4px; padding: 9px 6px; font-size: 11.5px; font-weight: 700; line-height: 1.45; text-align: center; }
-.ld-lockbtn:active { background: var(--accent-soft); } /* v1.2.13: 테두리 선 없이 은은한 배경 톤으로 */
+.ld-lockbtn { width: 100%; display: block; border: 0; background: var(--sky-soft); color: var(--ink); border-radius: 4px; padding: 9px 6px; font-size: 11.5px; font-weight: 700; line-height: 1.45; text-align: center; }
+.ld-lockbtn:active { background: color-mix(in srgb, var(--sky-soft) 84%, var(--C) 16%); } /* v1.2.15: 옅은 하늘색 하이라이트 4px 네모, 테두리 없음 */
 .ld-locknote { font-size: 10px; color: var(--ink-3); margin-top: 5px; line-height: 1.45; }
 .ld-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
 .ld-state { font-size: 10.5px; font-weight: 700; color: var(--accent); }
-.ld-lock { padding: 3px 7px; font-size: 11px; border-radius: 4px; border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); }
-.stat-locked { width: 100%; border: 1px dashed var(--line); background: var(--card); color: var(--ink-2); border-radius: 4px; padding: 12px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center; }
-.stat-locked:active { background: var(--accent-soft); }
+.ld-lock { padding: 3px 7px; font-size: 11px; border-radius: 4px; border: 0; background: var(--sky-soft); }
+.stat-locked { width: 100%; border: 0; background: var(--sky-soft); color: var(--ink); border-radius: 4px; padding: 12px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center; }
+.stat-locked:active { background: color-mix(in srgb, var(--sky-soft) 84%, var(--C) 16%); }
 
 /* 오늘의 체크: 74px 좁은 열 — 아이콘 타일(36px) + 아주 작은 라벨 세로 가운데 정렬 */
 .routine-card, .today-top > .routine-card { padding: 9px 4px 9px 5px; }
@@ -740,7 +742,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 /* v1.2.13: 더보기 → 돌아보기 — 카드·통계 박스·잠금 버튼·이전/다음 달 버튼의 테두리 선 없이 배경 톤으로만 구분 */
 .review-card { border: 0; }
 .review-card .stat { border: 0; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 4px; }
-.review-card .stat-locked { border: 0; background: var(--accent-soft); }
+.review-card .stat-locked { border: 0; background: var(--sky-soft); }
 .review-card .m-nav .btn { border: 0; background: var(--paper); }
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 11px; display: flex; flex-direction: column; gap: 2px; }
@@ -765,10 +767,12 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .swatch.on { color: var(--accent); font-weight: 700; }
 .swatch.on i { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.btn-grid .btn { padding: 10px 6px; font-size: 13px; white-space: normal; }
-/* v1.2.13: 가계부 잠금 카드 버튼 — 테두리 선 없이 부드러운 배경 톤으로 */
-.lock-card .btn-grid .btn { border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); }
-.lock-card .btn-grid .btn:active { background: var(--accent-soft); }
+/* v1.2.15: 데이터 백업·복원 / 가계부 잠금 버튼 — 옅은 하늘색 하이라이트(테두리 없는 4px 네모) */
+.btn-grid .btn { padding: 10px 6px; font-size: 13px; white-space: normal; background: var(--sky-soft); color: var(--ink); }
+.btn-grid .btn:active { background: color-mix(in srgb, var(--sky-soft) 84%, var(--C) 16%); }
+/* v1.2.13: 가계부 잠금 카드 버튼 — 테두리 선 없이 부드러운 배경 톤으로 (v1.2.15: 하늘색 하이라이트로 통일) */
+.lock-card .btn-grid .btn { border: 0; background: var(--sky-soft); }
+.lock-card .btn-grid .btn:active { background: color-mix(in srgb, var(--sky-soft) 84%, var(--C) 16%); }
 .about-row { display: flex; align-items: center; gap: 10px; }
 /* v1.2.15: 더보기 → 기본 정보 — 라벨과 입력 칸을 한 줄로 나란히(라벨 오른쪽 옆에 입력) */
 .set-row { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; }

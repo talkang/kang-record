@@ -123,10 +123,10 @@ const MoreView = {
       <section class="section card">
         <div class="section-head"><h3>데이터 백업 · 복원</h3><span class="hint">이 기기의 브라우저에만 저장</span></div>
         <div class="btn-grid">
-          <button type="button" class="btn" data-act="export-json">⬇ JSON 내보내기</button>
-          <button type="button" class="btn" data-act="import-json">⬆ JSON 불러오기</button>
-          <button type="button" class="btn" data-act="import-ics">📅 .ics 일정 가져오기</button>
-          <button type="button" class="btn" data-act="export-ics">📤 .ics 일정 내보내기</button>
+          <button type="button" class="btn" data-act="export-json">JSON 내보내기</button>
+          <button type="button" class="btn" data-act="import-json">JSON 불러오기</button>
+          <button type="button" class="btn" data-act="import-ics">.ics 일정 가져오기</button>
+          <button type="button" class="btn" data-act="export-ics">.ics 일정 내보내기</button>
         </div>
         <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도(응답 날짜·응답 기록 포함)·회의록·만다라트·꿈 기록·매일 체크·일일 기록(오늘 기록·감사·수입·지출·날씨)이 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
       </section>
