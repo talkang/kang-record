@@ -340,12 +340,14 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 
 /* 오늘의 체크: 74px 좁은 열 — 아이콘 타일(36px) + 아주 작은 라벨 세로 가운데 정렬 */
 .routine-card, .today-top > .routine-card { padding: 9px 4px 9px 5px; }
-.routine-card .section-head { padding-bottom: 4px; margin-bottom: 5px; gap: 2px; }
+/* v1.2.19: 헤더(✓ · 0/6)를 아이콘 타일 폭(36px)에 맞춰 가운데 정렬 — ✓ 왼쪽 끝이 이모티콘 박스 왼쪽 시작선과 수직으로 맞고, 0/6 오른쪽 끝은 박스 오른쪽 끝에 맞으며, 가로선도 아이콘 박스 폭에 맞춘다 */
+.routine-card .section-head { width: 36px; margin-left: auto; margin-right: auto; padding-bottom: 4px; margin-bottom: 5px; gap: 0; justify-content: space-between; }
+.routine-card .section-head .spacer { flex: 1 1 0; min-width: 0; }
 .routine-card .section-head h3 { font-size: 12px; }
 /* v1.2.16: 오늘의 체크 헤더 '체크' 글씨 → 테두리 없는 V 체크 선 아이콘(박스·원 없음) */
 .routine-card .section-head h3.check-head { display: inline-flex; align-items: center; line-height: 0; font-size: 0; }
 .check-head-ico { width: 16px; height: 16px; display: block; color: var(--ink); }
-.routine-card .pill { font-size: 9px; padding: 1px 4px; }
+.routine-card .pill { font-size: 9px; padding: 1px 3.5px; }
 .routine-list { display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; gap: 3px; flex: 1; }
 .rt-row { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; min-width: 0; }
 .rt-btn { width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border: 0; background: transparent; padding: 1px 0; text-align: center; border-radius: 4px; }
