@@ -1,6 +1,11 @@
 // 강전도사의 하루 (모바일) - 앱 본체 (하단 4탭 · 빠른 입력 · 테마 · 시작)
 'use strict';
 
+// 화면 오류 조용히 모아 두기 (문제 생겼을 때 확인용)
+window.__appErrors = [];
+window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
+window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
+
 const App = {
   tab: 'today',
   date: D.today(),
