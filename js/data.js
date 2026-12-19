@@ -29,7 +29,7 @@ const BG_THEMES = {
 // accent: 진한 버튼색(--btn-soft-accent) · active: 누를 때 · ink: 버튼 글씨 · soft: 연동 하이라이트(--sky-soft) · softActive: 하이라이트 누를 때
 const BTN_COLORS = {
   navy:  { label: '네이비', accent: '#011337', active: '#0b2558', ink: '#ffffff', soft: '#e4effb', softActive: '#d3e5f8' },
-  green: { label: '그린',   accent: '#00704A', active: '#00583a', ink: '#ffffff', soft: '#e2f2eb', softActive: '#cfe9dd' },
+  green: { label: '그린',   accent: '#004D33', active: '#003825', ink: '#ffffff', soft: '#e4ece8', softActive: '#d6e2dc' }, // v1.2.22: 더 진한 딥 그린·차분한 세이지 하이라이트
   red:   { label: '레드',   accent: '#7E1924', active: '#65131c', ink: '#ffffff', soft: '#f7e7e9', softActive: '#efd5d9' },
   brown: { label: '브라운', accent: '#5A3E36', active: '#47302a', ink: '#ffffff', soft: '#f2ebe5', softActive: '#e6dcd3' }
 };

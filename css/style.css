@@ -43,8 +43,9 @@
   --sky-soft: #e4effb; --sky-soft-active: #d3e5f8;
 }
 :root[data-btn-color="green"] {
-  --btn-soft-accent: #00704A; --btn-soft-accent-active: #00583a; --btn-soft-accent-ink: #ffffff;
-  --sky-soft: #e2f2eb; --sky-soft-active: #cfe9dd;
+  /* v1.2.22: 사용자 요청 — 메뉴색을 더 진하게(딥 포레스트 그린 #004D33), 하이라이트는 채도를 낮춘 차분한 세이지 그레이(#e4ece8) */
+  --btn-soft-accent: #004D33; --btn-soft-accent-active: #003825; --btn-soft-accent-ink: #ffffff;
+  --sky-soft: #e4ece8; --sky-soft-active: #d6e2dc;
 }
 :root[data-btn-color="red"] {
   --btn-soft-accent: #7E1924; --btn-soft-accent-active: #65131c; --btn-soft-accent-ink: #ffffff;
