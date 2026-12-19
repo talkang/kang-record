@@ -34,10 +34,11 @@ const BTN_COLORS = {
   brown: { label: '브라운', accent: '#5A3E36', active: '#47302a', ink: '#ffffff', soft: '#f2ebe5', softActive: '#e6dcd3' }
 };
 
-// v1.2.31: 글씨 크기 조절(- 100% +) — settings.fontScale: 5%씩, 최소 85% ~ 최대 130%, 기본 100%
+// v1.2.31: 글씨 크기 조절(- 100% +) — settings.fontScale: 5%씩, 최소 85% ~ 최대 200%, 기본 100%
+// v1.2.32: 최대 상한 130% → 200% 확장 (두 손가락 핀치 줌으로도 85~200% 조절)
 // 더보기 → 테마 → 글씨 크기에서 -/+ 버튼으로 조절하고 가운데 % 배지를 누르면 100%로 돌아온다.
 // html의 data-font-scale·--font-scale로 앱 전체 글씨(본문·입력창·설교노트·기도·꿈·일정·팝업)를 조절한다.
-const FONT_SCALE_MIN = 85, FONT_SCALE_MAX = 130, FONT_SCALE_STEP = 5, FONT_SCALE_DEFAULT = 100;
+const FONT_SCALE_MIN = 85, FONT_SCALE_MAX = 200, FONT_SCALE_STEP = 5, FONT_SCALE_DEFAULT = 100;
 function clampFontScale(v) {
   if (v == null || v === '' || !isFinite(Number(v))) return FONT_SCALE_DEFAULT;
   const snapped = Math.round(Number(v) / FONT_SCALE_STEP) * FONT_SCALE_STEP;

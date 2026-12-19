@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.31';
+const APP_VERSION = '1.2.32';
 
 const App = {
   tab: 'today',
@@ -92,11 +92,81 @@ const App = {
     const cur = Store.s.settings.font;
     const f = (cur === 'system' || cur === 'pencil') ? cur : 'serif';
     document.documentElement.dataset.font = f;
-    // v1.2.31: 글씨 크기 — settings.fontScale(85~130, 5% 단위, 기본 100)을 html의 data-font-scale·--font-scale에 반영
+    // v1.2.31: 글씨 크기 — settings.fontScale(85~200, 5% 단위, 기본 100)을 html의 data-font-scale·--font-scale에 반영 (v1.2.32: 최대 200%)
     // (css/style.css의 모든 font-size가 calc(Npx * var(--font-scale, 1))라 앱 전체 글씨가 함께 조절된다)
     const fs = (typeof clampFontScale === 'function') ? clampFontScale(Store.s.settings.fontScale) : 100;
     document.documentElement.dataset.fontScale = String(fs);
     document.documentElement.style.setProperty('--font-scale', String(fs / 100));
+  }
+};
+
+// ── 두 손가락 핀치 줌 (v1.2.32) ──
+// 어디서든(메인 화면·설교 읽기 창 등 팝업 포함) 두 손가락을 벌리거나 오므리면 글씨 크기(85~200%)를
+// 실시간으로 조절한다. 1손가락 스크롤은 그대로 두고, 두 손가락이 닿아 있는 동안에만(touches.length === 2)
+// touchmove의 기본 동작(브라우저 화면 확대)을 막는다. 터치를 떼면 settings.fontScale에 저장한다.
+const PinchZoom = {
+  active: false, dist0: 0, scale0: 100, cur: 100, changed: false, badge: null, hideTimer: 0,
+  dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1; },
+  badgeEl() {
+    if (this.badge) return this.badge;
+    const b = document.createElement('div');
+    b.id = 'pinchBadge'; b.className = 'pinch-badge'; b.setAttribute('aria-live', 'polite');
+    document.body.appendChild(b); this.badge = b; return b;
+  },
+  showBadge(hold) {
+    const b = this.badgeEl();
+    b.textContent = `글씨 크기 ${this.cur}%`;
+    b.classList.add('show');
+    clearTimeout(this.hideTimer);
+    if (!hold) this.hideTimer = setTimeout(() => b.classList.remove('show'), 700);
+  },
+  preview(scale) {
+    this.cur = scale;
+    document.documentElement.dataset.fontScale = String(scale);
+    document.documentElement.style.setProperty('--font-scale', String(scale / 100));
+  },
+  start(t) {
+    this.active = true; this.changed = false;
+    this.dist0 = this.dist(t);
+    this.scale0 = this.cur = (typeof clampFontScale === 'function') ? clampFontScale(Store.s.settings.fontScale) : 100;
+    this.showBadge(true);
+  },
+  move(t) {
+    if (!this.active || !this.dist0) return;
+    const next = clampFontScale(this.scale0 * (this.dist(t) / this.dist0));
+    if (next !== this.cur) { this.changed = true; this.preview(next); this.showBadge(true); }
+  },
+  finish() {
+    if (!this.active) return;
+    this.active = false; this.dist0 = 0;
+    if (this.changed) {
+      const scale = this.cur;
+      Store.change(st => { st.settings.fontScale = scale; });
+      App.applyFont();
+      UI.toast(`글씨 크기 ${scale}%`);
+    } else {
+      App.applyFont();
+    }
+    this.showBadge(false);
+  },
+  init() {
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) this.start(e.touches);
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!this.active || e.touches.length !== 2) return;
+      e.preventDefault(); // 브라우저 기본 핀치 확대(화면 줌) 막기
+      this.move(e.touches);
+    }, { passive: false });
+    const end = (e) => {
+      if (!this.active) return;
+      if (e.touches && e.touches.length > 0) return; // 아직 손가락이 남아 있으면 기다린다
+      this.finish();
+    };
+    document.addEventListener('touchend', end, { passive: true });
+    document.addEventListener('touchcancel', end, { passive: true });
+    // iOS Safari의 기본 화면 확대(gesture 이벤트)도 막는다
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
   }
 };
 
@@ -146,6 +216,7 @@ const QuickInput = {
   Store.load();
   App.applyTheme();
   App.applyFont();
+  PinchZoom.init();
   App.renderTabbar();
   App.refresh(true);
   Store.onChange(() => App.refresh());

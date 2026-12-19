@@ -20,7 +20,7 @@
   --title-font: 'Gowun Batang', 'Batang', serif;
   --body-font: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
   --tab-h: 60px; --top-h: 48px;
-  --font-scale: 1; /* v1.2.31: 글씨 크기 배율 — 더보기 → 테마 → 글씨 크기(− 100% ＋, 85~130% · 5% 단위) */
+  --font-scale: 1; /* v1.2.31: 글씨 크기 배율 — 더보기 → 테마 → 글씨 크기(− 100% ＋, 85~130% · 5% 단위) · v1.2.32: 최대 200% 확장 + 두 손가락 핀치 줌 */
 }
 /* v1.2.13: 더보기 → 테마 → 글꼴 '시스템 폰트' — 기기 기본 글꼴로 앱 전체(스플래시·본문·입력창·버튼)를 쓴다 */
 :root[data-font="system"] {
@@ -61,7 +61,7 @@
   --btn-soft-accent: #5A3E36; --btn-soft-accent-active: #47302a; --btn-soft-accent-ink: #ffffff;
   --sky-soft: #f2ebe5; --sky-soft-active: #e6dcd3;
 }
-/* v1.2.31: 글씨 크기 조절 — 더보기 → 테마 → 글씨 크기(− 100% ＋, 5%씩 최소 85% ~ 최대 130%, 기본 100%)
+/* v1.2.31: 글씨 크기 조절 — 더보기 → 테마 → 글씨 크기(− 100% ＋, 5%씩 최소 85% ~ 최대 200%, 기본 100% · v1.2.32 최대 200%)
    js/app.js의 applyFont()가 settings.fontScale에 맞춰 html의 --font-scale·data-font-scale을 바꾼다.
    css 안의 모든 font-size 값이 calc(Npx * var(--font-scale, 1))로 되어 있어, --font-scale만 바꾸면
    본문·입력창·설교노트·기도·꿈·일정·팝업 글씨가 함께 조절된다.
@@ -82,6 +82,10 @@ html, body { margin: 0; height: 100%; }
 /* v1.2.9: 안드로이드 시스템 바(하단 내비게이션 바·상태 바) 영역이 앱 종이색으로 물들지 않게 검정 바탕 — 앱 화면(#app)은 종이색 그대로 */
 html { background: #000; }
 body { font-family: var(--body-font); color: var(--ink); background: #000; font-size: calc(14px * var(--font-scale, 1)); line-height: 1.5; overflow: hidden; }
+/* v1.2.32: 두 손가락 핀치 줌 — 브라우저 기본 핀치 확대(pinch-zoom)는 막고, 1손가락 가로·세로 스크롤(pan-x pan-y)은 그대로 둔다.
+   JS(PinchZoom)는 두 손가락일 때만 touchmove를 preventDefault하고 글씨 크기(85~200%)를 바꾼다.
+   touch-action은 스크롤 컨테이너(.view·.mbody·.wk-wrap 등)에서 계산되므로 스크롤 컨테이너에도 함께 지정한다. */
+html, body, .app, .view, .wk-wrap, .modal-back, .modal, .mbody, .sheet, textarea { touch-action: pan-x pan-y; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3 { font-family: var(--title-font); margin: 0; }
@@ -503,8 +507,8 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 
 /* 주간 루틴 체크표 */
 .weekly-box { margin-top: 10px; border-top: 1.5px dashed var(--line); padding-top: 10px; }
-.wk-nav { display: flex; align-items: center; gap: 6px; }
-.wk-range { flex: 1; text-align: center; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 700; line-height: 1.3; }
+.wk-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } /* v1.2.32: 180~200% 큰 글씨에서 버튼이 화면 밖으로 넘치지 않도록 줄바꿈 허용 */
+.wk-range { flex: 1 1 140px; min-width: 0; text-align: center; font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .wk-wrap { margin-top: 8px; overflow-x: auto; }
 .wk-grid { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
 .wk-grid th, .wk-grid td { padding: 0; }
@@ -1003,6 +1007,10 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .sheet hr { border: 0; border-top: 1px solid var(--line); margin: 4px 8px; }
 
 .toast { position: fixed; left: 50%; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 78px); transform: translate(-50%, 10px); z-index: 200; background: #2b2620; color: #fff; padding: 9px 16px; border-radius: 4px; font-size: calc(13px * var(--font-scale, 1)); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; max-width: 88vw; text-align: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+/* v1.2.32: 두 손가락 핀치 중 현재 글씨 크기를 보여 주는 작은 배지 (손을 떼고 0.7초 뒤 사라짐 · 터치 종료 토스트는 저장 시 1회) */
+.pinch-badge { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 58px); transform: translate(-50%, -6px); z-index: 210; background: #2b2620; color: #fff; padding: 7px 14px; border-radius: 999px; font-size: calc(13px * var(--font-scale, 1)); font-weight: 700; line-height: 1.25; white-space: nowrap; max-width: 92vw; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.pinch-badge.show { opacity: 1; transform: translate(-50%, 0); }
+:root[data-dark="1"] .pinch-badge { background: #e4ebe5; color: #171c18; }
 
 /* ── 처음 화면 (스플래시: 역상 십자가 아이콘 · 레마 노트 · RHEMA NOTE) ── */
 /* v1.2.10: 안드로이드 OS 스플래시 실측(그림 폭 257/1080px = 23.8%, 화면 정중앙)에 맞춘다.

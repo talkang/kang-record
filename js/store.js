@@ -16,7 +16,7 @@ const Store = (() => {
       font: 'serif',
       // v1.2.20: 버튼·포인트 색상 — 'navy'(기본 딥 네이비) | 'green' | 'red' | 'brown'
       btnColor: 'navy',
-      // v1.2.31: 글씨 크기 — 90(작게) | 100(보통, 기본) | 112(크게) | 125(아주 크게) · 더보기 → 테마 → 글씨 크기
+      // v1.2.31: 글씨 크기 — 85~200(5% 단위, 기본 100) · 더보기 → 테마 → 글씨 크기(− 100% ＋·두 손가락 핀치 줌, v1.2.32 최대 200%)
       fontScale: 100,
       churchName: '한신교회', ownerName: '',
       // v1.2.28: 기본 내장 구글 캘린더(강전도사님·교회 일정) 표시 여부 — 기본값 true(기존 사용자 그대로), 처음 설치한 사람이 자기 .ics만 보고 싶을 때 끈다
@@ -97,7 +97,7 @@ const Store = (() => {
   }
 
   // v1.2.31: 글씨 크기 설정값 정리 — 옛 저장값·백업·동기화 자료에 없거나 잘못된 값이면 기본 100(보통),
-  // 85~130 범위를 벗어나면 범위 안쪽·5% 단위로 맞춘다 (data.js의 clampFontScale)
+  // 85~200 범위를 벗어나면 범위 안쪽·5% 단위로 맞춘다 (data.js의 clampFontScale · v1.2.32 최대 200%)
   function normalizeFontScale(st) {
     if (!st.settings || typeof st.settings !== 'object') st.settings = {};
     st.settings.fontScale = (typeof clampFontScale === 'function') ? clampFontScale(st.settings.fontScale) : 100;

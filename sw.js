@@ -1,7 +1,7 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.31';
+const VERSION = 'kang-haru-v1.2.32';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
 // v1.2.18: 구글 드라이브 자동 동기화(js/sync.js 추가) · 주요 액션 버튼 #011337 · 기도 탭 활성 필터 #011337 — 새 버전이므로 r1
 // v1.2.19: 오늘의 체크 헤더(✓·0/6)를 아이콘 타일 폭(36px)에 맞춰 가운데 정렬 — ✓ 왼쪽 끝이 이모티콘 박스 왼쪽 시작선과 일치
@@ -19,13 +19,14 @@ const VERSION = 'kang-haru-v1.2.31';
 // v1.2.30: 태블릿·가로 화면 꽉 찬 레이아웃 — 760px 이상 앱 폭 제한(max-width 540px) 해제·종이색 전체 배경·탭바 100% + 아이콘 820px 가운데·날짜 카드 확대·오늘 체크 가로 타일 · 900px 이상 오늘 2단(일일 기록·체크 | 토라포션·일정·할 일)·설교/기도/꿈/회의록/더보기 2열 · 960px 이상 달력 왼쪽 달력 | 오른쪽 선택 날짜 상세 2단 — 모바일(390·360px) 레이아웃 변경 없음(display:contents) · 새 버전이므로 r1
 // v1.2.31: 모든 팝업(모달) 입력창·강조 색상 테마 연동 — 모달 입력창 평소 옅은 테마 틴트(color-mix 45%)·포커스 var(--sky-soft) · 설교노트/꿈 읽기·쓰기 강조 박스(.sf-apply-box·.sv-apply·.sc-apply·.si-apply)와 절기 안내(.tp-fest) 금색 고정 → var(--sky-soft)·var(--btn-soft-accent) · 적용 textarea 포커스 덮어쓰기 수정 · input[type=password] 포함 · 다크 구글 배지 하드코딩 남청 제거 — 새 버전이므로 r1
 // v1.2.31(추가): 글씨 크기 조절(− 100% ＋) — 더보기 → 테마 → 글씨 크기 · settings.fontScale(85~130, 5% 단위, 기본 100) · html data-font-scale·--font-scale · css 모든 font-size calc(Npx * var(--font-scale, 1)) (상단바·탭바·날짜 카드 고정) — 새 버전이므로 r1
+// v1.2.32: 글씨 크기 최대 130% → 200% 확장 · 두 손가락 핀치 줌(어디서든 85~200% 실시간 조절·손 뗄 때 저장·토스트 1회) · 고배율(150~200%) 레이아웃 넘침 보정 · body touch-action pan-x pan-y로 브라우저 기본 핀치 확대 차단 — 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.31', './css/style.css?v=1.2.31',
-  './js/data.js?v=1.2.31', './js/util.js?v=1.2.31', './js/lectionary.js?v=1.2.31', './js/torah-data.js?v=1.2.31', './js/torah.js?v=1.2.31', './js/google-calendar.js?v=1.2.31', './js/store.js?v=1.2.31', './js/sync.js?v=1.2.31', './js/ui.js?v=1.2.31',
-  './js/views-shared.js?v=1.2.31', './js/views-sermon.js?v=1.2.31', './js/views-today.js?v=1.2.31', './js/views-calendar.js?v=1.2.31', './js/views-ministry.js?v=1.2.31', './js/views-more.js?v=1.2.31', './js/app.js?v=1.2.31',
+  './', './index.html', './manifest.json?v=1.2.32', './css/style.css?v=1.2.32',
+  './js/data.js?v=1.2.32', './js/util.js?v=1.2.32', './js/lectionary.js?v=1.2.32', './js/torah-data.js?v=1.2.32', './js/torah.js?v=1.2.32', './js/google-calendar.js?v=1.2.32', './js/store.js?v=1.2.32', './js/sync.js?v=1.2.32', './js/ui.js?v=1.2.32',
+  './js/views-shared.js?v=1.2.32', './js/views-sermon.js?v=1.2.32', './js/views-today.js?v=1.2.32', './js/views-calendar.js?v=1.2.32', './js/views-ministry.js?v=1.2.32', './js/views-more.js?v=1.2.32', './js/app.js?v=1.2.32',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2', './fonts/Jusomi.woff2',
-  './icons/icon-192.png?v=1.2.31', './icons/icon-512.png?v=1.2.31', './icons/icon-maskable-192.png?v=1.2.31', './icons/icon-maskable-512.png?v=1.2.31', './icons/apple-touch-icon.png?v=1.2.31'
+  './icons/icon-192.png?v=1.2.32', './icons/icon-512.png?v=1.2.32', './icons/icon-maskable-192.png?v=1.2.32', './icons/icon-maskable-512.png?v=1.2.32', './icons/apple-touch-icon.png?v=1.2.32'
 ];
 
 self.addEventListener('install', (e) => {
