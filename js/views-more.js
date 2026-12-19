@@ -32,7 +32,13 @@ const MoreView = {
     const recs = days.map(d => Store.s.records[d]).filter(Boolean);
     const textDays = recs.filter(r => (r.text || '').trim()).length;
     const gratDays = recs.filter(r => (r.gratitude || '').trim()).length;
-    return { days: days.length, tasks: tasks.length, done, pct: tasks.length ? Math.round(done / tasks.length * 100) : 0, per, sleepAvg, sleepDays: sleepDays.length, textDays, gratDays };
+    // 수입·지출(ledger) 합계 — 옛 기록처럼 ledger가 없어도 빈 목록으로 건너뜀
+    let income = 0, expense = 0, inN = 0, outN = 0;
+    recs.forEach(r => (Array.isArray(r.ledger) ? r.ledger : []).forEach(l => {
+      const amt = Math.abs(+l.amount || 0);
+      if (l.type === 'income') { income += amt; inN++; } else { expense += amt; outN++; }
+    }));
+    return { days: days.length, tasks: tasks.length, done, pct: tasks.length ? Math.round(done / tasks.length * 100) : 0, per, sleepAvg, sleepDays: sleepDays.length, textDays, gratDays, income, expense, inN, outN };
   },
 
   render(root) {
@@ -82,8 +88,13 @@ const MoreView = {
           <div class="rs-row"><span class="rs-name"><i style="--c:var(--B)">🙏</i>감사</span>
             <span class="rs-bar"><i style="width:${monthDays ? ms.gratDays / monthDays * 100 : 0}%;background:var(--B)"></i></span>
             <b>${ms.gratDays}/${monthDays}일</b><small>${monthDays ? Math.round(ms.gratDays / monthDays * 100) : 0}%</small></div>
+        </div>
+        <div class="daily-stat-label">이 달 수입·지출</div>
+        <div class="stat-grid">
+          <div class="stat"><b class="amt">${wonFmt(ms.income)}원</b><span>이 달 수입</span><small>${ms.inN}건</small></div>
+          <div class="stat"><b class="amt">${wonFmt(ms.expense)}원</b><span>이 달 지출</span><small>${ms.outN}건 · 차액 ${ms.income - ms.expense >= 0 ? '+' : '−'}${wonFmt(Math.abs(ms.income - ms.expense))}원</small></div>
         </div>` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
-        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.map(x => `${x.it.label} ${x.n}/7`).join(' · ')}<br>이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일</div>
+        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.map(x => `${x.it.label} ${x.n}/7`).join(' · ')}<br>이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: 수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)</div>
       </section>
 
       <section class="section card">
@@ -105,7 +116,7 @@ const MoreView = {
           <button type="button" class="btn" data-act="import-ics">📅 .ics 일정 가져오기</button>
           <button type="button" class="btn" data-act="export-ics">📤 .ics 일정 내보내기</button>
         </div>
-        <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도·회의록·만다라트·꿈 기록·매일 체크·일일 기록(오늘 기록·감사)이 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
+        <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도(응답 날짜·응답 기록 포함)·회의록·만다라트·꿈 기록·매일 체크·일일 기록(오늘 기록·감사·수입·지출)이 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
       </section>
 
       <section class="section card">
@@ -117,7 +128,7 @@ const MoreView = {
       </section>
 
       <section class="section card about">
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.5" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.5'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.6" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.6'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2027-03-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -167,7 +178,7 @@ const MoreView = {
     try {
       const obj = JSON.parse(txt);
       if (!obj || !obj.settings || !Array.isArray(obj.tasks)) throw new Error('레마 노트 백업 파일이 아닙니다.');
-      const recDays = Object.values(obj.records || {}).filter(r => r && ((r.text || '').trim() || (r.gratitude || '').trim())).length;
+      const recDays = Object.values(obj.records || {}).filter(r => r && ((r.text || '').trim() || (r.gratitude || '').trim() || (Array.isArray(r.ledger) && r.ledger.length))).length;
       const ok = await UI.confirm(`이 백업으로 되돌릴까요?<br>할 일 ${obj.tasks.length}개 · 일정 ${(obj.events || []).length}개 · 기도 ${(obj.prayers || []).length}개 · 회의 ${(obj.meetings || []).length}개 · 꿈 ${(obj.dreams || []).length}개 · 일일 기록 ${recDays}일<br><b>지금 자료가 이 백업으로 바뀝니다.</b>`, '되돌리기');
       if (!ok) return;
       Store.replaceAll(obj); App.applyTheme(); App.refresh();

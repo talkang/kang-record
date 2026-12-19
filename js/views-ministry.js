@@ -1,70 +1,141 @@
-// 레마 노트 (모바일) - 사역·계획 (기도 · 회의록 · 만다라트 · 꿈)
+// 레마 노트 (모바일) - 사역·계획 (회의록 · 만다라트 · 꿈) · 기도 탭
 'use strict';
 
 const PRAYER_CATS = ['개인', '가정', '교회', '성도', '선교', '나라·민족'];
 
-// ── 기도 노트 ──
+// ── 기도 (하단 기도 탭) ──
+// 각 항목: [응답 체크칸] [일자] [기도내용] — 체크칸을 누르면 응답 날짜·응답 내용을 적는 응답 기록 시트가 열린다.
 const PrayerView = {
   tab: 'open',
+  draftDate: null,
+  md(k) { const d = D.parse(k); return `${d.getMonth() + 1}/${d.getDate()}`; },
+
+  rowHTML(p) {
+    const created = p.created || '';
+    const meta = [];
+    if (p.category) meta.push(`<span class="pcat">${esc(p.category)}</span>`);
+    if (p.answered) {
+      const dd = created ? D.diff(p.answered, created) : -1;
+      meta.push(dd === 0 ? '같은 날 응답' : dd === 1 ? '하루 만에 응답' : dd > 1 ? `${dd}일 만에 응답` : '응답 받음');
+    } else if (created) {
+      const dd = D.diff(D.today(), created);
+      meta.push(dd <= 0 ? '오늘 시작' : `${dd + 1}일째`);
+    }
+    return `<div class="pitem ${p.answered ? 'answered' : ''}" data-id="${p.id}">
+      <button type="button" class="pcheck ${p.answered ? 'on' : ''}" data-act="p-toggle" role="checkbox" aria-checked="${!!p.answered}" aria-label="응답 ${p.answered ? '기록 고치기' : '체크'}">${p.answered ? '✓' : ''}</button>
+      <span class="pdate">${created ? this.md(created) : '—'}</span>
+      <div class="pbody">
+        <div class="ptitle">${esc(p.title)}</div>
+        <div class="pmeta">${meta.join(' · ')}${p.answered ? '' : ' · <button type="button" class="plink" data-act="p-answer">응답 기록</button>'}</div>
+        ${p.answered ? `<button type="button" class="panswer ${p.answer ? '' : 'empty'}" data-act="p-answer"><b>✓ 응답(${this.md(p.answered)})</b>: ${p.answer ? esc(p.answer) : '응답 내용을 적어 보세요 ›'}</button>` : ''}
+      </div>
+      <button type="button" class="icon-btn p-editbtn" data-act="p-edit" aria-label="기도제목 고치기">✎</button>
+    </div>`;
+  },
+
   render(root) {
     const s = Store.s;
     const open = s.prayers.filter(p => !p.answered);
     const done = s.prayers.filter(p => p.answered);
-    const list = this.tab === 'open' ? open : done;
+    const isDone = this.tab === 'done';
+    const list = isDone
+      ? [...done].sort((a, b) => (b.answered || '').localeCompare(a.answered || '') || (b.created || '').localeCompare(a.created || ''))
+      : [...open].sort((a, b) => (b.created || '').localeCompare(a.created || ''));
     const todayPick = open.length ? [...open].sort((a, b) => hashStr(a.id + D.today()) - hashStr(b.id + D.today())).slice(0, 3) : [];
-    root.innerHTML = `
+    root.innerHTML = `<div class="page prayer-page">
       <section class="section card today-prayer">
         <div class="section-head"><h3>오늘 기도할 제목</h3><span class="hint">기도 중인 제목에서 날마다 셋</span></div>
         ${todayPick.length ? todayPick.map(p => `<div class="pick"><span class="pk-ic">🙏</span><span>${esc(p.title)}</span>${p.category ? `<span class="pill soft">${esc(p.category)}</span>` : ''}</div>`).join('')
           : '<div class="empty small">기도제목을 더해 보세요. 오늘 기도할 제목을 여기에 골라 드립니다.</div>'}
       </section>
 
-      <section class="section card">
-        <div class="section-head"><h3>기도 노트</h3><span class="hint">기도 중 ${open.length} · 응답 ${done.length}</span><span class="spacer"></span><button type="button" class="btn sm dark" data-act="p-add">＋ 기도제목</button></div>
-        <div class="chip-row">
-          <button type="button" class="chip ${this.tab === 'open' ? 'on' : ''}" data-act="p-tab" data-t="open">기도 중 ${open.length}</button>
-          <button type="button" class="chip ${this.tab === 'done' ? 'on' : ''}" data-act="p-tab" data-t="done">응답 받음 ${done.length}</button>
+      <section class="section card prayer-card">
+        <div class="section-head"><h3>기도제목</h3><span class="hint">기도 중 ${open.length} · 응답 ${done.length}</span></div>
+        <div class="prayer-add">
+          <input type="date" id="pDate" value="${this.draftDate || D.today()}" aria-label="기도 날짜">
+          <input type="text" id="pTitle" placeholder="기도제목을 적어 주세요" enterkeyhint="done" autocomplete="off">
+          <button type="button" class="btn dark sm" data-act="p-add">추가</button>
         </div>
-        ${PRAYER_CATS.map(c => {
-          const items = list.filter(p => (p.category || '개인') === c);
-          if (!items.length) return '';
-          return `<div class="prayer-cat"><div class="pc-head"><b>${c}</b><span class="hint">${items.length}</span></div>
-            ${items.map(p => `<div class="prayer-item ${p.answered ? 'answered' : ''}" data-id="${p.id}">
-              <div class="pi-main">
-                <div class="pi-title">${esc(p.title)}</div>
-                <div class="small muted">${D.short(p.created)} ${p.created.slice(0, 4)}부터${p.answered ? ` · <b style="color:var(--accent)">✓ ${D.short(p.answered)} 응답</b> (${D.diff(p.answered, p.created)}일)` : ` · ${D.diff(D.today(), p.created)}일째`}</div>
-                ${p.answer ? `<div class="pi-answer">✨ ${esc(p.answer)}</div>` : ''}
-              </div>
-              <div class="pi-actions">
-                ${p.answered ? '' : '<button type="button" class="btn sm accent" data-act="p-answer">응답 받았어요</button>'}
-                <button type="button" class="icon-btn" data-act="p-edit" aria-label="고치기">✎</button>
-              </div>
-            </div>`).join('')}
-          </div>`;
-        }).join('') || '<div class="empty small">기도제목이 없습니다. ＋ 기도제목으로 더해 보세요.</div>'}
-      </section>`;
+        <div class="chip-row">
+          <button type="button" class="chip ${!isDone ? 'on' : ''}" data-act="p-tab" data-t="open">기도 중 ${open.length}</button>
+          <button type="button" class="chip ${isDone ? 'on' : ''}" data-act="p-tab" data-t="done">응답 받음 ${done.length}</button>
+        </div>
+        <div class="prayer-list">
+          ${list.length ? list.map(p => this.rowHTML(p)).join('') : `<div class="empty small">${isDone ? '응답 받은 기도제목이 아직 없습니다. 기도 중 목록에서 체크칸을 눌러 응답을 기록해 보세요.' : '기도제목이 없습니다. 위에 날짜와 기도제목을 적고 추가해 보세요.'}</div>`}
+        </div>
+        <p class="small muted ptip">응답 체크칸이나 <b>응답 기록</b>을 누르면 응답 날짜와 응답 내용(감사 메모)을 적어 바로 저장할 수 있습니다.</p>
+      </section>
+    </div>`;
+    this.bind(root);
+  },
 
+  bind(root) {
     UI.delegate(root, 'click', '[data-act]', async (e, el) => {
       const a = el.dataset.act;
       if (a === 'p-tab') { this.tab = el.dataset.t; App.refresh(); }
-      else if (a === 'p-add') this.edit();
-      else if (a === 'p-edit') { const p = s.prayers.find(x => x.id === el.closest('[data-id]').dataset.id); p && this.edit(p); }
-      else if (a === 'p-answer') {
-        const p = s.prayers.find(x => x.id === el.closest('[data-id]').dataset.id); if (!p) return;
-        const ans = await UI.prompt('어떻게 응답하셨나요? (감사 기록)', '', '응답 받은 내용을 적어 두세요', { multiline: true });
-        if (ans !== null) Store.change(() => { p.answered = D.today(); p.answer = ans; });
+      else if (a === 'p-add') this.addFromInline(root);
+      else if (a === 'p-toggle' || a === 'p-answer') {
+        const p = Store.s.prayers.find(x => x.id === el.closest('[data-id]').dataset.id); if (p) this.recordAnswer(p);
+      }
+      else if (a === 'p-edit') {
+        const p = Store.s.prayers.find(x => x.id === el.closest('[data-id]').dataset.id); p && this.edit(p);
       }
     });
+    const dateEl = $('#pDate', root);
+    dateEl && dateEl.addEventListener('change', () => { this.draftDate = dateEl.value || null; });
+    const titleEl = $('#pTitle', root);
+    titleEl && titleEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addFromInline(root); } });
   },
+
+  // 새 기도: 위 입력 칸에서 날짜 + 내용을 적고 [추가]
+  addFromInline(root) {
+    const t = $('#pTitle', root); if (!t) return;
+    const title = t.value.trim();
+    if (!title) { t.focus(); UI.toast('기도제목을 적어 주세요'); return; }
+    const created = ($('#pDate', root) || {}).value || D.today();
+    this.draftDate = null; this.tab = 'open';
+    Store.change(s => s.prayers.push({ id: uid(), title, category: '개인', created, answered: '', answer: '' }));
+    UI.toast('기도제목을 더했습니다');
+    setTimeout(() => { const n = $('#pTitle'); if (n) n.focus(); }, 40);
+  },
+
+  // 응답 기록 시트: 응답 날짜 · 응답 내용(어떻게 응답했는지 감사 메모) 입력·저장, 응답 해제
+  recordAnswer(p) {
+    const on = !!p.answered;
+    UI.modal({
+      title: on ? '응답 기록' : '응답 받았어요',
+      body: `<div class="ans-sheet">
+        <div class="ans-prayer">🙏 ${esc(p.title)}</div>
+        <label class="f" for="ansDate">응답 날짜</label>
+        <input type="date" id="ansDate" value="${p.answered || D.today()}">
+        <label class="f" for="ansText">응답 내용 <span class="muted small">— 어떻게 응답하셨는지 감사 메모</span></label>
+        <textarea id="ansText" rows="3" placeholder="응답 받은 내용을 적어 두세요">${esc(p.answer || '')}</textarea>
+      </div>`,
+      actions: [
+        ...(on ? [{ label: '응답 해제', cls: 'danger', onClick: () => { Store.change(() => { p.answered = ''; }); UI.toast('응답 체크를 풀었습니다 (내용은 남아 있어요)'); } }] : []),
+        { label: '취소' },
+        {
+          label: '응답 저장', cls: 'dark', onClick: (el) => {
+            const date = el.querySelector('#ansDate').value || D.today();
+            const txt = el.querySelector('#ansText').value.trim();
+            Store.change(() => { p.answered = date; p.answer = txt; });
+            UI.toast(on ? '응답 기록을 고쳤습니다' : `✓ 응답(${this.md(date)})으로 기록했습니다`);
+          }
+        }]
+    });
+  },
+
   edit(p) {
     const isNew = !p;
     p = p || { id: uid(), title: '', category: '개인', created: D.today(), answered: '', answer: '' };
     UI.modal({
       title: isNew ? '새 기도제목' : '기도제목 고치기',
       body: UI.form([
-        { key: 'title', label: '기도제목', type: 'textarea', rows: 3, value: p.title },
+        { key: 'title', label: '기도내용', type: 'textarea', rows: 3, value: p.title },
+        { key: 'created', label: '기도 날짜', type: 'date', value: p.created || D.today() },
         { key: 'category', label: '분류', type: 'select', options: PRAYER_CATS, value: p.category || '개인' },
-        { key: 'created', label: '시작한 날', type: 'date', value: p.created || D.today() }
+        { key: 'answered', label: '응답 날짜 (비워 두면 기도 중)', type: 'date', value: p.answered || '' },
+        { key: 'answer', label: '응답 내용 (어떻게 응답하셨는지)', type: 'textarea', rows: 2, value: p.answer || '' }
       ]),
       actions: [
         ...(isNew ? [] : [{ label: '지우기', cls: 'danger', onClick: async () => { if (await UI.confirm(`“${esc(p.title)}” 기도제목을 지울까요?`, '지우기')) Store.change(s => { s.prayers = s.prayers.filter(x => x.id !== p.id); }); } }]),
@@ -74,9 +145,10 @@ const PrayerView = {
             const f = UI.readForm(el);
             if (!f.title) { UI.toast('기도제목을 적어 주세요'); return false; }
             Store.change(s => {
-              Object.assign(p, { title: f.title, category: f.category, created: f.created || D.today() });
+              Object.assign(p, { title: f.title, category: f.category, created: f.created || D.today(), answered: f.answered || '', answer: f.answer || '' });
               if (isNew) s.prayers.push(p);
             });
+            UI.toast(isNew ? '기도제목을 더했습니다' : '기도제목을 고쳤습니다');
           }
         }]
     });
@@ -553,11 +625,11 @@ const DreamView = {
   }
 };
 
-// ── 사역·계획 (상단 세그먼트: 기도 · 회의록 · 만다라트 · 꿈) ──
+// ── 사역·계획 (상단 세그먼트: 회의록 · 만다라트 · 꿈) — 기도는 하단 독립 탭 ──
 const MinistryView = {
-  segs: [['prayer', '🙏 기도'], ['meetings', '📝 회의록'], ['mandal', '🎯 만다라트'], ['dreams', '🌙 꿈']],
+  segs: [['meetings', '📝 회의록'], ['mandal', '🎯 만다라트'], ['dreams', '🌙 꿈']],
   render(root) {
-    const seg = App.ministrySeg || 'prayer';
+    const seg = this.segs.some(s => s[0] === App.ministrySeg) ? App.ministrySeg : 'meetings';
     root.innerHTML = `<div class="page">
       <div class="seg small min-seg" role="tablist" aria-label="사역·계획">
         ${this.segs.map(([k, label]) => `<button type="button" class="seg-btn ${seg === k ? 'on' : ''}" data-act="min-seg" data-s="${k}">${label}</button>`).join('')}
@@ -566,8 +638,7 @@ const MinistryView = {
     </div>`;
     UI.delegate(root, 'click', '[data-act="min-seg"]', (e, el) => { App.ministrySeg = el.dataset.s; App.refresh(); });
     const body = $('#segBody', root);
-    if (seg === 'prayer') PrayerView.render(body);
-    else if (seg === 'meetings') MeetingsView.render(body);
+    if (seg === 'meetings') MeetingsView.render(body);
     else if (seg === 'dreams') DreamView.render(body);
     else MandalView.render(body);
   }

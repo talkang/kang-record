@@ -12,7 +12,7 @@ const Store = (() => {
     },
     tasks: [],        // { id, date(YYYY-MM-DD|null), pri(A|B|C), title, status(todo|done|doing|cancelled|forwarded), order, note }
     events: [],       // { id, date, start, end, allDay, title, place, repeat, repeatId, note }
-    records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '' } — 오늘 기록(text) · 감사(기존 키 유지, PC판과 같은 이름)
+    records: {},      // 'YYYY-MM-DD': { text: '', gratitude: '', ledger: [{ id, type('expense'|'income'), desc, amount }] } — 오늘 기록(text) · 감사 · 수입·지출(옛 기록에는 ledger가 없을 수 있음)
     routines: {},     // 'YYYY-MM-DD': { move, bible, prayer, vitamin, sleep(시간, 0=미체크) }
     prayers: [],      // { id, title, category, created, answered, answer }
     meetings: [],     // { id, date, kind, title, attendees, agenda, minutes, decisions: [{ id, text, who, due, done, taskId }] }
@@ -102,9 +102,10 @@ const Store = (() => {
     ...state.events.filter(e => e.date === k)
   ].sort((a, b) => (a.allDay ? '00' : a.start || '99').localeCompare(b.allDay ? '00' : b.start || '99'));
   const record = (k) => {
-    const r = state.records[k] || (state.records[k] = { text: '', gratitude: '' });
+    const r = state.records[k] || (state.records[k] = { text: '', gratitude: '', ledger: [] });
     if (typeof r.gratitude !== 'string') r.gratitude = '';
     if (typeof r.text !== 'string') r.text = '';
+    if (!Array.isArray(r.ledger)) r.ledger = []; // 옛 백업·옛 기록 호환 (수입·지출 목록 없으면 빈 배열)
     return r;
   };
   const routinePeek = (k) => state.routines[k] || {};

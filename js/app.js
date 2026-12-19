@@ -1,4 +1,4 @@
-// 레마 노트 (모바일) - 앱 본체 (하단 4탭 · 빠른 입력 · 테마 · 시작)
+// 레마 노트 (모바일) - 앱 본체 (하단 5탭 · 빠른 입력 · 테마 · 시작)
 'use strict';
 
 // 화면 오류 조용히 모아 두기 (문제 생겼을 때 확인용)
@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.5';
+const APP_VERSION = '1.2.6';
 
 const App = {
   tab: 'today',
@@ -14,12 +14,13 @@ const App = {
   calMode: 'month',
   calDate: D.monthStart(D.today()),
   calSel: D.today(),
-  ministrySeg: 'prayer',
+  ministrySeg: 'meetings',
   showWeekly: false,
-  views: { today: TodayView, calendar: CalendarView, ministry: MinistryView, more: MoreView },
+  views: { today: TodayView, calendar: CalendarView, prayer: PrayerView, ministry: MinistryView, more: MoreView },
   tabDefs: [
     ['today', '오늘', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>'],
     ['calendar', '달력', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M8 2.8v4M16 2.8v4M3.2 10h17.6"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/></svg>'],
+    ['prayer', '기도', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-1.4-1-7.4-5.3-7.4-10.3A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.4 2.3c0 5-6 9.3-7.4 10.3z"/><path d="M12 9.6v4.4M9.9 11.8h4.2"/></svg>'],
     ['ministry', '사역·계획', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>'],
     ['more', '더보기', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>']
   ],

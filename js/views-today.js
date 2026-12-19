@@ -9,30 +9,57 @@ function addTaskFromInput(root, k) {
   setTimeout(() => { const n = $('#newTask'); if (n) n.focus(); }, 30);
 }
 
+function wonFmt(n) { return Math.round(+n || 0).toLocaleString('ko-KR'); }
+
+// 수입·지출 구분 (현금 수입·지출 + 받은 선물·나눔)
+const LEDGER_TYPES = [
+  { v: 'expense', label: '지출', short: '지출' },
+  { v: 'income', label: '수입', short: '수입' },
+  { v: 'gift', label: '선물(받음)', short: '🎁 선물' },
+  { v: 'give', label: '나눔(드림)', short: '나눔' }
+];
+function ledgerType(v) { return LEDGER_TYPES.find(t => t.v === v) || LEDGER_TYPES[0]; }
+
+// 수입·지출: 그날의 ledger 목록과 오늘 합계 (합계는 금액이 있는 수입·지출만 · 선물·나눔은 별도 배지)
+function ledgerHTML(rec) {
+  const led = Array.isArray(rec.ledger) ? rec.ledger : [];
+  const inc = led.filter(l => l.type === 'income').reduce((a, l) => a + Math.abs(+l.amount || 0), 0);
+  const exp = led.filter(l => l.type === 'expense').reduce((a, l) => a + Math.abs(+l.amount || 0), 0);
+  return `<div class="ld-sum">
+      <span class="ld-t in">수입 <b>${wonFmt(inc)}원</b></span>
+      <span class="ld-t out">지출 <b>${wonFmt(exp)}원</b></span>
+    </div>
+    <div class="ld-list">${led.length ? led.map(l => {
+      const t = ledgerType(l.type); const amt = Math.abs(+l.amount || 0);
+      const sign = l.type === 'income' ? '+' : l.type === 'expense' ? '−' : '';
+      return `<div class="ld-item ${t.v}" data-id="${esc(l.id)}">
+        <span class="ld-badge">${t.short}</span>
+        <span class="ld-text">${esc(l.desc || t.label)}</span>
+        ${amt > 0 ? `<b class="ld-num">${sign}${wonFmt(amt)}원</b>` : ''}
+        <button type="button" class="ld-del" data-act="ld-del" data-id="${esc(l.id)}" aria-label="${esc(l.desc || t.label)} 삭제">✕</button>
+      </div>`;
+    }).join('') : '<div class="ld-empty">오늘 적은 수입·지출이 없습니다.</div>'}</div>`;
+}
+
+// 오늘의 체크: 아이콘 타일 자체를 누르면 체크/해제, 수면은 아이콘(체크) + 시간 배지(빠른 선택)
 function routineRowsHTML(k) {
   return ROUTINE_ITEMS.map(it => {
     if (it.key === 'sleep') {
       const h = Routine.hours(k); const on = h > 0;
-      return `<div class="routine-row ${on ? 'on' : ''}">
-        <button type="button" class="routine-main" data-act="rt-toggle" data-key="sleep">
-          <span class="rt-icon" style="--c:${it.color}">${it.icon}</span>
-          <span class="rt-label">${it.label}</span>
+      return `<div class="rt-row rt-sleep ${on ? 'on' : ''}">
+        <button type="button" class="rt-btn" data-act="rt-toggle" data-key="sleep" aria-pressed="${on}" aria-label="수면시간 ${on ? '체크 해제' : '체크'}">
+          <span class="rt-ic" style="--c:${it.color}"><span class="rt-emo" aria-hidden="true">${it.icon}</span><span class="rt-ok" aria-hidden="true">✓</span></span>
+          <span class="rt-lb">${it.label}</span>
         </button>
-        <div class="sleep-stepper">
-          <button type="button" data-act="rt-step" data-d="-1" aria-label="30분 줄이기">−</button>
-          <span class="sleep-val ${on ? 'on' : ''}">${on ? Routine.fmt(h) + '시간' : '0.0시간'}</span>
-          <button type="button" data-act="rt-step" data-d="1" aria-label="30분 늘리기">＋</button>
-        </div>
-        <button type="button" class="rt-check ${on ? 'on' : ''}" data-act="rt-toggle" data-key="sleep" aria-label="수면시간 체크">${on ? '✓' : ''}</button>
+        <button type="button" class="rt-time ${on ? 'on' : ''}" data-act="rt-sleep-pick" aria-label="수면시간 고르기">${on ? Routine.fmt(h) + 'h' : '0h'}</button>
       </div>`;
     }
     const on = Routine.on(k, it.key);
-    return `<div class="routine-row ${on ? 'on' : ''}">
-      <button type="button" class="routine-main" data-act="rt-toggle" data-key="${it.key}">
-        <span class="rt-icon" style="--c:${it.color}">${it.icon}</span>
-        <span class="rt-label">${it.label}</span>
+    return `<div class="rt-row ${on ? 'on' : ''}">
+      <button type="button" class="rt-btn" data-act="rt-toggle" data-key="${it.key}" aria-pressed="${on}" aria-label="${it.label} ${on ? '체크 해제' : '체크'}">
+        <span class="rt-ic" style="--c:${it.color}"><span class="rt-emo" aria-hidden="true">${it.icon}</span><span class="rt-ok" aria-hidden="true">✓</span></span>
+        <span class="rt-lb">${it.label}</span>
       </button>
-      <button type="button" class="rt-check ${on ? 'on' : ''}" data-act="rt-toggle" data-key="${it.key}" aria-label="${it.label} 체크">${on ? '✓' : ''}</button>
     </div>`;
   }).join('');
 }
@@ -55,7 +82,7 @@ const TodayView = {
     const lun = Lunar.label(k);
     const doy = D.dayOfYear(k), diy = D.daysInYear(k);
 
-    root.innerHTML = `<div class="page">
+    root.innerHTML = `<div class="page today-page">
       <section class="datecard">
         <div class="dc-top">
           <div class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}">${d.getDate()}</div>
@@ -76,51 +103,104 @@ const TodayView = {
         </div>
       </section>
 
+      <div class="today-top">
+        <section class="card daily-card">
+          <div class="section-head"><h3>일일 기록</h3></div>
+          <div class="daily-field df-main">
+            <label class="daily-label" for="dayNote">오늘 기록</label>
+            <textarea id="dayNote" rows="3" placeholder="오늘 하루를 자유롭게 적어 보세요…">${esc(rec.text || '')}</textarea>
+          </div>
+          <div class="daily-sep" role="separator"></div>
+          <div class="daily-field df-grat">
+            <label class="daily-label grat" for="grat">감사</label>
+            <textarea id="grat" rows="2" placeholder="오늘 감사한 일을 적어 보세요…">${esc(rec.gratitude || '')}</textarea>
+          </div>
+          <div class="daily-sep" role="separator"></div>
+          <div class="daily-field df-ledger">
+            <label class="daily-label fin" for="ldDesc">수입·지출</label>
+            <div class="ld-form">
+              <select id="ldType" class="ld-type" aria-label="수입·지출 구분">
+                ${LEDGER_TYPES.map(t => `<option value="${t.v}" ${this.ledgerType === t.v ? 'selected' : ''}>${t.label}</option>`).join('')}
+              </select>
+              <input type="number" id="ldAmt" class="ld-amt" inputmode="numeric" min="0" step="1" placeholder="금액(선택)" aria-label="금액 (선택)">
+              <input type="text" id="ldDesc" class="ld-desc" placeholder="내역 (예: 점심)" autocomplete="off" enterkeyhint="done" aria-label="내역">
+              <button type="button" class="btn dark sm ld-add" data-act="ld-add">＋ 추가</button>
+            </div>
+            ${ledgerHTML(rec)}
+          </div>
+        </section>
+
+        <section class="card routine-card">
+          <div class="section-head"><h3>오늘의 체크</h3><span class="spacer"></span><span class="pill ${rDone === 5 ? 'gold' : ''}">${rDone}/5</span></div>
+          <div class="routine-list">${routineRowsHTML(k)}</div>
+          <div class="routine-bar"><i style="width:${rDone / 5 * 100}%"></i></div>
+          <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle">${App.showWeekly ? '주간 접기 ▴' : '주간 보기 ▾'}</button>
+        </section>
+
+        ${App.showWeekly ? `<section class="card weekly-card">
+          <div class="section-head"><h3>주간 보기</h3><span class="hint">${RoutineWeek.rangeLabel()}</span><span class="spacer"></span><button type="button" class="btn sm" data-act="weekly-toggle">접기</button></div>
+          ${RoutineWeek.render()}
+        </section>` : ''}
+      </div>
+
       ${Torah.torahCardHTML(k)}
 
-      <section class="section card routine-card">
-        <div class="section-head">
-          <h3>매일 체크</h3>
-          <span class="pill ${rDone === 5 ? 'gold' : ''}">${rDone}/5</span>
-          <span class="spacer"></span>
-          <button type="button" class="btn sm ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle">${App.showWeekly ? '주간 접기' : '주간 보기'}</button>
-        </div>
-        <div class="routine-list">${routineRowsHTML(k)}</div>
-        <div class="routine-bar"><i style="width:${rDone / 5 * 100}%"></i></div>
-        ${App.showWeekly ? `<div class="weekly-box" id="weeklyBox">${RoutineWeek.render()}</div>` : ''}
-      </section>
+      <div class="today-bottom">
+        <section class="card ev-card">
+          <div class="section-head"><h3>오늘 일정</h3><span class="hint">${events.length ? events.length + '개' : '없음'}${gcnt ? (events.length ? ' · ' : '') + '📅' + gcnt : ''}</span></div>
+          <div class="ev-list">${eventListHTML(events)}</div>
+          <button type="button" class="btn sm add-btn" data-act="new-event">＋ 일정</button>
+        </section>
 
-      <section class="section card">
-        <div class="section-head"><h3>오늘 일정</h3><span class="hint">${events.length ? events.length + '개' : ''}${gcnt ? (events.length ? ' · ' : '') + '📅 구글 ' + gcnt : ''}</span><span class="spacer"></span><button type="button" class="btn sm" data-act="new-event">＋ 일정</button></div>
-        <div class="ev-list">${eventListHTML(events)}</div>
-      </section>
-
-      <section class="section card">
-        <div class="section-head"><h3>할 일</h3><span class="hint">A 반드시 · B 해야 함 · C 하면 좋음</span><span class="spacer"></span><span class="pill">${done}/${active} 완료</span></div>
-        ${leftover.length && k === today ? `<div class="leftover"><span>📌 지난날 끝내지 못한 할 일 <b>${leftover.length}개</b></span><button type="button" class="btn sm accent" data-act="bring">오늘로 가져오기</button></div>` : ''}
-        <div class="addbar">
-          <select id="newPri" aria-label="우선순위"><option>A</option><option selected>B</option><option>C</option></select>
-          <input type="text" id="newTask" placeholder="할 일을 적고 Enter (예: A 주보 원고)" enterkeyhint="done" autocomplete="off">
-          <button type="button" class="btn dark sm" data-act="t-add">추가</button>
-        </div>
-        <div id="taskList" class="task-list">${tasks.length ? tasks.map(t => TaskUI.row(t, ++counters[t.pri])).join('') : '<div class="empty small">할 일을 적어 보세요. 가장 소중한 일부터.</div>'}</div>
-      </section>
-
-      <section class="section card daily-card">
-        <div class="section-head"><h3>일일 기록</h3><span class="hint">오늘 있었던 일 · 생각 · 배운 것</span></div>
-        <div class="daily-field">
-          <label class="daily-label" for="dayNote">오늘 기록</label>
-          <textarea id="dayNote" rows="4" placeholder="오늘 하루를 자유롭게 적어 보세요…">${esc(rec.text || '')}</textarea>
-        </div>
-        <div class="daily-sep" role="separator"></div>
-        <div class="daily-field">
-          <label class="daily-label grat" for="grat">감사</label>
-          <textarea id="grat" rows="2" placeholder="오늘 감사한 일을 적어 보세요…">${esc(rec.gratitude || '')}</textarea>
-        </div>
-      </section>
+        <section class="card task-card">
+          <div class="section-head"><h3>할 일</h3><span class="hint" title="A 반드시 · B 해야 함 · C 하면 좋음">A·B·C</span><span class="spacer"></span><span class="pill" title="완료/전체">${done}/${active}</span></div>
+          ${leftover.length && k === today ? `<div class="leftover"><span>📌 지난날 못한 일 <b>${leftover.length}개</b></span><button type="button" class="btn sm accent" data-act="bring">오늘로 가져오기</button></div>` : ''}
+          <div class="addbar">
+            <select id="newPri" aria-label="우선순위"><option>A</option><option selected>B</option><option>C</option></select>
+            <input type="text" id="newTask" placeholder="할 일 적기" enterkeyhint="done" autocomplete="off">
+            <button type="button" class="btn dark sm" data-act="t-add">추가</button>
+          </div>
+          <div id="taskList" class="task-list">${tasks.length ? tasks.map(t => TaskUI.row(t, ++counters[t.pri])).join('') : '<div class="empty small">할 일을 적어 보세요. 가장 소중한 일부터.</div>'}</div>
+        </section>
+      </div>
     </div>`;
 
     this.bind(root, k);
+  },
+
+  // 수면시간 빠른 선택 (0.5시간 단위 · 5.0h~9.5h 칩 + −/＋)
+  openSleepPicker(k) {
+    const cur = Routine.hours(k);
+    let val = cur > 0 ? cur : 7;
+    const chips = [];
+    for (let h = 5; h <= 9.51; h += 0.5) chips.push(Math.round(h * 2) / 2);
+    const m = UI.modal({
+      title: `${D.short(k)} 수면시간`,
+      body: `<div class="sleep-pick">
+        <div class="sp-top">
+          <button type="button" class="sp-step" data-sp="-1" aria-label="30분 줄이기">−</button>
+          <div class="sp-val"><b id="spVal">${Routine.fmt(val)}</b><span>시간</span></div>
+          <button type="button" class="sp-step" data-sp="1" aria-label="30분 늘리기">＋</button>
+        </div>
+        <div class="sp-quick-lb">빠른 선택 <span class="muted small">0.5시간 단위</span></div>
+        <div class="sp-chips">${chips.map(h => `<button type="button" class="sp-chip ${Math.abs(h - val) < 0.01 ? 'on' : ''}" data-sp-set="${h}">${h.toFixed(1)}h</button>`).join('')}</div>
+        <p class="small muted sp-note">빠른 선택을 누르면 바로 저장됩니다. 아이콘을 누르면 수면 체크가 꺼집니다.</p>
+      </div>`,
+      actions: [{ label: '취소' }, { label: '확인', cls: 'dark', onClick: () => { Routine.setSleep(k, val); } }]
+    });
+    const el = m.el;
+    const paint = () => {
+      const v = el.querySelector('#spVal'); if (v) v.textContent = Routine.fmt(val);
+      el.querySelectorAll('.sp-chip').forEach(c => c.classList.toggle('on', Math.abs(+c.dataset.spSet - val) < 0.01));
+    };
+    el.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
+      val = Math.max(0, Math.min(16, Math.round((val + (+b.dataset.sp) * 0.5) * 2) / 2));
+      paint();
+    }));
+    el.querySelectorAll('.sp-chip').forEach(b => b.addEventListener('click', () => {
+      Routine.setSleep(k, +b.dataset.spSet);
+      m.close();
+    }));
   },
 
   bind(root, k) {
@@ -131,7 +211,9 @@ const TodayView = {
       else if (a === 'today') App.go('today', D.today());
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
       else if (a === 'rt-toggle') Routine.toggle(k, el.dataset.key);
-      else if (a === 'rt-step') Routine.stepSleep(k, +el.dataset.d);
+      else if (a === 'rt-sleep-pick') this.openSleepPicker(k);
+      else if (a === 'ld-add') this.addLedger(root, k);
+      else if (a === 'ld-del') this.removeLedger(k, el.dataset.id);
       else if (a === 't-toggle') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.toggle(t); }
       else if (a === 't-edit') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.edit(t); }
       else if (a === 't-menu') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.menu(t); }
@@ -149,5 +231,30 @@ const TodayView = {
     dayNote && dayNote.addEventListener('input', (e) => { Store.record(k).text = e.target.value; Store.save(); });
     const grat = $('#grat', root);
     grat && grat.addEventListener('input', (e) => { Store.record(k).gratitude = e.target.value; Store.save(); });
+    const ldType = $('#ldType', root);
+    ldType && ldType.addEventListener('change', () => { this.ledgerType = ledgerType(ldType.value).v; });
+    const ldEnter = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addLedger(root, k); } };
+    const ldAmt = $('#ldAmt', root); ldAmt && ldAmt.addEventListener('keydown', ldEnter);
+    const ldDesc = $('#ldDesc', root); ldDesc && ldDesc.addEventListener('keydown', ldEnter);
+  },
+
+  ledgerType: 'expense',
+
+  // 수입·지출 한 건 추가 (구분·금액(선택)·내역) — 금액 없이 내역만으로도 등록 가능
+  addLedger(root, k) {
+    const typeEl = $('#ldType', root), amtEl = $('#ldAmt', root), descEl = $('#ldDesc', root);
+    if (!amtEl || !descEl) return;
+    const rawAmt = String(amtEl.value).replace(/[^0-9.]/g, '');
+    const amount = rawAmt ? Math.round(Math.abs(Number(rawAmt))) : 0;
+    const desc = descEl.value.trim();
+    if (!desc && !(Number.isFinite(amount) && amount > 0)) { descEl.focus(); UI.toast('내역이나 금액을 적어 주세요'); return; }
+    const type = ledgerType(typeEl && typeEl.value).v;
+    this.ledgerType = type;
+    Store.change(() => { Store.record(k).ledger.push({ id: uid(), type, desc, amount: Number.isFinite(amount) ? amount : 0 }); });
+    setTimeout(() => { const d = $('#ldDesc'); if (d) d.focus(); }, 40);
+  },
+
+  removeLedger(k, id) {
+    Store.change(() => { const rec = Store.record(k); rec.ledger = rec.ledger.filter(l => l.id !== id); });
   }
 };
