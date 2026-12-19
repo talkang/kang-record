@@ -263,6 +263,8 @@ const TodayView = {
         <div class="ev-list">${serms.map(sv => sermonItemHTML(sv)).join('')}</div>
       </section>` : ''}
 
+      <div class="today-cols"><!-- v1.2.30: 태블릿·가로 화면 2단(모바일은 display:contents로 기존 그대로) -->
+      <div class="today-col-main">
       <div class="today-top">
         <section class="card daily-card">
           <div class="section-head"><h3>일일 기록</h3></div>
@@ -302,7 +304,9 @@ const TodayView = {
           ${RoutineWeek.render(undefined, k)}
         </section>` : ''}
       </div>
+      </div><!-- /today-col-main -->
 
+      <div class="today-col-side">
       ${Torah.torahCardHTML(k)}
 
       <div class="today-bottom">
@@ -323,6 +327,8 @@ const TodayView = {
           <div id="taskList" class="task-list">${tasks.length ? tasks.map(t => TaskUI.row(t, ++counters[t.pri])).join('') : '<div class="empty small">할 일을 적어 보세요. 가장 소중한 일부터.</div>'}</div>
         </section>
       </div>
+      </div><!-- /today-col-side -->
+      </div><!-- /today-cols -->
     </div>`;
 
     this.bind(root, k);

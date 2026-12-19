@@ -62,7 +62,7 @@ const MoreView = {
     const lk = LedgerLock.isUnlocked();
     const btnColor = (typeof BTN_COLORS !== 'undefined' && BTN_COLORS[s.settings.btnColor]) ? s.settings.btnColor : 'navy'; // v1.2.20: 버튼·포인트 색상
 
-    root.innerHTML = `<div class="page">
+    root.innerHTML = `<div class="page more-page">
       <section class="section card review-card">
         <div class="section-head"><h3>돌아보기</h3><span class="hint">주간·월간 완료율과 루틴 통계</span></div>
         <div class="stat-grid">
@@ -200,7 +200,7 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.29" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.29'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.30" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.30'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>

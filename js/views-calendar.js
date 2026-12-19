@@ -128,12 +128,13 @@ const CalendarView = {
     const dreams = Store.dreamsOn(sel);
     const counters = { A: 0, B: 0, C: 0 };
 
-    root.innerHTML = `<div class="page">
+    root.innerHTML = `<div class="page calendar-page">
       <div class="seg" role="tablist" aria-label="달력 보기">
         <button type="button" class="seg-btn ${mode === 'month' ? 'on' : ''}" data-act="cal-mode" data-m="month">월간</button>
         <button type="button" class="seg-btn ${mode === 'week' ? 'on' : ''}" data-act="cal-mode" data-m="week">주간</button>
       </div>
 
+      <div class="cal-layout"><!-- v1.2.30: 넓은 화면에서 달력 | 선택 날짜 상세 2단(모바일은 display:contents) -->
       <section class="card cal-card">${mode === 'month' ? this.monthHTML(anchor, sel) : this.weekHTML(anchor, sel)}</section>
 
       <section class="section card selday-card">
@@ -163,6 +164,7 @@ const CalendarView = {
           <button type="button" class="btn dark sm" data-act="cal-t-add">추가</button>
         </div>
       </section>
+      </div><!-- /cal-layout -->
 
       <section class="section card" id="routineWeekCard">
         <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 ${RoutineCfg.active().length}종 · 일~토</span></div>

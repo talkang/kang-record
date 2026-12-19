@@ -1006,4 +1006,211 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .qp-item { font-size: 12.5px; padding: 6px 9px; border-radius: 4px; background: var(--sky-soft); line-height: 1.45; }
 .qp-item.ev { border-left: 3px solid var(--C); }
 
+/* ══════════════════════════════════════════════════════════════════
+   v1.2.30: 태블릿·가로 화면 꽉 찬 레이아웃
+   모바일(≈390px) 레이아웃은 한 줄도 건드리지 않고, 760px 이상(태블릿·폴드 펼침·가로 화면·데스크톱)에서만
+   앱 폭 제한(max-width: 540px)을 풀어 좌우 검은 여백 없이 화면 종이색으로 꽉 채운다.
+   · 760px~: 전체 폭 확장(본문 여백 28px) · 날짜 카드 확대 · 오늘의 체크 가로 타일 · 탭바 배경 100% + 아이콘 820px 가운데
+   · 900px~: 오늘 2단(1.15fr/0.85fr) · 설교/기도/꿈/회의록/더보기 2열
+   · 960px~: 달력 왼쪽 달력 + 오른쪽 선택 날짜 상세 2단 · 월간 칸 확대
+   ══════════════════════════════════════════════════════════════════ */
+/* 모바일: 묶음 상자를 없앤 것과 똑같이(display:contents) 기존 DOM 순서·간격 그대로 */
+.today-cols, .today-col-main, .today-col-side, .cal-layout { display: contents; }
+
+@media (min-width: 760px) {
+  /* 좌우·아래 검은 여백 대신 앱 종이색(var(--paper))이 화면 전체를 채운다 */
+  html, body { background: var(--paper); }
+  .app { max-width: 100%; box-shadow: none; }
+  .topbar { padding-left: 28px; padding-right: 28px; }
+  .brand img { width: 32px; height: 32px; }
+  .brand-name { font-size: 18px; }
+  .top-date { font-size: 13px; }
+  .top-btn { font-size: 13px; padding: 7px 12px; }
+  .view { padding-bottom: calc(var(--tab-h) + 38px); }
+  .page { padding: 20px 28px 28px; gap: 16px; }
+
+  /* 하단 탭 바: 바 배경은 100% 꽉 차게, 탭 아이콘 줄은 max-width 820px 가운데 정렬 */
+  .tabbar { max-width: 100%; padding-left: max(0px, calc((100% - 820px) / 2)); padding-right: max(0px, calc((100% - 820px) / 2)); }
+  .tab-btn { font-size: 11.5px; gap: 3px; }
+  .tab-btn svg { width: 24px; height: 24px; }
+  .fab { right: 28px; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 20px); width: 52px; height: 52px; font-size: 28px; }
+  .modal { max-width: 560px; }
+  .sheet { max-width: 560px; }
+  .min-seg { max-width: 340px; }
+  .section-head h3 { font-size: 16px; }
+
+  /* 오늘: 날짜 카드 — 미니 달력·큰 날짜·디데이를 넉넉히 */
+  .datecard { padding: 14px 6px 12px; }
+  .dc-top { gap: 20px; align-items: center; }
+  .dc-mini { width: 210px; }
+  .dc-mini .dm-month { font-size: 14.5px; }
+  .dc-mini .dm-year { font-size: 10px; }
+  .dc-mini .dm-dow span { font-size: 10px; }
+  .dc-mini .dm-week { height: 23px; }
+  .dc-mini .dm-day { height: 23px; font-size: 11.5px; }
+  .dc-stepper .dc-step { font-size: 22px; min-width: 36px; min-height: 36px; }
+  .dc-num { font-size: 42px; }
+  .dc-ymd { font-size: 16.5px; }
+  .dc-ymd .wx-btn { width: 30px; height: 30px; }
+  .dc-ymd .wx-btn .wx-ico { width: 22px; height: 22px; }
+  .dc-meta { font-size: 12.5px; }
+  .dc-chips { gap: 5px 8px; }
+
+  /* 오늘: 일일 기록·오늘의 체크·토라포션·일정·할 일 — 태블릿 폭에 맞춰 여유롭게 */
+  .today-col-main .today-top { display: flex; flex-direction: column; gap: 16px; }
+  .today-col-main .today-top > .card { padding: 16px 18px; min-width: 0; }
+  .today-col-main .today-top .section-head { padding-bottom: 8px; margin-bottom: 10px; gap: 6px; }
+  .today-col-main .today-top .section-head h3 { font-size: 15.5px; }
+  .today-col-main .daily-card { gap: 14px; }
+  .today-col-main .daily-label { font-size: 12.5px; }
+  .today-col-main .daily-field textarea { font-size: 14px; line-height: 1.7; padding: 9px 11px; }
+  .today-col-main .df-main textarea { min-height: 150px; }
+  .today-col-main .df-grat textarea { min-height: 84px; }
+  .today-col-main .ld-form { grid-template-columns: 96px 1fr auto; gap: 6px; }
+  .today-col-main .ld-type, .today-col-main .ld-amt, .today-col-main .ld-desc, .today-col-main .ld-add { height: 34px; font-size: 12.5px; }
+  .today-col-main .ld-add { padding: 4px 10px; }
+  .today-col-main .ld-lockbtn { padding: 11px 8px; font-size: 12.5px; }
+
+  /* 오늘의 체크: 좁은 74px 열 → 가로 타일 6개가 한 줄로 */
+  .today-col-main .routine-card { padding: 16px 18px; }
+  .today-col-main .routine-card .section-head { width: 100%; margin-left: 0; margin-right: 0; justify-content: flex-start; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; }
+  .today-col-main .routine-card .section-head .spacer { flex: 1; }
+  .today-col-main .routine-card .section-head h3.check-head { font-size: 0; }
+  .today-col-main .routine-card .section-head h3.check-head::after { content: '오늘의 체크'; font-family: var(--title-font); font-size: 15.5px; font-weight: 700; line-height: 1.2; margin-left: 6px; color: var(--ink); }
+  .today-col-main .check-head-ico { width: 18px; height: 18px; }
+  .today-col-main .routine-card .pill { font-size: 11px; padding: 2px 7px; }
+  .today-col-main .routine-list { flex-direction: row; align-items: flex-start; justify-content: space-around; gap: 8px; }
+  .today-col-main .rt-row { flex: 1 1 0; width: auto; }
+  .today-col-main .rt-btn { padding: 4px 0; gap: 4px; }
+  .today-col-main .rt-ic { width: 48px; height: 48px; }
+  .today-col-main .rt-emo { font-size: 24px; }
+  .today-col-main .rt-lb { font-size: 11.5px; }
+  .today-col-main .rt-sleep .rt-lb { font-size: 11.5px; }
+  .today-col-main .rt-time { font-size: 11px; padding: 2px 8px; }
+  .today-col-main .routine-bar { height: 6px; margin-top: 10px; }
+  .today-col-main .wk-toggle { padding: 6px 10px; font-size: 12px; margin-top: 10px; }
+
+  .today-col-side .card { padding: 16px 18px; min-width: 0; }
+  .today-col-side .torah-card .section-head { margin-bottom: 8px; }
+  .today-col-side .tp-title { font-size: 18px; }
+  .today-col-side .tp-sub { font-size: 13px; }
+  .today-col-side .tp-theme { font-size: 13.5px; }
+  .today-col-side .tp-refs { grid-template-columns: 86px 1fr; }
+  .today-col-side .tp-v.ref { font-size: 14.5px; }
+  .today-col-side .today-bottom { display: flex; flex-direction: column; gap: 16px; }
+  .today-col-side .today-bottom > .card { padding: 16px 18px; }
+  .today-col-side .today-bottom .section-head { padding-bottom: 8px; margin-bottom: 8px; gap: 6px; }
+  .today-col-side .today-bottom .section-head h3 { font-size: 15.5px; }
+  .today-col-side .today-bottom .section-head .hint { font-size: 11.5px; }
+  .today-col-side .today-bottom .pill { font-size: 11px; padding: 2px 7px; }
+  .today-col-side .today-bottom .ev-row { padding: 8px 10px; }
+  .today-col-side .today-bottom .ev-time { font-size: 12px; }
+  .today-col-side .today-bottom .ev-row .src-chip { font-size: 9.5px; padding: 1px 5px; }
+  .today-col-side .today-bottom .ev-title { font-size: 13.5px; }
+  .today-col-side .today-bottom .allday-chip { font-size: 12px; padding: 5px 8px; }
+  .today-col-side .today-bottom .task { gap: 6px; padding: 8px 0; }
+  .today-col-side .today-bottom .task-title { font-size: 13.5px; }
+  .today-col-side .today-bottom .task-box { width: 24px; height: 24px; font-size: 13px; }
+  .today-col-side .today-bottom .add-btn { padding: 8px 8px; font-size: 13px; margin-top: 9px; }
+  .today-col-side .today-bottom .addbar { gap: 6px; margin-bottom: 6px; }
+  .today-col-side .today-bottom .addbar select, .today-col-side .today-bottom .addbar input, .today-col-side .today-bottom .addbar .btn { height: 36px; font-size: 13px; }
+  .today-col-side .today-bottom .addbar select { width: 44px; padding: 6px 2px; font-size: 12.5px; }
+  .today-col-side .today-bottom .addbar input { padding: 6px 8px; }
+  .today-col-side .today-bottom .empty.small { font-size: 12.5px; padding: 16px 6px; }
+  .today-col-side .today-bottom .leftover { font-size: 12px; padding: 8px 10px; }
+  .today-col-side .today-bottom .leftover .btn { padding: 4px 8px; font-size: 12px; }
+
+  /* 달력 월간 칸 — 넓은 화면에서 답답하지 않게 */
+  .cal-layout .mcell { min-height: 74px; padding: 5px 5px 6px; }
+  .cal-layout .mcell .dn { font-size: 15px; }
+  .cal-layout .mcell.today .dn { width: 22px; height: 22px; font-size: 13px; }
+  .cal-layout .mcell .lun, .cal-layout .mcell .hn, .cal-layout .mcell .cn { font-size: 9.5px; }
+  .cal-layout .week-list { gap: 5px; }
+  .cal-layout .wrow { padding: 9px 9px; gap: 10px; }
+  .cal-layout .wr-date { width: 40px; }
+  .cal-layout .wr-date b { font-size: 22px; }
+  .cal-layout .wr-ev, .cal-layout .wr-task { font-size: 12.5px; }
+  .cal-layout .wr-meta { font-size: 11px; }
+  .cal-layout .selday-card { padding: 16px 18px; }
+}
+
+@media (min-width: 900px) {
+  /* 오늘: 날짜 카드 아래 2단 — 왼쪽 일일 기록 + 오늘의 체크 / 오른쪽 토라포션 + 오늘 일정 + 할 일 */
+  .today-page { gap: 18px; }
+  .today-sermon-card .ev-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .today-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start; }
+  .today-col-main, .today-col-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  /* 설교노트: 카드 2열 그리드 */
+  .sermon-head-card { padding: 16px 18px; }
+  .sermon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .sermon-list > .empty { grid-column: 1 / -1; }
+  .sermon-search { max-width: 560px; }
+
+  /* 기도: 오늘 기도할 제목 | 기도제목 2단 */
+  .prayer-page { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+  .prayer-page .card { padding: 16px 18px; }
+
+  /* 꿈: 꿈 기록 입력 | 모은 꿈 2단 */
+  .dream-page { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+  .dream-page .card { padding: 16px 18px; }
+  .dream-page .di-title { font-size: 15px; }
+  .dream-page .di-content { font-size: 14px; }
+
+  /* 계획 → 회의록: 회의록 목록 | 편집기 2단 */
+  .meeting-page { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+  .meeting-page .card { padding: 16px 18px; }
+
+  /* 계획 → 만다라트: 넉넉한 최대 읽기 폭으로 가운데 정렬 */
+  .mandal-card { padding: 16px 18px; }
+  .mandal-card > .mmap-wrap { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .mandal-card > .zoom-head, .mandal-card > .zoom-grid, .mandal-card > .ma, .mandal-card > .ma-hint { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .mandal-card .mm-cell { height: 22px; }
+  .mandal-card .zcell { min-height: 78px; }
+  .mandal-card .zc-text { font-size: 13.5px; }
+
+  /* 더보기: 카드를 두 줄(2열)로 펼쳐 넓은 화면을 꽉 채운다 */
+  .more-page { display: block; column-count: 2; column-gap: 20px; }
+  .more-page > .section { break-inside: avoid; -webkit-column-break-inside: avoid; margin: 0 0 16px; }
+}
+
+@media (min-width: 960px) {
+  /* 날짜 카드 미니 달력 조금 더 크게 */
+  .dc-mini { width: 250px; }
+  .dc-mini .dm-month { font-size: 16px; }
+  .dc-mini .dm-year { font-size: 10.5px; }
+  .dc-mini .dm-dow span { font-size: 10.5px; }
+  .dc-mini .dm-week { height: 27px; }
+  .dc-mini .dm-day { height: 27px; font-size: 12.5px; }
+  .dc-num { font-size: 50px; }
+  .dc-ymd { font-size: 18.5px; }
+  .dc-meta { font-size: 13.5px; }
+
+  /* 달력: 왼쪽 월간/주간 달력 · 오른쪽 선택 날짜 상세(일정·설교·꿈·할 일) 2단 */
+  .calendar-page > .seg { width: 300px; }
+  .cal-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 20px; align-items: start; }
+  .cal-layout > .cal-card { padding: 14px 16px 16px; min-width: 0; }
+  .cal-layout > .selday-card { padding: 16px 18px; min-width: 0; }
+  .cal-layout .cal-title { font-size: 20px; }
+  .cal-layout .cal-head { padding: 4px 4px 10px; margin-bottom: 10px; }
+  .cal-layout .month-grid { gap: 4px; }
+  .cal-layout .mg-head { font-size: 13px; padding: 5px 0 6px; }
+  .cal-layout .mcell { min-height: 84px; padding: 6px 6px 7px; gap: 2px; }
+  .cal-layout .mcell .dn { font-size: 16px; }
+  .cal-layout .mcell.today .dn { width: 24px; height: 24px; font-size: 14px; }
+  .cal-layout .mcell .lun, .cal-layout .mcell .hn, .cal-layout .mcell .cn { font-size: 10px; }
+  .cal-layout .mdots .d { width: 6px; height: 6px; }
+  .cal-layout .week-list { gap: 6px; }
+  .cal-layout .wrow { padding: 10px 10px; gap: 10px; }
+  .cal-layout .wr-date { width: 42px; }
+  .cal-layout .wr-date b { font-size: 23px; }
+  .cal-layout .wr-ev, .cal-layout .wr-task { font-size: 13px; }
+  .cal-layout .wr-meta { font-size: 11.5px; }
+  .cal-layout .selday-date { font-size: 17px; }
+  #routineWeekCard { padding: 16px 18px; }
+  #routineWeekCard .wk-cell button { height: 38px; }
+  #routineWeekCard .wk-item { width: 64px; }
+  #routineWeekCard .wk-label { font-size: 10.5px; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
