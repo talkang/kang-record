@@ -350,12 +350,13 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .zoom-title { flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; line-height: 1.3; }
 .zoom-title b { font-family: var(--title-font); font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zoom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.zcell { position: relative; min-height: 60px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); padding: 6px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; overflow: hidden; }
+.zcell { position: relative; min-height: 60px; padding-right: 4px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); padding: 6px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; overflow: hidden; }
 .zcell.center { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); }
 .zcell.core { background: var(--accent); border-color: var(--accent); color: #fff; }
 .zcell.sub { background: color-mix(in srgb, var(--c) 15%, var(--card)); font-weight: 700; }
 .zcell.item.done { background: color-mix(in srgb, var(--c) 16%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, transparent); }
 .zcell.item.done .zc-text { text-decoration: line-through; color: var(--ink-2); }
+.zcell.item.done::after { content: '✓'; position: absolute; top: 4px; right: 5px; font-size: 10px; font-weight: 700; color: var(--accent); opacity: .85; }
 .zcell.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .zc-kind { font-size: 9px; color: var(--ink-3); letter-spacing: .02em; line-height: 1.2; }
 .zc-kind:empty { display: none; }
@@ -365,7 +366,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .zcell.sub .zc-text { font-family: var(--title-font); font-size: 14px; }
 .zcell.empty .zc-text { color: var(--ink-3); }
 .zc-done { display: none; }
-.zcell.item.done .zc-text::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+
 .ma { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .ma-label { font-size: 12.5px; margin-bottom: 8px; overflow-wrap: anywhere; }
 .ma-btns { display: flex; flex-wrap: wrap; gap: 6px; }
