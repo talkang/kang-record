@@ -278,7 +278,7 @@ const MandalView = {
       let cells = '';
       for (let c = 0; c < 9; c++) {
         const info = this.cell(b, c);
-        const cls = ['mm-cell', info.text ? 'filled' : 'empty', info.kind, info.done ? 'done' : '', (sel && b === block && c === sel.cell) ? 'cur' : ''].join(' ');
+        const cls = ['mm-cell', info.text ? 'filled' : 'blank', info.kind, info.done ? 'done' : '', (sel && b === block && c === sel.cell) ? 'cur' : ''].join(' ');
         cells += `<span class="${cls}"></span>`;
       }
       return `<button type="button" class="mm-block ${b === block ? 'sel' : ''}" data-act="md-block" data-b="${b}" style="--c:${this.color(b)}" aria-label="${b === 4 ? '가운데 블록' : '세부 목표 ' + (this.POS.indexOf(b) + 1)} 확대 보기">${cells}</button>`;
