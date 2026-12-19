@@ -168,6 +168,7 @@ const CalendarView = {
       else if (a === 't-toggle') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.toggle(t); }
       else if (a === 't-edit') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.edit(t); }
       else if (a === 't-menu') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.menu(t); }
+      else if (a === 't-del') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.remove(t); }
       else if (a === 'cal-t-add') this.addTask(root);
     });
     RoutineWeek.bindActions(root, (day) => this.selectDate(day));

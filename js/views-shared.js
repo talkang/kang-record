@@ -102,6 +102,11 @@ const TaskUI = {
     });
     UI.toast(`${D.short(to)}로 옮겼습니다`);
   },
+  remove(t) {
+    UI.confirm(`“${esc(t.title)}” 할 일을 지울까요?`, '삭제').then(ok => {
+      if (ok) Store.change(s => { s.tasks = s.tasks.filter(x => x.id !== t.id); });
+    });
+  },
   menu(t) {
     const isDone = t.status === 'done';
     UI.sheet(`${t.title ? esc(t.title) : '할 일'}`, [
@@ -111,7 +116,7 @@ const TaskUI = {
       { label: '→ 내일로 미루기', onClick: () => { TaskUI.forward(t, D.add(t.date || D.today(), 1)); } },
       { label: '✎ 고치기', onClick: () => TaskUI.edit(t) },
       '-',
-      { label: '🗑 지우기', cls: 'danger', onClick: async () => { if (await UI.confirm(`“${esc(t.title)}” 할 일을 지울까요?`, '지우기')) Store.change(s => { s.tasks = s.tasks.filter(x => x.id !== t.id); }); } }
+      { label: '🗑 삭제', cls: 'danger', onClick: async () => { if (await UI.confirm(`“${esc(t.title)}” 할 일을 지울까요?`, '삭제')) Store.change(s => { s.tasks = s.tasks.filter(x => x.id !== t.id); }); } }
     ]);
   },
   edit(t) {
@@ -158,6 +163,7 @@ const TaskUI = {
       <button type="button" class="task-box" data-act="t-toggle" aria-label="완료 표시">${st === 'done' ? '✓' : st === 'doing' ? '•' : st === 'cancelled' ? '✕' : ''}</button>
       <span class="code ${t.pri}">${t.pri}${idx}</span>
       <button type="button" class="task-title" data-act="t-edit"><span>${esc(t.title)}</span>${t.note ? `<small>${esc(t.note.split('\n')[0])}</small>` : ''}</button>
+      <button type="button" class="icon-btn task-del" data-act="t-del" aria-label="할 일 삭제" title="삭제">✕</button>
       <button type="button" class="icon-btn" data-act="t-menu" aria-label="할 일 메뉴">⋯</button>
     </div>`;
   }

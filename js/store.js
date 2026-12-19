@@ -3,6 +3,8 @@
 
 const Store = (() => {
   const KEY = 'kang-record-v1';
+  // v1.2.6까지 첫 설치 때 넣던 기본 샘플 할 일 3개 (v1.2.7부터는 넣지 않음)
+  const OLD_SAMPLE_TASKS = ['주일 예배 주보 원고 마무리', '교역자 회의 자료 정리', '서재 책 정리'];
 
   const blank = () => ({
     version: 1,
@@ -37,13 +39,18 @@ const Store = (() => {
     return { id: uid(), name, center: '', subs: [...Array(8)].map(() => ({ title: '', items: [...Array(8)].map(() => ({ text: '', done: false })) })) };
   }
 
+  // v1.2.7 최초 로드 1회: 예전 기기에 남아 있는 기본 샘플 할 일(정확히 그 제목 3개 중 미완료 · 사용자가 적은 적 없는 항목)만 정리
+  function cleanOldSampleTasks() {
+    if (state.meta && state.meta.sampleTasksCleanedV127) return false;
+    state.tasks = (state.tasks || []).filter(t => !(t && OLD_SAMPLE_TASKS.includes(t.title) && ['todo', 'doing'].includes(t.status) && !t.created));
+    if (!state.meta || typeof state.meta !== 'object') state.meta = {};
+    state.meta.sampleTasksCleanedV127 = true;
+    return true;
+  }
+
   function seed() {
     const t = D.today();
-    state.tasks = [
-      { id: uid(), date: t, pri: 'A', order: 1, title: '주일 예배 주보 원고 마무리', status: 'todo' },
-      { id: uid(), date: t, pri: 'B', order: 1, title: '교역자 회의 자료 정리', status: 'todo' },
-      { id: uid(), date: t, pri: 'C', order: 1, title: '서재 책 정리', status: 'todo' }
-    ];
+    state.tasks = []; // v1.2.7: 기본 샘플 할 일 없음 — 빈 목록으로 시작
     state.prayers = [
       { id: uid(), title: '담임목사님과 교역자들의 건강과 사역', category: '교회', created: t, answered: '', answer: '' },
       { id: uid(), title: '주일 예배에 함께하는 성도들의 마음', category: '교회', created: t, answered: '', answer: '' },
@@ -72,11 +79,14 @@ const Store = (() => {
   }
 
   function load() {
+    let migrated = false;
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) state = merge(blank(), JSON.parse(raw)); else { seed(); save(true); }
+      if (raw) { state = merge(blank(), JSON.parse(raw)); migrated = cleanOldSampleTasks(); }
+      else { seed(); save(true); }
     } catch (e) { console.warn('불러오기 실패', e); }
     if (!BG_THEMES[state.settings.bg]) state.settings.bg = '아이보리';
+    if (migrated) save(true);
   }
 
   function save(immediate) {

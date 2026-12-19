@@ -42,6 +42,7 @@ function ledgerHTML(rec) {
 }
 
 // 오늘의 체크: 아이콘 타일 자체를 누르면 체크/해제, 수면은 아이콘(체크) + 시간 배지(빠른 선택)
+// v1.2.7: 좁은 열(74px)에 맞춰 아이콘 타일 + 아주 작은 라벨을 세로 가운데 정렬
 function routineRowsHTML(k) {
   return ROUTINE_ITEMS.map(it => {
     if (it.key === 'sleep') {
@@ -49,7 +50,6 @@ function routineRowsHTML(k) {
       return `<div class="rt-row rt-sleep ${on ? 'on' : ''}">
         <button type="button" class="rt-btn" data-act="rt-toggle" data-key="sleep" aria-pressed="${on}" aria-label="수면시간 ${on ? '체크 해제' : '체크'}">
           <span class="rt-ic" style="--c:${it.color}"><span class="rt-emo" aria-hidden="true">${it.icon}</span><span class="rt-ok" aria-hidden="true">✓</span></span>
-          <span class="rt-lb">${it.label}</span>
         </button>
         <button type="button" class="rt-time ${on ? 'on' : ''}" data-act="rt-sleep-pick" aria-label="수면시간 고르기">${on ? Routine.fmt(h) + 'h' : '0h'}</button>
       </div>`;
@@ -130,11 +130,11 @@ const TodayView = {
           </div>
         </section>
 
-        <section class="card routine-card">
-          <div class="section-head"><h3>오늘의 체크</h3><span class="spacer"></span><span class="pill ${rDone === 5 ? 'gold' : ''}">${rDone}/5</span></div>
+        <section class="card routine-card" aria-label="오늘의 체크">
+          <div class="section-head"><h3>체크</h3><span class="spacer"></span><span class="pill ${rDone === 5 ? 'gold' : ''}">${rDone}/5</span></div>
           <div class="routine-list">${routineRowsHTML(k)}</div>
           <div class="routine-bar"><i style="width:${rDone / 5 * 100}%"></i></div>
-          <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle">${App.showWeekly ? '주간 접기 ▴' : '주간 보기 ▾'}</button>
+          <button type="button" class="btn sm wk-toggle ${App.showWeekly ? 'dark' : ''}" data-act="weekly-toggle" aria-label="주간 보기">${App.showWeekly ? '주간▴' : '주간▾'}</button>
         </section>
 
         ${App.showWeekly ? `<section class="card weekly-card">
@@ -217,6 +217,7 @@ const TodayView = {
       else if (a === 't-toggle') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.toggle(t); }
       else if (a === 't-edit') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.edit(t); }
       else if (a === 't-menu') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.menu(t); }
+      else if (a === 't-del') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.remove(t); }
       else if (a === 't-add') addTaskFromInput(root, k);
       else if (a === 'bring') TaskUI.bringLeftovers(k);
       else if (a === 'new-event') openEventDialog({ date: k, start: '09:00', end: '10:00' }, true);
