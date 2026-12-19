@@ -26,11 +26,17 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    const old = keys.filter((k) => k !== CACHE);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    // 예전 버전 캐시가 있던 업데이트라면, 열려 있는 화면을 새 자산으로 한 번 새로 불러온다
+    if (old.length) {
+      const list = await self.clients.matchAll({ type: 'window' });
+      list.forEach((c) => { if (typeof c.navigate === 'function') c.navigate(c.url).catch(() => {}); });
+    }
+  })());
 });
 
 self.addEventListener('fetch', (e) => {
@@ -51,9 +57,9 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 정적 파일은 캐시 먼저, 없으면 받아서 저장
+  // 정적 파일은 지금 버전 쿼리와 정확히 같은 캐시 먼저, 없으면 받아서 저장
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
         if (res && res.ok && res.type === 'basic') {
