@@ -354,7 +354,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .zcell.center { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--card)); }
 .zcell.core { background: var(--accent); border-color: var(--accent); color: #fff; }
 .zcell.sub { background: color-mix(in srgb, var(--c) 15%, var(--card)); font-weight: 700; }
-.zcell.item.done { background: color-mix(in srgb, var(--c) 22%, var(--card)); }
+.zcell.item.done { background: color-mix(in srgb, var(--c) 16%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, transparent); }
 .zcell.item.done .zc-text { text-decoration: line-through; color: var(--ink-2); }
 .zcell.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .zc-kind { font-size: 9px; color: var(--ink-3); letter-spacing: .02em; line-height: 1.2; }
@@ -364,8 +364,8 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .zcell.core .zc-text { font-family: var(--title-font); font-size: 14px; font-weight: 700; }
 .zcell.sub .zc-text { font-family: var(--title-font); font-size: 14px; }
 .zcell.empty .zc-text { color: var(--ink-3); }
-.zc-done { position: absolute; top: 3px; right: 3px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 9px; display: grid; place-items: center; font-weight: 700; }
-.zcell.item.done { padding-top: 12px; }
+.zc-done { display: none; }
+.zcell.item.done .zc-text::before { content: '✓ '; color: var(--accent); font-weight: 700; }
 .ma { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .ma-label { font-size: 12.5px; margin-bottom: 8px; overflow-wrap: anywhere; }
 .ma-btns { display: flex; flex-wrap: wrap; gap: 6px; }
