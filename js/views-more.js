@@ -53,6 +53,7 @@ const MoreView = {
     const ws = D.weekStart(today), wTo = D.add(ws, 6);
     const wks = this.stats(ws, wTo);
     const nGoogle = (typeof GOOGLE_CALENDAR_RAW !== 'undefined') ? GOOGLE_CALENDAR_RAW.length : 0;
+    const lk = LedgerLock.isUnlocked();
 
     root.innerHTML = `<div class="page">
       <section class="section card">
@@ -90,11 +91,11 @@ const MoreView = {
             <b>${ms.gratDays}/${monthDays}일</b><small>${monthDays ? Math.round(ms.gratDays / monthDays * 100) : 0}%</small></div>
         </div>
         <div class="daily-stat-label">이 달 수입·지출</div>
-        <div class="stat-grid">
+        ${lk ? `<div class="stat-grid">
           <div class="stat"><b class="amt">${wonFmt(ms.income)}원</b><span>이 달 수입</span><small>${ms.inN}건</small></div>
           <div class="stat"><b class="amt">${wonFmt(ms.expense)}원</b><span>이 달 지출</span><small>${ms.outN}건 · 차액 ${ms.income - ms.expense >= 0 ? '+' : '−'}${wonFmt(Math.abs(ms.income - ms.expense))}원</small></div>
-        </div>` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
-        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.map(x => `${x.it.label} ${x.n}/7`).join(' · ')}<br>이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: 수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)</div>
+        </div>` : `<button type="button" class="stat-locked" data-act="lock-unlock">🔒 잠금 상태 — 오늘 화면 또는 여기를 눌러 잠금 해제</button>`}` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
+        <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.map(x => `${x.it.label} ${x.n}/7`).join(' · ')}<br>이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일<br>이번 주 수입·지출: ${lk ? `수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)` : '🔒 잠금 상태'}</div>
       </section>
 
       <section class="section card">
@@ -117,6 +118,15 @@ const MoreView = {
           <button type="button" class="btn" data-act="export-ics">📤 .ics 일정 내보내기</button>
         </div>
         <p class="small muted" style="line-height:1.7;margin:10px 0 0">JSON에는 할 일·일정·기도(응답 날짜·응답 기록 포함)·회의록·만다라트·꿈 기록·매일 체크·일일 기록(오늘 기록·감사·수입·지출)이 모두 담깁니다. <b>.ics</b>는 구글 캘린더에서 내보낸 일정 파일을 가져오거나, 내가 적은 일정을 다른 캘린더 앱으로 내보냅니다.</p>
+      </section>
+
+      <section class="section card">
+        <div class="section-head"><h3>가계부 잠금</h3><span class="hint">수입·지출 비밀번호</span></div>
+        <div class="small muted" style="line-height:1.7">수입·지출 금액과 내역은 앱을 열 때마다 잠겨 있습니다. 비밀번호(4자리 숫자 또는 문자열)를 입력해야 보고 적을 수 있습니다.<br>지금 상태: <b>${lk ? '잠금 해제됨' : (LedgerLock.hasPin() ? '잠김' : '비밀번호 미설정 · 잠김')}</b>${LedgerLock.hint() ? ` · 힌트: ${esc(LedgerLock.hint())}` : ''}</div>
+        <div class="btn-grid" style="margin-top:10px">
+          <button type="button" class="btn" data-act="lock-setup">${LedgerLock.hasPin() ? '🔑 가계부 잠금 비밀번호 변경' : '🔐 가계부 잠금 비밀번호 설정'}</button>
+          <button type="button" class="btn" data-act="lock-toggle">${lk ? '🔒 가계부 잠그기' : '🔓 가계부 잠금 풀기'}</button>
+        </div>
       </section>
 
       <section class="section card">
@@ -151,6 +161,12 @@ const MoreView = {
       else if (a === 'import-json') this.importJSON();
       else if (a === 'import-ics') this.importICS();
       else if (a === 'export-ics') this.exportICS();
+      else if (a === 'lock-unlock') LedgerLock.openUnlock();
+      else if (a === 'lock-setup') LedgerLock.openChange();
+      else if (a === 'lock-toggle') {
+        if (LedgerLock.isUnlocked()) { LedgerLock.lock(); App.refresh(); UI.toast('가계부를 잠갔습니다'); }
+        else LedgerLock.openUnlock();
+      }
     });
 
     const church = $('#setChurch', root);

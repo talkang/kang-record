@@ -117,7 +117,8 @@ const TodayView = {
           </div>
           <div class="daily-sep" role="separator"></div>
           <div class="daily-field df-ledger">
-            <label class="daily-label fin" for="ldDesc">수입·지출</label>
+            <label class="daily-label fin">수입·지출</label>
+            ${LedgerLock.isUnlocked() ? `<div class="ld-bar"><span class="ld-state">🔓 잠금 해제됨</span><span class="spacer"></span><button type="button" class="btn sm ld-lock" data-act="ld-lock">🔒 잠그기</button></div>
             <div class="ld-form">
               <select id="ldType" class="ld-type" aria-label="수입·지출 구분">
                 ${LEDGER_TYPES.map(t => `<option value="${t.v}" ${this.ledgerType === t.v ? 'selected' : ''}>${t.label}</option>`).join('')}
@@ -126,7 +127,8 @@ const TodayView = {
               <input type="text" id="ldDesc" class="ld-desc" placeholder="내역 (예: 점심)" autocomplete="off" enterkeyhint="done" aria-label="내역">
               <button type="button" class="btn dark sm ld-add" data-act="ld-add">＋ 추가</button>
             </div>
-            ${ledgerHTML(rec)}
+            ${ledgerHTML(rec)}` : `<button type="button" class="ld-lockbtn" data-act="ld-unlock">🔒 가계부 잠금 · 비밀번호 입력 후 보기</button>
+            <div class="ld-locknote">${LedgerLock.hasPin() ? '금액과 내역은 잠겨 있습니다.' : '아직 비밀번호가 없습니다 · 누르면 새 비밀번호를 정합니다.'}</div>`}
           </div>
         </section>
 
@@ -212,6 +214,8 @@ const TodayView = {
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
       else if (a === 'rt-toggle') Routine.toggle(k, el.dataset.key);
       else if (a === 'rt-sleep-pick') this.openSleepPicker(k);
+      else if (a === 'ld-unlock') LedgerLock.openUnlock();
+      else if (a === 'ld-lock') { LedgerLock.lock(); App.refresh(); UI.toast('가계부를 잠갔습니다'); }
       else if (a === 'ld-add') this.addLedger(root, k);
       else if (a === 'ld-del') this.removeLedger(k, el.dataset.id);
       else if (a === 't-toggle') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.toggle(t); }
@@ -243,6 +247,7 @@ const TodayView = {
 
   // 수입·지출 한 건 추가 (구분·금액(선택)·내역) — 금액 없이 내역만으로도 등록 가능
   addLedger(root, k) {
+    if (!LedgerLock.isUnlocked()) { UI.toast('가계부 잠금을 먼저 풀어 주세요'); return; }
     const typeEl = $('#ldType', root), amtEl = $('#ldAmt', root), descEl = $('#ldDesc', root);
     if (!amtEl || !descEl) return;
     const rawAmt = String(amtEl.value).replace(/[^0-9.]/g, '');
@@ -256,6 +261,7 @@ const TodayView = {
   },
 
   removeLedger(k, id) {
+    if (!LedgerLock.isUnlocked()) { UI.toast('가계부 잠금을 먼저 풀어 주세요'); return; }
     Store.change(() => { const rec = Store.record(k); rec.ledger = rec.ledger.filter(l => l.id !== id); });
   }
 };

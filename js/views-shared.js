@@ -1,6 +1,125 @@
 // 레마 노트 (모바일) - 여러 화면이 함께 쓰는 조각 (매일 체크·주간 보기·할 일·일정)
 'use strict';
 
+// ── 가계부 잠금 (수입·지출 비밀번호) ──
+// 잠금 해제 상태는 이 세션 메모리에만 둔다 — 새로고침하거나 앱을 다시 열면 다시 잠긴다.
+// 비밀번호는 Store.s.settings.ledgerPinHash 에 해시(SHA-256, salt 포함)로만 저장하고 JSON 백업에도 함께 담긴다.
+const LedgerLock = (() => {
+  let unlocked = false;
+  const storedHash = () => (Store.s.settings && Store.s.settings.ledgerPinHash) || '';
+  const hasPin = () => !!storedHash();
+  const isUnlocked = () => unlocked && hasPin();
+  const hint = () => (Store.s.settings && Store.s.settings.ledgerPinHint) || '';
+
+  function newSalt() {
+    try {
+      const b = new Uint8Array(8); crypto.getRandomValues(b);
+      return [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    } catch (e) { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+  }
+  async function digest(algo, data) {
+    if (algo === 'sha256') {
+      if (typeof crypto !== 'undefined' && crypto.subtle && crypto.subtle.digest) {
+        try {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+          return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) { /* 아래 대체 해시로 */ }
+      }
+      return null;
+    }
+    // crypto.subtle 을 못 쓰는 환경(예: file://)을 위한 대체 해시
+    let a = 0x811c9dc5, b = 0x01000193;
+    for (let r = 0; r < 64; r++) for (let i = 0; i < data.length; i++) { a = Math.imul(a ^ data.charCodeAt(i), 16777619) >>> 0; b = Math.imul(b + a + i, 2654435761) >>> 0; }
+    return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
+  }
+  async function makeHash(pin, salt) {
+    const hex = await digest('sha256', salt + ':' + pin);
+    if (hex) return 'sha256$' + salt + '$' + hex;
+    return 'fnv$' + salt + '$' + (await digest('fnv', salt + ':' + pin));
+  }
+  async function verify(pin) {
+    const stored = storedHash(); if (!stored) return false;
+    const parts = stored.split('$'); const algo = parts[0] || 'fnv', salt = parts[1] || '';
+    const got = await digest(algo, salt + ':' + pin);
+    return !!got && (algo + '$' + salt + '$' + got) === stored;
+  }
+  async function setPin(pin, h) {
+    const salt = newSalt();
+    const hash = await makeHash(pin, salt);
+    Store.change(s => { s.settings.ledgerPinHash = hash; s.settings.ledgerPinHint = (h || '').trim(); });
+  }
+
+  // 비밀번호가 아직 없으면 설정, 있으면 비밀번호 확인
+  function openUnlock() {
+    if (!hasPin()) return openSetup();
+    const m = UI.modal({
+      title: '가계부 잠금 해제',
+      body: `<label class="f" for="lockPin">비밀번호</label>
+        <input type="password" id="lockPin" autocomplete="off" placeholder="비밀번호 입력" enterkeyhint="done">
+        ${hint() ? `<p class="small muted" style="margin-top:8px">힌트: ${esc(hint())}</p>` : '<p class="small muted" style="margin-top:8px">앱을 새로 열면 다시 잠깁니다.</p>'}`,
+      actions: [
+        { label: '취소' },
+        { label: '잠금 해제', cls: 'dark', onClick: async (el) => {
+            const pin = (el.querySelector('#lockPin') || {}).value || '';
+            if (!pin) { UI.toast('비밀번호를 입력해 주세요'); return false; }
+            if (!(await verify(pin))) { UI.toast('비밀번호가 맞지 않습니다'); return false; }
+            unlocked = true; UI.toast('가계부 잠금을 풀었습니다'); App.refresh();
+        } }
+      ]
+    });
+    const inp = m.el.querySelector('#lockPin');
+    inp && inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const b = m.el.querySelector('.actions .btn.dark'); b && b.click(); } });
+  }
+
+  // 새 비밀번호 설정 (4자리 숫자 또는 문자열 + 확인 + 선택 힌트)
+  function openSetup({ changing = false } = {}) {
+    UI.modal({
+      title: changing ? '가계부 잠금 비밀번호 변경' : '가계부 잠금 비밀번호 설정',
+      body: `<label class="f" for="lockPin1">새 비밀번호</label>
+        <input type="password" id="lockPin1" autocomplete="new-password" placeholder="4자리 숫자 또는 문자열">
+        <label class="f" for="lockPin2">비밀번호 확인</label>
+        <input type="password" id="lockPin2" autocomplete="new-password" placeholder="한 번 더 입력">
+        <label class="f" for="lockPinHint">힌트 <span class="muted">(선택)</span></label>
+        <input type="text" id="lockPinHint" value="${esc(hint())}" placeholder="예: 생일 네 자리" autocomplete="off">
+        <p class="small muted" style="margin-top:8px;line-height:1.6">비밀번호는 SHA-256 해시로만 이 기기에 저장되고 어디로도 보내지 않습니다. 앱을 새로 열면 다시 잠깁니다.</p>`,
+      actions: [
+        { label: '취소' },
+        { label: '설정', cls: 'dark', onClick: async (el) => {
+            const p1 = (el.querySelector('#lockPin1') || {}).value || '';
+            const p2 = (el.querySelector('#lockPin2') || {}).value || '';
+            const h = (el.querySelector('#lockPinHint') || {}).value || '';
+            if (p1.length < 4) { UI.toast('비밀번호는 4자 이상으로 정해 주세요'); return false; }
+            if (p1 !== p2) { UI.toast('비밀번호 확인이 서로 다릅니다'); return false; }
+            await setPin(p1, h);
+            unlocked = true; UI.toast(changing ? '가계부 잠금 비밀번호를 바꿨습니다' : '가계부 잠금 비밀번호를 설정했습니다'); App.refresh();
+        } }
+      ]
+    });
+  }
+
+  // 비밀번호 변경: 잠겨 있으면 현재 비밀번호를 먼저 확인한다
+  function openChange() {
+    if (!hasPin()) return openSetup();
+    if (isUnlocked()) return openSetup({ changing: true });
+    const m = UI.modal({
+      title: '현재 비밀번호 확인',
+      body: `<label class="f" for="lockPin">현재 비밀번호</label><input type="password" id="lockPin" autocomplete="off" placeholder="현재 비밀번호" enterkeyhint="done">`,
+      actions: [
+        { label: '취소' },
+        { label: '확인', cls: 'dark', onClick: async (el) => {
+            const pin = (el.querySelector('#lockPin') || {}).value || '';
+            if (!(await verify(pin))) { UI.toast('비밀번호가 맞지 않습니다'); return false; }
+            openSetup({ changing: true });
+        } }
+      ]
+    });
+    const inp = m.el.querySelector('#lockPin');
+    inp && inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const b = m.el.querySelector('.actions .btn.dark'); b && b.click(); } });
+  }
+
+  return { hasPin, isUnlocked, hint, verify, openUnlock, openSetup, openChange, lock() { unlocked = false; }, unlock() { unlocked = true; } };
+})();
+
 // ── 매일 체크 (5종: 움직이기·성경·기도·영양제·수면시간) ──
 const Routine = {
   items: ROUTINE_ITEMS,

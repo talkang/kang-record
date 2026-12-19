@@ -238,6 +238,15 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .ld-del { flex: none; border: 0; background: transparent; color: var(--ink-3); font-size: 10px; line-height: 1; padding: 3px 3px; border-radius: 6px; }
 .ld-del:active { background: color-mix(in srgb, var(--A) 15%, transparent); color: var(--A); }
 .ld-empty { font-size: 10.5px; color: var(--ink-3); padding: 4px 0 0; }
+/* 가계부 잠금 (수입·지출 비밀번호) */
+.ld-lockbtn { width: 100%; display: block; border: 1px dashed var(--line); background: var(--card); color: var(--ink-2); border-radius: 10px; padding: 9px 6px; font-size: 11.5px; font-weight: 700; line-height: 1.45; text-align: center; }
+.ld-lockbtn:active { background: var(--accent-soft); }
+.ld-locknote { font-size: 10px; color: var(--ink-3); margin-top: 5px; line-height: 1.45; }
+.ld-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.ld-state { font-size: 10.5px; font-weight: 700; color: var(--accent); }
+.ld-lock { padding: 3px 7px; font-size: 11px; border-radius: 8px; }
+.stat-locked { width: 100%; border: 1px dashed var(--line); background: var(--card); color: var(--ink-2); border-radius: 12px; padding: 12px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center; }
+.stat-locked:active { background: var(--accent-soft); }
 
 /* 오늘의 체크: 74px 좁은 열 — 아이콘 타일(36px) + 아주 작은 라벨 세로 가운데 정렬 */
 .routine-card, .today-top > .routine-card { padding: 9px 4px 9px 5px; }
