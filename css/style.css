@@ -222,12 +222,13 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dm-day.out { opacity: .34; font-weight: 400; }
 .dm-day.today { position: relative; }
 .dm-day.today::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 3.5px; height: 3.5px; border-radius: 50%; background: var(--btn-soft-accent); transform: translateX(-50%); } /* v1.2.24: 오늘 점도 버튼색 연동 */
-/* v1.2.15: 미니 달력 오늘/선택 날짜 — 어두운 원 채우기를 빼고 형광 노랑 동그라미로 표시(안쪽 글씨는 var(--ink), 종이색 위에서도 또렷하게 금색 테두리 보강) */
-.dm-day.sel { background: transparent; color: var(--ink); font-weight: 800; opacity: 1; border: 2px solid #f4e842; box-shadow: 0 0 0 1.5px #c9a000; }
+/* v1.2.15: 미니 달력 오늘/선택 날짜 — 어두운 원 채우기를 빼고 동그라미로 표시
+   v1.2.25: 고정 형광 노랑(#f4e842 동그라미 + #c9a000 그림자) 대신 고른 버튼색(--btn-soft-accent)으로 연동
+   — 네이비 #011337 · 딥 그린 #004D33 · 트래블러스 레드 #7E1924 · 에스프레소 브라운 #5A3E36, 다크 테마 #f4e842 */
+.dm-day.sel { background: transparent; color: var(--btn-soft-accent); font-weight: 700; opacity: 1; border: 2px solid var(--btn-soft-accent); }
 .dm-day.sel.today::after { display: none; }
 .dm-day:active { background: var(--sky-soft); }
-.dm-day.sel:active { background: color-mix(in srgb, #f4e842 24%, transparent); }
-:root[data-dark="1"] .dm-day.sel { box-shadow: 0 0 0 1.5px color-mix(in srgb, #f4e842 45%, transparent); }
+.dm-day.sel:active { background: color-mix(in srgb, var(--btn-soft-accent) 16%, transparent); }
 
 /* 날씨 이모지 버튼 & 팝오버 (v1.2.12 · v1.2.13: 요일 바로 옆 인라인) */
 .wx-btn { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--paper) 78%, transparent); line-height: 1; }
