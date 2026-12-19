@@ -625,6 +625,14 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .sheet hr { border: 0; border-top: 1px solid var(--line); margin: 4px 8px; }
 
 .toast { position: fixed; left: 50%; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 78px); transform: translate(-50%, 10px); z-index: 200; background: #2b2620; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; max-width: 88vw; text-align: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+
+/* ── 처음 화면 (스플래시: 역상 십자가 아이콘 · 레마 노트 · RHEMA NOTE) ── */
+.splash { position: fixed; inset: 0; z-index: 95; background: var(--paper); display: grid; place-items: center; transition: opacity .45s ease; }
+.splash-inner { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+.splash-icon { width: 76px; height: 76px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .16); }
+.splash-title { font-family: var(--title-font); font-weight: 700; font-size: 22px; letter-spacing: .2em; padding-left: .2em; color: var(--ink); margin-top: 18px; }
+.splash-sub { font-size: 10.5px; font-weight: 700; letter-spacing: .42em; padding-left: .42em; color: var(--accent); margin-top: 8px; }
+.splash.off { opacity: 0; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 :root[data-dark="1"] .toast { background: #e4ebe5; color: #171c18; }
 

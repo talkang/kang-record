@@ -149,4 +149,14 @@ const QuickInput = {
       navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('서비스 워커 등록 실패', err));
     });
   }
+
+  // 처음 화면(스플래시): 최소 1.6초 머문 뒤 부드럽게 걷는다 · 화면을 한 번 누르면 바로 닫힌다
+  {
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+    const fontsReady = (document.fonts && document.fonts.ready) || Promise.resolve();
+    const sp = $('#splash');
+    const hideSplash = () => { if (sp && !sp.classList.contains('off')) sp.classList.add('off'); };
+    Promise.all([Promise.race([fontsReady, wait(1600)]), wait(1600)]).then(hideSplash);
+    if (sp) sp.addEventListener('click', hideSplash);
+  }
 })();
