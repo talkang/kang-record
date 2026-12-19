@@ -116,7 +116,7 @@ img { max-width: 100%; }
 
 .chip-row { display: flex; gap: 6px; margin: 4px 0 10px; flex-wrap: wrap; }
 .chip { border: 0; background: var(--paper); border-radius: 4px; padding: 6px 12px; font-size: 12.5px; white-space: nowrap; }
-.chip.on { background: var(--accent); color: #fff; font-weight: 700; } /* v1.2.13: 버튼·칩 테두리 선 없이 배경 톤으로 구분 */
+.chip.on { background: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); font-weight: 700; } /* v1.2.13: 버튼·칩 테두리 선 없이 배경 톤으로 구분 · v1.2.19: 선택 칩을 주요 버튼 색(--btn-soft-accent)으로 통일 */
 
 /* ── 입력 ── */
 /* v1.2.13: 앱 전체 입력 칸 — 사각 테두리 선 없이 종이 톤 배경으로 통일, 포커스 시 은은한 강조 배경만 */
@@ -127,17 +127,18 @@ input:focus, select:focus, textarea:focus { border: 0; background: var(--accent-
 textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .f { display: block; font-size: 12px; color: var(--ink-2); margin: 10px 0 4px; font-weight: 700; }
 .checkrow { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 13.5px; }
-.checkrow input { width: 18px; height: 18px; accent-color: var(--accent); }
+.checkrow input { width: 18px; height: 18px; accent-color: var(--btn-soft-accent); } /* v1.2.19: 체크박스 선택 색을 주요 버튼 색으로 통일 */
 
 /* ── 하단 6탭 ── */
 /* v1.2.11: 탭바는 하단 내비게이션 바(safe-area-inset-bottom) 위에만 놓는다. 예전엔 탭바가 화면 맨 아래까지
    종이색으로 닿아(안쪽 padding-bottom 포함) 시스템 내비게이션 바/작업 표시줄이 종이색을 비춰 황토색으로 보였다.
    이제 탭바 아래 띠는 html/body의 검정(#000)이 그대로 보인다. */
 .tabbar { position: fixed; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); z-index: 40; width: 100%; max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: var(--tab-h); background: color-mix(in srgb, var(--paper) 94%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
-.tab-btn { border: 0; background: transparent; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; color: var(--ink-3); padding: 5px 0 3px; font-weight: 700; }
-.tab-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.tab-btn.on { color: var(--accent); }
-.tab-btn.on svg { stroke-width: 2.05; }
+/* v1.2.19: 하단 탭 아이콘·글씨 — 비활성 탭도 모두 진한 색(var(--ink))으로 통일하고, 선택된 탭(.on)은 주요 버튼 색(#011337 / 다크 #f4e842) + 굵은 글씨 + 굵은 선으로 구분 */
+.tab-btn { border: 0; background: transparent; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; color: var(--ink); padding: 5px 0 3px; font-weight: 500; }
+.tab-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tab-btn.on { color: var(--btn-soft-accent); font-weight: 700; }
+.tab-btn.on svg { stroke-width: 2.1; }
 .tab-btn:active { background: var(--accent-soft); }
 
 .fab { position: fixed; z-index: 45; right: max(16px, calc(50% - 270px + 16px)); bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px); width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); font-size: 25px; line-height: 1; font-weight: 400; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); padding-bottom: 2px; } /* v1.2.13: 54→46px 아담하게, ＋ 기호도 비례 축소 · v1.2.17: 주요 액션 버튼 색 통일(라이트 스틸 블루 · 다크 형광 노랑) */
@@ -362,7 +363,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .rt-row.on .rt-lb { color: var(--accent); }
 .rt-sleep .rt-lb { font-size: 9.5px; }
 .rt-time { flex: none; border: 0; background: color-mix(in srgb, var(--paper) 78%, transparent); color: var(--ink-3); border-radius: 4px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rt-time.on { background: var(--accent); border: 0; color: #fff; }
+.rt-time.on { background: var(--btn-soft-accent); border: 0; color: var(--btn-soft-accent-ink); } /* v1.2.19: 수면 체크 배지 — 주요 버튼 색 통일 */
 .routine-bar { height: 5px; border-radius: 4px; background: var(--accent-soft); overflow: hidden; margin-top: 6px; }
 .routine-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .2s; }
 .wk-toggle { width: 100%; margin-top: 6px; padding: 3px 1px; font-size: 10px; border-radius: 4px; white-space: nowrap; }
@@ -374,7 +375,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .rc-row { display: flex; align-items: center; gap: 6px; padding: 6px 2px; border-bottom: 1px dashed var(--line); }
 .rc-row:last-child { border-bottom: 0; }
 .rc-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.rc-toggle input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.rc-toggle input { width: 18px; height: 18px; accent-color: var(--btn-soft-accent); flex: none; } /* v1.2.19: 체크박스 선택 색을 주요 버튼 색으로 통일 */
 .rc-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; font-size: 15px; flex: none; background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent); box-shadow: none; }
 /* v1.2.13: 일일 체크 항목 관리 — 이모지 칩·입력창·행 구분선의 테두리 라인 삭제 */
 #routineCfgCard .rc-row { border-bottom: 0; }
@@ -417,7 +418,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .sp-quick-lb { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
 .sp-chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .sp-chip { padding: 9px 0; border-radius: 4px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sp-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sp-chip.on { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 선택 칩 — 주요 버튼 색 통일 */
 .sp-chip:active { background: var(--accent-soft); }
 .sp-note { margin: 9px 0 0; line-height: 1.55; }
 
@@ -440,13 +441,13 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .wk-day.today button { background: var(--accent-soft); border: 0; border-radius: 4px; }
 .wk-cell { text-align: center; }
 .wk-cell button { width: 100%; height: 34px; border-radius: 4px; border: 1px solid var(--line); background: transparent; font-size: 13px; font-weight: 700; }
-.wk-cell.on button { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wk-cell.on button { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 주간 루틴 체크표 완료 칸 — 주요 버튼 색(#011337 / 다크 #f4e842) 통일 */
 .wk-cell.off button { color: var(--ink-3); }
 .wk-cell.on.sleep button { font-size: 10px; }
 .wk-sum { width: 34px; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
 .wk-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 10.5px; color: var(--ink-3); align-items: center; }
 .wk-legend .lg { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 3px; border: 1px solid var(--line); font-style: normal; font-size: 10px; margin-right: 3px; }
-.wk-legend .lg.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wk-legend .lg.on { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 범례 ✓ 했어요 박스 — 완료 칸과 같은 주요 버튼 색 통일 */
 
 /* ── 오늘: 오늘 일정 | 할 일 (2열) ── */
 .today-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
@@ -510,7 +511,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .task { display: flex; align-items: center; gap: 8px; padding: 7px 1px; border-bottom: 0; }
 .task:last-child { border-bottom: 0; } /* v1.2.13: 할 일 목록 항목 구분선 삭제 */
 .task-box { width: 26px; height: 26px; border-radius: 4px; border: 1.8px solid var(--line); background: transparent; flex: none; font-size: 14px; font-weight: 700; color: var(--accent); display: grid; place-items: center; }
-.task.done .task-box { background: var(--accent); border-color: var(--accent); color: #fff; }
+.task.done .task-box { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 완료 체크박스 — 주요 버튼 색 통일 */
 .task.doing .task-box { border-color: var(--accent); }
 .code { font-size: 10.5px; font-weight: 800; border-radius: 3px; padding: 2px 5px; color: #fff; flex: none; line-height: 1.2; }
 .code.A { background: var(--A); }
@@ -617,7 +618,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .prayer-page .pitem { display: flex; align-items: flex-start; gap: 7px; padding: 9px 2px; border-bottom: 0; }
 .prayer-page .pitem + .pitem { margin-top: 2px; }
 .pcheck { width: 26px; height: 26px; border-radius: 4px; border: 1.8px solid var(--line); background: transparent; color: #fff; font-size: 14px; font-weight: 800; flex: none; display: grid; place-items: center; margin-top: 1px; }
-.pcheck.on { background: var(--accent); border-color: var(--accent); }
+.pcheck.on { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 기도 응답 체크박스 — 주요 버튼 색 통일 */
 .pdate { flex: none; font-size: 11.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 4px 6px; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 40px; text-align: center; margin-top: 1px; }
 .pbody { flex: 1; min-width: 0; }
 .ptitle { font-size: 13.5px; font-weight: 700; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -663,7 +664,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dec-card.done { opacity: .68; background: transparent; }
 .dec-top { display: flex; align-items: center; gap: 7px; }
 .dec-check { width: 24px; height: 24px; border-radius: 4px; border: 1.8px solid var(--line); background: transparent; flex: none; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 13px; }
-.dec-check.on { background: var(--accent); border-color: var(--accent); }
+.dec-check.on { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 회의 결정 체크박스 — 주요 버튼 색 통일 */
 .dec-text { flex: 1; min-width: 0; border: 0; background: transparent; padding: 4px 2px; font-size: 13.5px; border-radius: 4px; }
 .dec-text:focus { box-shadow: none; border-bottom: 1px solid var(--accent); }
 .dec-card.done .dec-text { text-decoration: line-through; }
