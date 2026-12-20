@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.32';
+const APP_VERSION = '1.2.33';
 
 const App = {
   tab: 'today',
@@ -220,6 +220,10 @@ const QuickInput = {
   App.renderTabbar();
   App.refresh(true);
   Store.onChange(() => App.refresh());
+  // v1.2.33: 기기에 저장한 내 성경 TXT(IndexedDB)가 있으면 불러와 토라포션 본문에 적용하고 화면을 다시 그린다
+  if (typeof TorahBible !== 'undefined') {
+    TorahBible.init().then((ok) => { if (ok) App.refresh(); }).catch(() => { });
+  }
 
   // v1.2.18: 구글 드라이브 자동 동기화 — 더보기 상태 표시를 갱신하고, 앱을 켜면 바로 한 번 맞춰 본다
   if (typeof Sync !== 'undefined') {

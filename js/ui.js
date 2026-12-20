@@ -113,5 +113,20 @@ const UI = (() => {
       document.body.appendChild(i); i.click();
     });
   }
-  return { toast, delegate, modal, confirm, prompt, sheet, form, readForm, download, pickFile };
+  // v1.2.33: 파일을 바이트 그대로 읽기 (성경 TXT 인코딩 자동 판별: UTF-8 → EUC-KR/CP949) — { name, buffer } 반환
+  function pickFileBuffer(accept) {
+    return new Promise(res => {
+      const i = document.createElement('input'); i.type = 'file'; i.accept = accept || '.txt,text/plain';
+      i.style.position = 'fixed'; i.style.left = '-9999px';
+      i.onchange = () => {
+        const f = i.files[0]; if (!f) { res(null); i.remove(); return; }
+        const r = new FileReader();
+        r.onload = () => { res({ name: f.name, buffer: r.result }); i.remove(); };
+        r.onerror = () => { res(null); i.remove(); };
+        r.readAsArrayBuffer(f);
+      };
+      document.body.appendChild(i); i.click();
+    });
+  }
+  return { toast, delegate, modal, confirm, prompt, sheet, form, readForm, download, pickFile, pickFileBuffer };
 })();

@@ -3,6 +3,8 @@
 // 54개 포션을 52주에 맞추기 위해 바야켈+페쿠데이(22+23), 타즈리아+메초라(27+28) 두 쌍을
 // 각각 한 주(합본)로 묶어 1~52주차 주기로 순환합니다.
 // 절 범위는 모두 표준새번역(한글 성경) 장·절 번호입니다.
+// v1.2.33: 더보기 → 📖 토라포션 성경 본문에서 불러온 '내 성경 TXT'(TorahBible)가 있으면
+// 본문 읽기 창에서 기본 내장 본문보다 우선 표시하고, 파일에 없는 절만 기본 본문으로 채웁니다.
 'use strict';
 
 const Torah = (() => {
@@ -122,6 +124,21 @@ const Torah = (() => {
     };
   }
 
+  // v1.2.33: 사용자 지정 성경 TXT (더보기 → 📖 토라포션 성경 본문에서 불러온 본문)
+  function customInfo() { return (typeof TorahBible !== 'undefined' && TorahBible.active()) ? TorahBible.info() : null; }
+  function defaultTrans() { return data.translation || '표준새번역'; }
+  function transLabel() {
+    const ci = customInfo();
+    return ci ? ('내 성경 · ' + (ci.name || ci.fileName)) : defaultTrans();
+  }
+  function verseText(key) {
+    if (typeof TorahBible !== 'undefined') {
+      const t = TorahBible.verse(key);
+      if (t != null) return t;
+    }
+    return VERSES[key];
+  }
+
   // 한 범위의 구절을 [{bid,c,v,t}] 로
   function versesForRef(r) {
     const out = [];
@@ -130,7 +147,7 @@ const Torah = (() => {
       const last = maxVerse[r.bid + '|' + c] || 0;
       const b = c === r.c2 ? r.v2 : last;
       for (let v = a; v <= b; v++) {
-        const t = VERSES[r.bid + '|' + c + '|' + v];
+        const t = verseText(r.bid + '|' + c + '|' + v);
         if (t != null) out.push({ bid: r.bid, c, v, t });
       }
     }
@@ -235,14 +252,16 @@ const Torah = (() => {
     </div>` : '';
 
     const merged = ps.length > 1 ? `<div class="tp-merged-note">이번 주는 합본 주간입니다 — 두 포션의 토라·하프타라·브리뜨 하다샤 본문을 모두 펼칩니다.</div>` : '';
+    const ci = customInfo(); // v1.2.33: 내 성경 TXT 적용 중이면 안내
+    const srcNote = ci ? `<div class="tp-src-note">내 성경 TXT <b>${esc(ci.name)}</b> (${esc(ci.fileName)}) · ${ci.count.toLocaleString('ko-KR')}/${ci.total.toLocaleString('ko-KR')}절 적용 중 — 파일에 없는 절은 기본 본문(${esc(defaultTrans())})으로 보여 줍니다.</div>` : '';
 
     UI.modal({
       title: `토라포션 · ${esc(weekTitle(w))}`,
       wide: true,
       body: `<div class="tp-modal">
-        <div class="tp-modal-head">${w.week}주차 · 포션 ${esc(w.p.join('·'))} · ${info.isSat ? '오늘' : '이번 주 안식일'} ${dateLabel(w.d)} · 표준새번역</div>
-        ${merged}${parts}${fest}
-        <p class="tp-d-note">절 범위는 표준새번역(한글 성경) 기준입니다. 신약 연결은 대표적인 것을 골랐으며 자료에 따라 다를 수 있습니다.</p>
+        <div class="tp-modal-head">${w.week}주차 · 포션 ${esc(w.p.join('·'))} · ${info.isSat ? '오늘' : '이번 주 안식일'} ${dateLabel(w.d)} · ${esc(transLabel())}</div>
+        ${srcNote}${merged}${parts}${fest}
+        <p class="tp-d-note">절 범위는 ${esc(defaultTrans())}(한글 성경) 기준입니다. 신약 연결은 대표적인 것을 골랐으며 자료에 따라 다를 수 있습니다.${ci ? ` 본문은 내 성경 TXT(${esc(ci.name)})에서 우선 표시하고, 없는 절은 ${esc(defaultTrans())}(으)로 채웁니다.` : ''}</p>
         <div class="tp-ext"><a class="btn sm" href="https://talkang.github.io/rhema-bible/" target="_blank" rel="noopener noreferrer">레마 바이블에서 보기 ↗</a></div>
       </div>`,
       actions: [{ label: '닫기', cls: 'dark' }]
@@ -252,6 +271,7 @@ const Torah = (() => {
   return {
     WEEKS52, MERGED_PAIRS, ANCHORS,
     hePlain, refs, fmtRef, label, portion, weekFor, weekPortions, weekTitle, weekRange,
-    weekRefs, dateLabel, versesForRef, versesHTML, torahCardHTML, openReading
+    weekRefs, dateLabel, versesForRef, versesHTML, torahCardHTML, openReading,
+    verseText, transLabel, defaultTrans, customInfo
   };
 })();

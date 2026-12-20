@@ -350,6 +350,21 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .tp-ext a { text-decoration: none; }
 .tp-merged-note { font-size: calc(12px * var(--font-scale, 1)); color: var(--btn-soft-accent); background: var(--sky-soft); border-radius: 4px; padding: 7px 9px; margin-bottom: 10px; line-height: 1.55; }
 .tp-modal .tp-d + .tp-d { padding-top: 2px; }
+/* v1.2.33: 내 성경 TXT 적용 안내 (본문 읽기 모달) */
+.tp-src-note { font-size: calc(11.5px * var(--font-scale, 1)); color: var(--ink-2); background: var(--sky-soft); border-left: 3px solid var(--btn-soft-accent); border-radius: 0 4px 4px 0; padding: 5px 8px; margin: 0 0 10px; line-height: 1.55; overflow-wrap: anywhere; }
+.tp-src-note b { color: var(--btn-soft-accent); }
+/* v1.2.33: 더보기 → 📖 토라포션 성경 본문 (내 성경 TXT 불러오기) */
+.tbh-cur { font-size: calc(13px * var(--font-scale, 1)); font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.tbh-cur b { color: var(--btn-soft-accent); }
+.tbh-meta { font-size: calc(11.5px * var(--font-scale, 1)); color: var(--ink-2); line-height: 1.6; margin-top: 3px; overflow-wrap: anywhere; }
+.tbh-meta b { color: var(--ink); }
+.tbh-file { color: var(--ink-3); word-break: break-all; }
+.tbh-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.tbh-actions .btn { padding: 10px 8px; font-size: calc(13px * var(--font-scale, 1)); white-space: normal; line-height: 1.4; background: var(--sky-soft); color: var(--ink); }
+.tbh-actions .btn:active { background: var(--sky-soft-active); }
+.tbh-actions .btn.dark { background: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); }
+.tbh-actions .btn.dark:active { background: var(--btn-soft-accent-active); }
+.tbh-actions .btn:disabled { opacity: .42; }
 
 /* ── 오늘: 일일 기록 | 오늘의 체크 (2열) ── */
 .today-page { gap: 10px; }

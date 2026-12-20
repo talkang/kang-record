@@ -62,6 +62,7 @@ const MoreView = {
     const lk = LedgerLock.isUnlocked();
     const btnColor = (typeof BTN_COLORS !== 'undefined' && BTN_COLORS[s.settings.btnColor]) ? s.settings.btnColor : 'navy'; // v1.2.20: 버튼·포인트 색상
     const curScale = (typeof clampFontScale === 'function') ? clampFontScale(s.settings.fontScale) : 100; // v1.2.31: 글씨 크기(- 100% +)
+    const torahTrans = (typeof TORAH_DATA !== 'undefined' && TORAH_DATA.translation) ? TORAH_DATA.translation : '표준새번역'; // v1.2.33: 기본 내장 성경 본문 이름 (본인용 표준새번역 · 공유용 개역한글)
 
     root.innerHTML = `<div class="page more-page">
       <section class="section card review-card">
@@ -139,6 +140,8 @@ const MoreView = {
         <p class="small muted" style="margin:6px 0 0;line-height:1.6">− · ＋ 를 누를 때마다 5%씩 조절됩니다(최소 ${FONT_SCALE_MIN}% ~ 최대 ${FONT_SCALE_MAX}%). 가운데 <b>${curScale}%</b> 배지를 누르면 기본 100%로 돌아갑니다. 화면(또는 팝업) 위에서 <b>두 손가락을 벌리거나 오므려</b> 글씨를 키우고 줄일 수도 있습니다. 앱 전체 글씨(본문·입력창·설교노트·기도·꿈·일정·팝업)가 바로 바뀌고, 상단바·하단 탭바·날짜 카드는 자리를 지키도록 그대로 둡니다.</p>
       </section>
 
+      ${this.torahBibleHTML()}
+
       <section class="section card" id="routineCfgCard">
         <div class="section-head"><h3><svg class="sec-check-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="체크"><path d="M5 12.5l4.5 4.5 9.5-10"/></svg>일일 체크 항목 관리</h3><span class="hint">${RoutineCfg.active().length}/${RoutineCfg.all().length} 표시 중</span></div>
         ${this.routineCfgHTML()}
@@ -208,10 +211,10 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.32" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.32'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.33" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.33'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
-          · 토라포션 54개(토라·하프타라·브리뜨 하다샤, 표준새번역 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
+          · 토라포션 54개(토라·하프타라·브리뜨 하다샤, ${esc(torahTrans)} 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
           · 모든 자료는 이 기기의 브라우저(localStorage)에 저장되고, 내 Google 계정의 드라이브 파일(rhema-note-sync.json)로 폰·태블릿 사이에만 자동 동기화됩니다.
         </div>
       </section>
@@ -278,6 +281,64 @@ const MoreView = {
     UI.toast('항목을 삭제했습니다');
   },
 
+  // ✅ v1.2.33: 더보기 → 📖 토라포션 성경 본문 — 기본 내장 본문 vs 내 성경 TXT 적용 상태 · 불러오기/되돌리기
+  torahBibleHTML() {
+    const ci = (typeof TorahBible !== 'undefined' && TorahBible.active()) ? TorahBible.info() : null;
+    const total = (typeof TorahBible !== 'undefined') ? TorahBible.total() : ((typeof TORAH_DATA !== 'undefined' && TORAH_DATA.verses) ? Object.keys(TORAH_DATA.verses).length : 0);
+    const def = (typeof TORAH_DATA !== 'undefined' && TORAH_DATA.translation) ? TORAH_DATA.translation : '표준새번역';
+    let when = '';
+    try { when = ci && ci.savedAt ? new Date(ci.savedAt).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; } catch (e) { when = ''; }
+    return `<section class="section card" id="torahBibleCard">
+        <div class="section-head"><h3>📖 토라포션 성경 본문</h3><span class="hint">내 성경 TXT 불러오기</span></div>
+        ${ci
+          ? `<div class="tbh-cur">현재 본문: 내 성경 TXT 적용 중 — <b>${esc(ci.name)}</b></div>
+             <div class="tbh-meta">파일: <span class="tbh-file">${esc(ci.fileName)}</span> · <b>${ci.count.toLocaleString('ko-KR')} / ${ci.total.toLocaleString('ko-KR')}절 적용됨</b>${ci.encoding ? ` · ${esc(ci.encoding)}` : ''}${when ? ` · ${esc(when)} 저장` : ''}</div>
+             <div class="tbh-meta">역본: <b>${esc(ci.name)}</b> — 토라포션 <b>본문 읽기</b> 창에서 기본 내장 본문(${esc(def)})보다 우선 표시하고, 파일에 없는 절은 기본 본문으로 채웁니다.</div>`
+          : `<div class="tbh-cur">현재 본문: 기본 내장 — <b>${esc(def)}</b></div>
+             <div class="tbh-meta">${total.toLocaleString('ko-KR')}절 내장 (토라·하프타라·브리뜨 하다샤)</div>`}
+        <div class="tbh-actions">
+          <button type="button" class="btn dark" data-act="torah-bible-import">내 성경 텍스트(.txt) 불러오기</button>
+          <button type="button" class="btn" data-act="torah-bible-reset"${ci ? '' : ' disabled'}>기본 본문으로 되돌리기</button>
+        </div>
+        <p class="small muted" style="margin:10px 0 0;line-height:1.7">예: <b>"창 1:1 태초에..."</b> 또는 <b>"창세기 1:1 ..."</b> 형식의 .txt 파일(UTF-8 · EUC-KR 자동 인식 · <b>01|1:1</b> 책번호 형식도 가능). 토라포션에 필요한 ${total.toLocaleString('ko-KR')}절(토라·하프타라·브리뜨 하다샤)만 골라 이 기기에만 저장하고, <b>본문 읽기</b> 창에서 기본 본문(${esc(def)})보다 우선 보여 줍니다.</p>
+      </section>`;
+  },
+
+  // v1.2.33: 내 성경 TXT 불러오기 — 파일을 바이트로 읽어 UTF-8 → EUC-KR 자동 판별 후 7,964절 매칭 저장
+  async importTorahBible() {
+    if (typeof TorahBible === 'undefined') { UI.toast('성경 본문 저장소를 불러오지 못했습니다'); return; }
+    const picked = await UI.pickFileBuffer('.txt,text/plain');
+    if (!picked) return;
+    const prev = TorahBible.info();
+    const newName = TorahBible.transName(picked.name);
+    if (prev) {
+      const ok = await UI.confirm(`지금 적용 중인 내 성경 <b>${esc(prev.name)}</b>(${prev.count.toLocaleString('ko-KR')}/${prev.total.toLocaleString('ko-KR')}절)을 새 파일 <b>${esc(newName)}</b>(으)로 바꿀까요?`, '바꾸기');
+      if (!ok) return;
+    }
+    UI.toast('성경 TXT를 읽는 중…');
+    let res;
+    try { res = await TorahBible.importBuffer(picked.name, picked.buffer); }
+    catch (err) { UI.modal({ title: '불러오지 못했습니다', body: `<p>${esc((err && err.message) || String(err))}</p>` }); return; }
+    if (res.zero) {
+      UI.toast(`인식한 구절이 없습니다 — "창 1:1 …" 또는 "창세기 1:1 …" 형식의 .txt인지 확인해 주세요`, 3400);
+      return;
+    }
+    App.refresh();
+    UI.toast(`${res.total.toLocaleString('ko-KR')}절 중 ${res.count.toLocaleString('ko-KR')}절 적용됨 — 내 성경 '${res.name}'`, 3000);
+  },
+
+  // v1.2.33: 기본 본문으로 되돌리기 — 저장한 내 성경 TXT를 지우고 기본 내장 본문으로 복귀
+  async resetTorahBible() {
+    const info = (typeof TorahBible !== 'undefined') ? TorahBible.info() : null;
+    if (!info) { UI.toast('이미 기본 본문을 쓰고 있습니다'); return; }
+    const def = (typeof TORAH_DATA !== 'undefined' && TORAH_DATA.translation) ? TORAH_DATA.translation : '기본'; 
+    const ok = await UI.confirm(`내 성경 <b>${esc(info.name)}</b> 적용을 지우고 기본 본문(<b>${esc(def)}</b>)으로 되돌릴까요?<br>가진 TXT 파일은 그대로이고, 언제든 다시 불러올 수 있습니다.`, '되돌리기');
+    if (!ok) return;
+    try { await TorahBible.clear(); } catch (e) { }
+    App.refresh();
+    UI.toast(`기본 본문(${def})으로 되돌렸습니다`);
+  },
+
   bind(root) {
     UI.delegate(root, 'click', '[data-act]', async (e, el) => {
       const a = el.dataset.act;
@@ -289,6 +350,8 @@ const MoreView = {
       else if (a === 'font-set') { Store.change(st => { const v = el.dataset.v; st.settings.font = (v === 'system' || v === 'pencil') ? v : 'serif'; }); App.applyFont(); } // v1.2.21: 'pencil' 연필체 추가 · v1.2.23: 개구체(Gaegu) · v1.2.24: 주소미체(Jusomi)
       else if (a === 'font-scale-step') { const d = Number(el.dataset.step) || 0; Store.change(st => { st.settings.fontScale = clampFontScale(Number(st.settings.fontScale) + d * FONT_SCALE_STEP); }); App.applyFont(); } // v1.2.31: 글씨 크기 −/＋ (5%씩, 85~200% · v1.2.32 최대 200%)
       else if (a === 'font-scale-reset') { Store.change(st => { st.settings.fontScale = FONT_SCALE_DEFAULT; }); App.applyFont(); UI.toast('글씨 크기를 기본 100%로 되돌렸습니다'); } // v1.2.31: 가운데 % 배지 — 누르면 100%로 복귀
+      else if (a === 'torah-bible-import') this.importTorahBible(); // v1.2.33: 토라포션 성경 본문 — 내 성경 TXT 불러오기
+      else if (a === 'torah-bible-reset') this.resetTorahBible(); // v1.2.33: 기본 내장 본문으로 되돌리기
       else if (a === 'export-json') this.exportJSON();
       else if (a === 'import-json') this.importJSON();
       else if (a === 'sync-now') this.syncNow();
