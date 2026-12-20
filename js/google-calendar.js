@@ -1,6 +1,7 @@
 // 레마 노트 - 구글 캘린더 일정 (2026-12-01 ~ 2028-12-31 · 개인 및 교회 공용 달력)
 // 출처: haram-planner-src/google-calendar-events.json (2026-12-01 ~ 2027-03-31) + google-calendar-events-2027-2028.json (2027-04-01 ~ 2028-12-31)
 //      (Google Calendar API events.list 형식 그대로, id+start 기준 중복 제거)
+// 2026-12-20 갱신: 2026-12-19 ~ 2028-12-31 구간을 구글 캘린더 최신 조회 결과 1,607건으로 교체 (신규 3건 · 삭제 0 · 변경 0, 기존 2026-12-01 ~ 2026-12-18 88건 유지)
 'use strict';
 
 const GOOGLE_CALENDAR_SOURCE = '구글 캘린더';
@@ -88,66 +89,6 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "Hanukkah (Day 8)"
  },
  {
-  "end": {
-   "date": "2026-12-21"
-  },
-  "id": "20261220_9n7hjflrtgso06fcpm7ftanvao",
-  "start": {
-   "date": "2026-12-20"
-  },
-  "summary": "Asarah B'Tevet (Tenth of Tevet)"
- },
- {
-  "end": {
-   "date": "2027-01-24"
-  },
-  "id": "20270123_qjh3dieh3aufa9aq2au1famnu4",
-  "start": {
-   "date": "2027-01-23"
-  },
-  "summary": "Tu Bishvat"
- },
- {
-  "end": {
-   "date": "2027-03-23"
-  },
-  "id": "20270322_375qmqa4b11ggc21cptsahf7vs",
-  "start": {
-   "date": "2027-03-22"
-  },
-  "summary": "Fast of Esther"
- },
- {
-  "end": {
-   "date": "2027-03-23"
-  },
-  "id": "20270322_crpnv6ks28o2gnfrbubqu05mr0",
-  "start": {
-   "date": "2027-03-22"
-  },
-  "summary": "Purim Eve"
- },
- {
-  "end": {
-   "date": "2027-03-24"
-  },
-  "id": "20270323_k69tc1lt2m935pno9pvq3bvpmo",
-  "start": {
-   "date": "2027-03-23"
-  },
-  "summary": "Purim"
- },
- {
-  "end": {
-   "date": "2027-03-25"
-  },
-  "id": "20270324_mnv0l6011e0g7g9hr2onjulfdk",
-  "start": {
-   "date": "2027-03-24"
-  },
-  "summary": "Shushan Purim"
- },
- {
   "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
   "end": {
    "date": "2026-12-04"
@@ -157,94 +98,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2026-12-03"
   },
   "summary": "국민주권의 날"
- },
- {
-  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
-  "end": {
-   "date": "2026-12-25"
-  },
-  "id": "20261224_ffjorlipd0ccinupc1n986oapc",
-  "start": {
-   "date": "2026-12-24"
-  },
-  "summary": "크리스마스 이브"
- },
- {
-  "description": "공휴일",
-  "end": {
-   "date": "2026-12-26"
-  },
-  "id": "20261225_btnvb580466nmohle97oth3hq0",
-  "start": {
-   "date": "2026-12-25"
-  },
-  "summary": "크리스마스"
- },
- {
-  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
-  "end": {
-   "date": "2027-01-01"
-  },
-  "id": "20261231_1csv83v0c999du06aha7lnb8gs",
-  "start": {
-   "date": "2026-12-31"
-  },
-  "summary": "섣달 그믐날"
- },
- {
-  "description": "공휴일",
-  "end": {
-   "date": "2027-01-02"
-  },
-  "id": "20270101_gf4q7f9dl8hfnk1pdb7lgh8u20",
-  "start": {
-   "date": "2027-01-01"
-  },
-  "summary": "새해첫날"
- },
- {
-  "description": "공휴일",
-  "end": {
-   "date": "2027-02-08"
-  },
-  "id": "20270207_5gmovio233ajccn53d5645asco",
-  "start": {
-   "date": "2027-02-07"
-  },
-  "summary": "설날"
- },
- {
-  "description": "공휴일",
-  "end": {
-   "date": "2027-02-09"
-  },
-  "id": "20270208_2uq6a83of1pgma84sqc23cnihg",
-  "start": {
-   "date": "2027-02-08"
-  },
-  "summary": "설날 연휴"
- },
- {
-  "description": "공휴일",
-  "end": {
-   "date": "2027-02-10"
-  },
-  "id": "20270209_j08pk6aumlaj0g3vrae8ap8pcc",
-  "start": {
-   "date": "2027-02-09"
-  },
-  "summary": "쉬는 날 설날"
- },
- {
-  "description": "공휴일",
-  "end": {
-   "date": "2027-03-02"
-  },
-  "id": "20270301_btkj41ud0vr2pb9ipne21fmu80",
-  "start": {
-   "date": "2027-03-01"
-  },
-  "summary": "삼일절"
  },
  {
   "end": {
@@ -267,79 +120,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2026-12-13"
   },
   "summary": "동욱이생일"
- },
- {
-  "description": "음력 12월07 일 기념일 반복입니다.",
-  "end": {
-   "date": "2027-01-15"
-  },
-  "id": "ngj4had1hr079rvhs7kc0md5gk",
-  "start": {
-   "date": "2027-01-14"
-  },
-  "summary": "곽권사님 생신"
- },
- {
-  "description": "음력 12월20 일 기념일 반복입니다.",
-  "end": {
-   "date": "2027-01-28"
-  },
-  "id": "m3d41ci3g8i3mfabnfu1b3stks",
-  "start": {
-   "date": "2027-01-27"
-  },
-  "summary": "성수씨 생일"
- },
- {
-  "end": {
-   "date": "2027-02-09"
-  },
-  "id": "brk3b3057i73vanru6tij6i904_20270208",
-  "start": {
-   "date": "2027-02-08"
-  },
-  "summary": "강현주전도사 돌파의 통로님의 생일"
- },
- {
-  "end": {
-   "date": "2027-02-09"
-  },
-  "id": "vjgngj1kli3aasvqbsl4qeen6s_20270208",
-  "start": {
-   "date": "2027-02-08"
-  },
-  "summary": "생일 축하합니다!"
- },
- {
-  "end": {
-   "date": "2027-02-12"
-  },
-  "id": "6os3ed1iccs3ebb36cp64b9k6kr3ib9ocph3cb9mccojgdr36hj3ee1ic8_20270211",
-  "start": {
-   "date": "2027-02-11"
-  },
-  "summary": "재원이생일"
- },
- {
-  "description": "음력 01월29 일 기념일 반복입니다.",
-  "end": {
-   "date": "2027-03-08"
-  },
-  "id": "uh7b5r8cnkfrf3u0g8hti2edf8",
-  "start": {
-   "date": "2027-03-07"
-  },
-  "summary": "강장로님 생신"
- },
- {
-  "end": {
-   "date": "2027-03-23"
-  },
-  "id": "6him6c1i6grj2b9h6oo34b9k61hmcb9o6sq62b9n6hj6cdb26lh6apj16g_20270322",
-  "start": {
-   "date": "2027-03-22"
-  },
-  "summary": "지연이 생일"
  },
  {
   "end": {
@@ -1301,21 +1081,32 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2026-12-21"
   },
-  "id": "2erg9os3qq8207aep4tdmodtqi",
+  "id": "20261220_9n7hjflrtgso06fcpm7ftanvao",
   "start": {
    "date": "2026-12-20"
   },
-  "summary": "목장방학"
+  "summary": "Asarah B'Tevet (Tenth of Tevet)"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 40:1-11\n시편: 시 80:1-7, 17-19\n서신서: 빌 4:4-7\n복음서: 눅 1:57-66",
+  "end": {
+   "date": "2026-12-20"
+  },
+  "id": "mf1qopqj6lu3f1gv2vfil6jf54",
+  "start": {
+   "date": "2026-12-20"
+  },
+  "summary": "대림절 넷째주일"
  },
  {
   "end": {
    "date": "2026-12-21"
   },
-  "id": "4hmhq54tp2kfu6r9ksrmpg3f2u",
+  "id": "2erg9os3qq8207aep4tdmodtqi",
   "start": {
    "date": "2026-12-20"
   },
-  "summary": "오후2시/ 성탄 발표회 "
+  "summary": "목장방학"
  },
  {
   "end": {
@@ -1328,15 +1119,14 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "목회자 식사 / 김주옥집사 섬김 / 성탄축제후 교회출발 / 6시 30분 식사"
  },
  {
-  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 40:1-11\n시편: 시 80:1-7, 17-19\n서신서: 빌 4:4-7\n복음서: 눅 1:57-66",
   "end": {
-   "date": "2026-12-20"
+   "date": "2026-12-21"
   },
-  "id": "mf1qopqj6lu3f1gv2vfil6jf54",
+  "id": "4hmhq54tp2kfu6r9ksrmpg3f2u",
   "start": {
    "date": "2026-12-20"
   },
-  "summary": "대림절 넷째주일"
+  "summary": "오후2시/ 성탄 발표회 "
  },
  {
   "end": {
@@ -1402,6 +1192,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2026-12-23"
   },
+  "id": "65i3ge9lcdgmab9p60o38b9kckq3ab9pcphjibb16hh38phkc5im6e9k6s",
+  "start": {
+   "date": "2026-12-22"
+  },
+  "summary": "새벽예배"
+ },
+ {
+  "end": {
+   "date": "2026-12-23"
+  },
   "id": "c4p6ac1jcdi30bb2c9ij0b9kcgqjibb16gqm8b9k6ti3ce9hc4qm2p1i60",
   "start": {
    "date": "2026-12-22"
@@ -1419,6 +1219,18 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "dateTime": "2026-12-22T12:00:00+09:00",
+   "timeZone": "Asia/Seoul"
+  },
+  "id": "61h30o9icgoj2b9k6sr32b9kckojib9p64r34bb3cpj6cdb471im8pb66s",
+  "start": {
+   "dateTime": "2026-12-22T11:00:00+09:00",
+   "timeZone": "Asia/Seoul"
+  },
+  "summary": "강현주전도사/ 김승연권사 "
  },
  {
   "end": {
@@ -1490,6 +1302,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "성탄전야"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2026-12-25"
+  },
+  "id": "20261224_ffjorlipd0ccinupc1n986oapc",
+  "start": {
+   "date": "2026-12-24"
+  },
+  "summary": "크리스마스 이브"
+ },
+ {
   "end": {
    "dateTime": "2026-12-24T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -1512,14 +1335,15 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "목자 사역국  카드 양말 보내기"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 11:1-9\n시편: 시 97; 98\n서신서: 히 1:1-12\n복음서: 요 1:6-18",
   "end": {
-   "date": "2026-12-26"
+   "date": "2026-12-25"
   },
-  "id": "6os6cohockqjabb5cdh32b9k75hjib9o6csm6b9hcgqj2dj36csj6p9nc4",
+  "id": "k8m7cj1oh217fpjci87shk1ngs",
   "start": {
    "date": "2026-12-25"
   },
-  "summary": "유아세례/성탄절"
+  "summary": "성탄일"
  },
  {
   "end": {
@@ -1532,15 +1356,25 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "오후2시/ 보바스 예배  담임목사"
  },
  {
-  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 11:1-9\n시편: 시 97; 98\n서신서: 히 1:1-12\n복음서: 요 1:6-18",
   "end": {
-   "date": "2026-12-25"
+   "date": "2026-12-26"
   },
-  "id": "k8m7cj1oh217fpjci87shk1ngs",
+  "id": "6os6cohockqjabb5cdh32b9k75hjib9o6csm6b9hcgqj2dj36csj6p9nc4",
   "start": {
    "date": "2026-12-25"
   },
-  "summary": "성탄일"
+  "summary": "유아세례/성탄절"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2026-12-26"
+  },
+  "id": "20261225_btnvb580466nmohle97oth3hq0",
+  "start": {
+   "date": "2026-12-25"
+  },
+  "summary": "크리스마스"
  },
  {
   "end": {
@@ -1570,6 +1404,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2026-12-28"
   },
+  "id": "9mfmsc4t53fgsv084gmdq73e7j_20261227",
+  "start": {
+   "date": "2026-12-27"
+  },
+  "summary": "1시30분 교육국/ 정기모임(26결산모임)"
+ },
+ {
+  "end": {
+   "date": "2026-12-28"
+  },
   "id": "34b7pd4uh70epbldngrvhnbur2",
   "start": {
    "date": "2026-12-27"
@@ -1580,31 +1424,11 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2026-12-28"
   },
-  "id": "4r2ipq4lkl3v1lusaamo98a0p0",
-  "start": {
-   "date": "2026-12-27"
-  },
-  "summary": "오후 1:45/ 신도회 자치회 신구임원 교육"
- },
- {
-  "end": {
-   "date": "2026-12-28"
-  },
   "id": "6cojaob374oj8bb160p64b9kc5hjgb9pccp30bb56dgjceb460ojad9i70",
   "start": {
    "date": "2026-12-27"
   },
   "summary": "3부 예배시/ 원로장로 추대예식/ 명예권사 명예집사 임명 "
- },
- {
-  "end": {
-   "date": "2026-12-28"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20261227",
-  "start": {
-   "date": "2026-12-27"
-  },
-  "summary": "1시30분 교육국/ 정기모임(26결산모임)"
  },
  {
   "end": {
@@ -1626,6 +1450,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2026-12-27"
   },
   "summary": "성탄절 첫째주일 · 송년주일"
+ },
+ {
+  "end": {
+   "date": "2026-12-28"
+  },
+  "id": "4r2ipq4lkl3v1lusaamo98a0p0",
+  "start": {
+   "date": "2026-12-27"
+  },
+  "summary": "오후 1:45/ 신도회 자치회 신구임원 교육"
  },
  {
   "end": {
@@ -1651,6 +1485,18 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "dateTime": "2026-12-27T18:00:00+09:00",
+   "timeZone": "Asia/Seoul"
+  },
+  "id": "bp9rk8q39g20m12vg8lma5rbc4",
+  "start": {
+   "dateTime": "2026-12-27T16:00:00+09:00",
+   "timeZone": "Asia/Seoul"
+  },
+  "summary": "담임목사님 부부 보바스팀 식사"
  },
  {
   "end": {
@@ -1711,6 +1557,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "수요밤 기도회/까페"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2027-01-01"
+  },
+  "id": "20261231_1csv83v0c999du06aha7lnb8gs",
+  "start": {
+   "date": "2026-12-31"
+  },
+  "summary": "섣달 그믐날"
+ },
+ {
   "end": {
    "dateTime": "2026-12-31T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -1721,6 +1578,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-01-02"
+  },
+  "id": "20270101_gf4q7f9dl8hfnk1pdb7lgh8u20",
+  "start": {
+   "date": "2027-01-01"
+  },
+  "summary": "새해첫날"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 전 3:1-15\n시편: 시 8; 117\n서신서: 고후 6:1-10\n복음서: 눅 5:33-39",
@@ -1770,14 +1638,25 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 49:1-7\n시편: 시 147:12-20\n서신서: 엡 3:1-13\n복음서: 요 1:29-34",
   "end": {
-   "date": "2027-01-04"
+   "date": "2027-01-03"
   },
-  "id": "2200s01l7k40vpkp3803230cv6",
+  "id": "lkigclur7k12l18230ecd9204s",
   "start": {
    "date": "2027-01-03"
   },
-  "summary": "희년선포예배, 청지기 임명식"
+  "summary": "성탄절 둘째주일 · 새해주일/6일:주현일"
+ },
+ {
+  "end": {
+   "date": "2027-01-04"
+  },
+  "id": "c5j3ce9hcgp34bb36phj2b9kckrjab9p6hj6cbb66gsm6ohm6grjcd9oco",
+  "start": {
+   "date": "2027-01-03"
+  },
+  "summary": "예정/ 청지기 임명식"
  },
  {
   "end": {
@@ -1793,22 +1672,11 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-01-04"
   },
-  "id": "c5j3ce9hcgp34bb36phj2b9kckrjab9p6hj6cbb66gsm6ohm6grjcd9oco",
+  "id": "2200s01l7k40vpkp3803230cv6",
   "start": {
    "date": "2027-01-03"
   },
-  "summary": "예정/ 청지기 임명식"
- },
- {
-  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 49:1-7\n시편: 시 147:12-20\n서신서: 엡 3:1-13\n복음서: 요 1:29-34",
-  "end": {
-   "date": "2027-01-03"
-  },
-  "id": "lkigclur7k12l18230ecd9204s",
-  "start": {
-   "date": "2027-01-03"
-  },
-  "summary": "성탄절 둘째주일 · 새해주일/6일:주현일"
+  "summary": "희년선포예배, 청지기 임명식"
  },
  {
   "end": {
@@ -1964,6 +1832,16 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2027-01-10"
+  },
+  "id": "rhm8up17nufust1edn31u9a32g",
+  "start": {
+   "date": "2027-01-10"
+  },
+  "summary": "성경필사팀 시작 모임"
+ },
+ {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 출 17:1-7\n시편: 시 72:1-7, 10-14\n서신서: 히 4:14-5:10\n복음서: 마 4:1-11",
   "end": {
    "date": "2027-01-10"
@@ -1973,16 +1851,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-01-10"
   },
   "summary": "주현절 첫째주일"
- },
- {
-  "end": {
-   "date": "2027-01-10"
-  },
-  "id": "rhm8up17nufust1edn31u9a32g",
-  "start": {
-   "date": "2027-01-10"
-  },
-  "summary": "성경필사팀 시작 모임"
  },
  {
   "end": {
@@ -2080,6 +1948,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "수요밤 기도회/까페"
  },
  {
+  "description": "음력 12월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-01-15"
+  },
+  "id": "ngj4had1hr079rvhs7kc0md5gk",
+  "start": {
+   "date": "2027-01-14"
+  },
+  "summary": "곽권사님 생신"
+ },
+ {
   "end": {
    "dateTime": "2027-01-14T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -2129,6 +2008,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-01-21"
+  },
+  "id": "jbd6pcf3guhbo6puvmh9rfpil4",
+  "start": {
+   "date": "2027-01-17"
+  },
+  "summary": "교역자 수련회"
+ },
+ {
+  "end": {
    "date": "2027-01-18"
   },
   "id": "cgtbp3edplecpt721oief9t6o5_20270117",
@@ -2139,13 +2028,13 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-01-21"
+   "date": "2027-01-17"
   },
-  "id": "jbd6pcf3guhbo6puvmh9rfpil4",
+  "id": "p1tbjegiboqe8m0vqr2ip538ig",
   "start": {
    "date": "2027-01-17"
   },
-  "summary": "교역자 수련회"
+  "summary": "장학금 신청"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 겔 37:15-23\n시편: 시 40:1-11\n서신서: 엡 2:11-22\n복음서: 마 12:22-32",
@@ -2157,16 +2046,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-01-17"
   },
   "summary": "주현절 둘째주일 · 여신도회주일"
- },
- {
-  "end": {
-   "date": "2027-01-17"
-  },
-  "id": "p1tbjegiboqe8m0vqr2ip538ig",
-  "start": {
-   "date": "2027-01-17"
-  },
-  "summary": "장학금 신청"
  },
  {
   "end": {
@@ -2279,6 +2158,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-01-24"
+  },
+  "id": "20270123_qjh3dieh3aufa9aq2au1famnu4",
+  "start": {
+   "date": "2027-01-23"
+  },
+  "summary": "Tu Bishvat"
+ },
+ {
+  "end": {
    "dateTime": "2027-01-23T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -2346,6 +2235,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "음력 12월20 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-01-28"
+  },
+  "id": "m3d41ci3g8i3mfabnfu1b3stks",
+  "start": {
+   "date": "2027-01-27"
+  },
+  "summary": "성수씨 생일"
  },
  {
   "end": {
@@ -2598,15 +2498,15 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 61:1-9\n시편: 시 112:1-10\n서신서: 행 4:5-12\n복음서: 눅 4:16-30",
+  "description": "공휴일",
   "end": {
-   "date": "2027-02-07"
+   "date": "2027-02-08"
   },
-  "id": "0a35uvd2c4v5f5qtbajm9fbkjg",
+  "id": "20270207_5gmovio233ajccn53d5645asco",
   "start": {
    "date": "2027-02-07"
   },
-  "summary": "주현절 다섯째주일 · 해외선교주일/설주일"
+  "summary": "설날"
  },
  {
   "end": {
@@ -2617,6 +2517,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-02-07"
   },
   "summary": "점심식사후/ 정기당회"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 61:1-9\n시편: 시 112:1-10\n서신서: 행 4:5-12\n복음서: 눅 4:16-30",
+  "end": {
+   "date": "2027-02-07"
+  },
+  "id": "0a35uvd2c4v5f5qtbajm9fbkjg",
+  "start": {
+   "date": "2027-02-07"
+  },
+  "summary": "주현절 다섯째주일 · 해외선교주일/설주일"
  },
  {
   "end": {
@@ -2642,6 +2553,48 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-02-09"
+  },
+  "id": "brk3b3057i73vanru6tij6i904_20270208",
+  "start": {
+   "date": "2027-02-08"
+  },
+  "summary": "강현주전도사 돌파의 통로님의 생일"
+ },
+ {
+  "end": {
+   "date": "2027-02-09"
+  },
+  "id": "vjgngj1kli3aasvqbsl4qeen6s_20270208",
+  "start": {
+   "date": "2027-02-08"
+  },
+  "summary": "생일 축하합니다!"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-02-09"
+  },
+  "id": "20270208_2uq6a83of1pgma84sqc23cnihg",
+  "start": {
+   "date": "2027-02-08"
+  },
+  "summary": "설날 연휴"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-02-10"
+  },
+  "id": "20270209_j08pk6aumlaj0g3vrae8ap8pcc",
+  "start": {
+   "date": "2027-02-09"
+  },
+  "summary": "쉬는 날 설날"
  },
  {
   "end": {
@@ -2713,6 +2666,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "수요밤 기도회/까페"
+ },
+ {
+  "end": {
+   "date": "2027-02-12"
+  },
+  "id": "6os3ed1iccs3ebb36cp64b9k6kr3ib9ocph3cb9mccojgdr36hj3ee1ic8_20270211",
+  "start": {
+   "date": "2027-02-11"
+  },
+  "summary": "재원이생일"
  },
  {
   "end": {
@@ -2906,13 +2869,13 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-02-22"
+   "date": "2027-02-21"
   },
-  "id": "cgtbp3edplecpt721oief9t6o5_20270221",
+  "id": "likituo87fn0erd22enj3o5nkg",
   "start": {
    "date": "2027-02-21"
   },
-  "summary": "새가족부 모임 "
+  "summary": "목장개강"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 렘 31:10-14\n시편: 시 121\n서신서: 벧전 2:18-25\n복음서: 눅 15:1-10",
@@ -2937,13 +2900,13 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-02-21"
+   "date": "2027-02-22"
   },
-  "id": "likituo87fn0erd22enj3o5nkg",
+  "id": "cgtbp3edplecpt721oief9t6o5_20270221",
   "start": {
    "date": "2027-02-21"
   },
-  "summary": "목장개강"
+  "summary": "새가족부 모임 "
  },
  {
   "end": {
@@ -3099,6 +3062,16 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2027-03-01"
+  },
+  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270228",
+  "start": {
+   "date": "2027-02-28"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 호 14:1-9\n시편: 시 95\n서신서: 요일 1:8-2:6\n복음서: 눅 15:11-32",
   "end": {
    "date": "2027-02-28"
@@ -3108,16 +3081,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-02-28"
   },
   "summary": "사순절 셋째주일 · 3·1절 기념주일"
- },
- {
-  "end": {
-   "date": "2027-03-01"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270228",
-  "start": {
-   "date": "2027-02-28"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -3153,6 +3116,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-03-01"
   },
   "summary": "3.1절 기념 등반대회"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-03-02"
+  },
+  "id": "20270301_btkj41ud0vr2pb9ipne21fmu80",
+  "start": {
+   "date": "2027-03-01"
+  },
+  "summary": "삼일절"
  },
  {
   "end": {
@@ -3273,14 +3247,25 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "음력 01월29 일 기념일 반복입니다.",
   "end": {
    "date": "2027-03-08"
   },
-  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270307",
+  "id": "uh7b5r8cnkfrf3u0g8hti2edf8",
   "start": {
    "date": "2027-03-07"
   },
-  "summary": "점심식사후/ 정기당회"
+  "summary": "강장로님 생신"
+ },
+ {
+  "end": {
+   "date": "2027-03-07"
+  },
+  "id": "mu8uo2hkaepnv2af9c3ss929vo",
+  "start": {
+   "date": "2027-03-07"
+  },
+  "summary": "봄학기 성경공부 및 제자훈련"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 63:1-6\n시편: 시 23\n서신서: 롬 8:18-27\n복음서: 요 16:25-33",
@@ -3295,13 +3280,13 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-03-07"
+   "date": "2027-03-08"
   },
-  "id": "mu8uo2hkaepnv2af9c3ss929vo",
+  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270307",
   "start": {
    "date": "2027-03-07"
   },
-  "summary": "봄학기 성경공부 및 제자훈련"
+  "summary": "점심식사후/ 정기당회"
  },
  {
   "end": {
@@ -3616,13 +3601,23 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-03-27"
+   "date": "2027-03-23"
   },
-  "id": "kj43ptg7snnq3qindo23d3ks20",
+  "id": "20270322_375qmqa4b11ggc21cptsahf7vs",
   "start": {
    "date": "2027-03-22"
   },
-  "summary": "고난주간 특별새벽기도회"
+  "summary": "Fast of Esther"
+ },
+ {
+  "end": {
+   "date": "2027-03-23"
+  },
+  "id": "20270322_crpnv6ks28o2gnfrbubqu05mr0",
+  "start": {
+   "date": "2027-03-22"
+  },
+  "summary": "Purim Eve"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 렘 7:1-15\n시편: 시 36:5-10\n서신서: 행 7:14-53\n복음서: 눅 19:11-18",
@@ -3634,6 +3629,36 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-03-22"
   },
   "summary": "고난주간 월요일"
+ },
+ {
+  "end": {
+   "date": "2027-03-27"
+  },
+  "id": "kj43ptg7snnq3qindo23d3ks20",
+  "start": {
+   "date": "2027-03-22"
+  },
+  "summary": "고난주간 특별새벽기도회"
+ },
+ {
+  "end": {
+   "date": "2027-03-23"
+  },
+  "id": "6him6c1i6grj2b9h6oo34b9k61hmcb9o6sq62b9n6hj6cdb26lh6apj16g_20270322",
+  "start": {
+   "date": "2027-03-22"
+  },
+  "summary": "지연이 생일"
+ },
+ {
+  "end": {
+   "date": "2027-03-24"
+  },
+  "id": "20270323_k69tc1lt2m935pno9pvq3bvpmo",
+  "start": {
+   "date": "2027-03-23"
+  },
+  "summary": "Purim"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 5:1-7\n시편: 시 17:1-14\n서신서: 고전 2:1-10\n복음서: 눅 20:9-19",
@@ -3657,6 +3682,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-03-25"
+  },
+  "id": "20270324_mnv0l6011e0g7g9hr2onjulfdk",
+  "start": {
+   "date": "2027-03-24"
+  },
+  "summary": "Shushan Purim"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 렘 22:1-9\n시편: 시 70\n서신서: 히 9:23-28\n복음서: 눅 21:5-19",
@@ -3924,243 +3959,15 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-04-22"
+   "dateTime": "2027-04-01T12:00:00+09:00",
+   "timeZone": "Asia/Seoul"
   },
-  "id": "20270421_ia81jugd4s5lp3pkf9skeavs14",
+  "id": "6koj6p9lcos6abb36cq68b9kckq66bb268p30bb5c5j64e1ncdgm6d1pcc_20270401T020000Z",
   "start": {
-   "date": "2027-04-21"
+   "dateTime": "2027-04-01T11:00:00+09:00",
+   "timeZone": "Asia/Seoul"
   },
-  "summary": "Passover Eve"
- },
- {
-  "end": {
-   "date": "2027-04-23"
-  },
-  "id": "20270422_s62psnarcmj61c40bm2jbs5d1s",
-  "start": {
-   "date": "2027-04-22"
-  },
-  "summary": "Passover (Day 1)"
- },
- {
-  "end": {
-   "date": "2027-04-24"
-  },
-  "id": "20270423_j2qmis6cli9n5ahf6u4nejqqik",
-  "start": {
-   "date": "2027-04-23"
-  },
-  "summary": "Passover (Day 2)"
- },
- {
-  "end": {
-   "date": "2027-04-25"
-  },
-  "id": "20270424_3i7604d6o7udpim3fjs4vbea4s",
-  "start": {
-   "date": "2027-04-24"
-  },
-  "summary": "Passover (Day 3)"
- },
- {
-  "end": {
-   "date": "2027-04-26"
-  },
-  "id": "20270425_fljihm4bl5bf3eat1ta2e48854",
-  "start": {
-   "date": "2027-04-25"
-  },
-  "summary": "Passover (Day 4)"
- },
- {
-  "end": {
-   "date": "2027-04-27"
-  },
-  "id": "20270426_rsm1vhf4rn75qifu5srstgfk0s",
-  "start": {
-   "date": "2027-04-26"
-  },
-  "summary": "Passover (Day 5)"
- },
- {
-  "end": {
-   "date": "2027-04-28"
-  },
-  "id": "20270427_vp7ola9u7gpe29ln02unlfjuls",
-  "start": {
-   "date": "2027-04-27"
-  },
-  "summary": "Passover (Day 6)"
- },
- {
-  "end": {
-   "date": "2027-04-29"
-  },
-  "id": "20270428_iic4v1ur3vds3l8lv93ahdnlnk",
-  "start": {
-   "date": "2027-04-28"
-  },
-  "summary": "Passover (Day 7)"
- },
- {
-  "end": {
-   "date": "2027-05-05"
-  },
-  "id": "20270504_6fkhi1ugagsaat40sai0036ekc",
-  "start": {
-   "date": "2027-05-04"
-  },
-  "summary": "Yom HaShoah"
- },
- {
-  "end": {
-   "date": "2027-05-12"
-  },
-  "id": "20270511_5ja0e4ove0sd1a9oour55e6e38",
-  "start": {
-   "date": "2027-05-11"
-  },
-  "summary": "Yom HaZikaron"
- },
- {
-  "end": {
-   "date": "2027-05-13"
-  },
-  "id": "20270512_nea5v7m4204anadivssg521j38",
-  "start": {
-   "date": "2027-05-12"
-  },
-  "summary": "Yom HaAtzmaut"
- },
- {
-  "end": {
-   "date": "2027-05-26"
-  },
-  "id": "20270525_a4v101svi599vpj31jptppsuj8",
-  "start": {
-   "date": "2027-05-25"
-  },
-  "summary": "Lag BaOmer"
- },
- {
-  "end": {
-   "date": "2027-06-05"
-  },
-  "id": "20270604_dfks2tpd4341djs2bc5dofmvpo",
-  "start": {
-   "date": "2027-06-04"
-  },
-  "summary": "Memorial Day for Ethiopian Jews"
- },
- {
-  "end": {
-   "date": "2027-06-05"
-  },
-  "id": "20270604_naq0blv7hnfkh8rgc0cf4oetj8",
-  "start": {
-   "date": "2027-06-04"
-  },
-  "summary": "Jerusalem Day"
- },
- {
-  "end": {
-   "date": "2027-06-11"
-  },
-  "id": "20270610_uf4d5q3pagsin21kc7q5sbtgas",
-  "start": {
-   "date": "2027-06-10"
-  },
-  "summary": "Shavuot Eve"
- },
- {
-  "end": {
-   "date": "2027-06-12"
-  },
-  "id": "20270611_lo0gjltrojoe22u1638n6qhlac",
-  "start": {
-   "date": "2027-06-11"
-  },
-  "summary": "Shavuot"
- },
- {
-  "end": {
-   "date": "2027-04-06"
-  },
-  "id": "20270405_jav11ns3qpi63lbrnb4h5sob9o",
-  "start": {
-   "date": "2027-04-05"
-  },
-  "summary": "식목일"
- },
- {
-  "end": {
-   "date": "2027-05-02"
-  },
-  "id": "20270501_477sgnf5hdri0e7q5t2fmr7fb4",
-  "start": {
-   "date": "2027-05-01"
-  },
-  "summary": "노동절"
- },
- {
-  "end": {
-   "date": "2027-05-04"
-  },
-  "id": "20270503_ik3et817brjsagq1gr0t4qpaq4",
-  "start": {
-   "date": "2027-05-03"
-  },
-  "summary": "쉬는 날 노동절"
- },
- {
-  "end": {
-   "date": "2027-05-06"
-  },
-  "id": "20270505_bgl6u671d4md107577q9s9aap4",
-  "start": {
-   "date": "2027-05-05"
-  },
-  "summary": "어린이날"
- },
- {
-  "end": {
-   "date": "2027-05-09"
-  },
-  "id": "20270508_4ttqsu0u99shqch9sov6u14d3o",
-  "start": {
-   "date": "2027-05-08"
-  },
-  "summary": "어버이날"
- },
- {
-  "end": {
-   "date": "2027-05-14"
-  },
-  "id": "20270513_76qhlvc0dvl179n9durs9vjrk0",
-  "start": {
-   "date": "2027-05-13"
-  },
-  "summary": "부처님오신날"
- },
- {
-  "end": {
-   "date": "2027-05-16"
-  },
-  "id": "20270515_41fsb4rblubvnprd9mqh6kkgh0",
-  "start": {
-   "date": "2027-05-15"
-  },
-  "summary": "스승의날"
- },
- {
-  "end": {
-   "date": "2027-06-07"
-  },
-  "id": "20270606_o9d19knp54u7ckpmhfbiikc260",
-  "start": {
-   "date": "2027-06-06"
-  },
-  "summary": "현충일"
+  "summary": "전도팀 모임"
  },
  {
   "end": {
@@ -4171,148 +3978,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-04-02"
   },
   "summary": "방울이생일"
- },
- {
-  "end": {
-   "date": "2027-04-10"
-  },
-  "id": "6cqj2d3268sj0b9h6opj4b9k6hj3ebb26kp64b9nc5hjedpp6tj64p9i6g_20270409",
-  "start": {
-   "date": "2027-04-09"
-  },
-  "summary": "하은이생일 [!]"
- },
- {
-  "end": {
-   "date": "2027-04-16"
-  },
-  "id": "4og9shbq4t11hnqujl3nhn3ku0",
-  "start": {
-   "date": "2027-04-15"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2027-04-16"
-  },
-  "id": "9e4gpgvgfden5vr32s1qqjjsk8",
-  "start": {
-   "date": "2027-04-15"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2027-04-16"
-  },
-  "id": "ftr4qvru3g4gn14hkjld08gf24",
-  "start": {
-   "date": "2027-04-15"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2027-04-16"
-  },
-  "id": "moq6mo03idpa26vhiugjq0ehac",
-  "start": {
-   "date": "2027-04-15"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2027-05-04"
-  },
-  "id": "6ssjicpl65gm6b9m64o30b9k68sjgbb1c8q36b9i64p38cpi6ks6coj56k_20270503",
-  "start": {
-   "date": "2027-05-03"
-  },
-  "summary": "결혼기념일"
- },
- {
-  "end": {
-   "date": "2027-05-13"
-  },
-  "id": "1rnmrnrqvkpm67gnibobf908ks",
-  "start": {
-   "date": "2027-05-12"
-  },
-  "summary": "장금여사생신"
- },
- {
-  "end": {
-   "date": "2027-05-13"
-  },
-  "id": "ke47p18e13jl6q49d58ecre9o0",
-  "start": {
-   "date": "2027-05-12"
-  },
-  "summary": "전장금여사생신"
- },
- {
-  "end": {
-   "date": "2027-05-13"
-  },
-  "id": "m1n0cte995rr3r1ul2fcdcvah8",
-  "start": {
-   "date": "2027-05-12"
-  },
-  "summary": "전권사님 생신"
- },
- {
-  "end": {
-   "date": "2027-05-13"
-  },
-  "id": "mjidvknuhj9lg031rbf34jqq8s",
-  "start": {
-   "date": "2027-05-12"
-  },
-  "summary": "전장금여사 생신"
- },
- {
-  "end": {
-   "date": "2027-05-28"
-  },
-  "id": "ccp38d3669ijab9p68sjeb9k71j3cbb26tij0bb664rmaphh68sjcp1l6s",
-  "start": {
-   "date": "2027-05-27"
-  },
-  "summary": "제미나이 무료 끝나는 날"
- },
- {
-  "end": {
-   "date": "2027-06-19"
-  },
-  "id": "c5j32c1o74p3gb9g6lh68b9k65j62b9p71hj4b9p6so3gpb275gjgphp64_20270618",
-  "start": {
-   "date": "2027-06-18"
-  },
-  "summary": "제부생일"
- },
- {
-  "end": {
-   "date": "2027-06-28"
-  },
-  "id": "coqj4dhm68om8b9i6di62b9k70r3eb9p6ko68bb374s32pb175h3cdhn6k_20270627",
-  "start": {
-   "date": "2027-06-27"
-  },
-  "summary": "김집사생일 [!]"
- },
- {
-  "end": {
-   "dateTime": "2027-04-01T12:00:00+09:00",
-   "timeZone": "Asia/Seoul"
-  },
-  "id": "6koj6p9lcos6abb36cq68b9kckq66bb268p30bb5c5j64e1ncdgm6d1pcc_20270401T020000Z",
-  "start": {
-   "dateTime": "2027-04-01T11:00:00+09:00",
-   "timeZone": "Asia/Seoul"
-  },
-  "summary": "전도팀 모임"
  },
  {
   "end": {
@@ -4361,16 +4026,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2027-04-05"
-  },
-  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270404",
-  "start": {
-   "date": "2027-04-04"
-  },
-  "summary": "점심식사후/ 정기당회"
- },
- {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 민 9:15-23\n시편: 시 16\n서신서: 행 26:1-23\n복음서: 요 9:1-11",
   "end": {
    "date": "2027-04-04"
   },
@@ -4379,6 +4035,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-04-04"
   },
   "summary": "부활절 둘째주일"
+ },
+ {
+  "end": {
+   "date": "2027-04-05"
+  },
+  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270404",
+  "start": {
+   "date": "2027-04-04"
+  },
+  "summary": "점심식사후/ 정기당회"
  },
  {
   "end": {
@@ -4393,6 +4059,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-04-04T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -4403,6 +4070,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2027-04-06"
+  },
+  "id": "20270405_jav11ns3qpi63lbrnb4h5sob9o",
+  "start": {
+   "date": "2027-04-05"
+  },
+  "summary": "식목일"
  },
  {
   "end": {
@@ -4488,6 +4166,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-04-10"
+  },
+  "id": "6cqj2d3268sj0b9h6opj4b9k6hj3ebb26kp64b9nc5hjedpp6tj64p9i6g_20270409",
+  "start": {
+   "date": "2027-04-09"
+  },
+  "summary": "하은이생일 [!]"
+ },
+ {
+  "end": {
    "dateTime": "2027-04-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -4523,6 +4211,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 겔 34:11-16\n시편: 시 116:1-4, 12-19\n서신서: 히 13:7-10, 20-21\n복음서: 요 10:1-18",
   "end": {
    "date": "2027-04-11"
   },
@@ -4545,6 +4234,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-04-11T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -4617,6 +4307,49 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "수요밤 기도회/까페"
  },
  {
+  "description": "음력 03월09 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-04-16"
+  },
+  "id": "4og9shbq4t11hnqujl3nhn3ku0",
+  "start": {
+   "date": "2027-04-15"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
+  "end": {
+   "date": "2027-04-16"
+  },
+  "id": "9e4gpgvgfden5vr32s1qqjjsk8",
+  "start": {
+   "date": "2027-04-15"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
+  "description": "음력 03월09 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-04-16"
+  },
+  "id": "ftr4qvru3g4gn14hkjld08gf24",
+  "start": {
+   "date": "2027-04-15"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
+  "description": "음력 03월09 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-04-16"
+  },
+  "id": "moq6mo03idpa26vhiugjq0ehac",
+  "start": {
+   "date": "2027-04-15"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
   "end": {
    "dateTime": "2027-04-15T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -4665,6 +4398,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 욥 33:14-18, 23-28\n시편: 시 23\n서신서: 고전 15:51-58\n복음서: 요 11:17-44",
   "end": {
    "date": "2027-04-18"
   },
@@ -4697,6 +4431,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-04-18T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -4719,6 +4454,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-04-22"
+  },
+  "id": "20270421_ia81jugd4s5lp3pkf9skeavs14",
+  "start": {
+   "date": "2027-04-21"
+  },
+  "summary": "Passover Eve"
  },
  {
   "end": {
@@ -4758,6 +4503,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-04-23"
+  },
+  "id": "20270422_s62psnarcmj61c40bm2jbs5d1s",
+  "start": {
+   "date": "2027-04-22"
+  },
+  "summary": "Passover (Day 1)"
+ },
+ {
+  "end": {
    "dateTime": "2027-04-22T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -4767,6 +4522,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2027-04-24"
+  },
+  "id": "20270423_j2qmis6cli9n5ahf6u4nejqqik",
+  "start": {
+   "date": "2027-04-23"
+  },
+  "summary": "Passover (Day 2)"
  },
  {
   "end": {
@@ -4794,6 +4559,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-04-25"
+  },
+  "id": "20270424_3i7604d6o7udpim3fjs4vbea4s",
+  "start": {
+   "date": "2027-04-24"
+  },
+  "summary": "Passover (Day 3)"
+ },
+ {
+  "end": {
    "dateTime": "2027-04-24T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -4816,6 +4591,17 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-04-26"
+  },
+  "id": "20270425_fljihm4bl5bf3eat1ta2e48854",
+  "start": {
+   "date": "2027-04-25"
+  },
+  "summary": "Passover (Day 4)"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 아 2:8-17\n시편: 시 31:1-5, 15-16\n서신서: 롬 8:1-11\n복음서: 요 15:1-11",
+  "end": {
    "date": "2027-04-25"
   },
   "id": "h40e15raiiir6j0go3so9ra1o0",
@@ -4837,6 +4623,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-04-25T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -4850,6 +4637,26 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-04-27"
+  },
+  "id": "20270426_rsm1vhf4rn75qifu5srstgfk0s",
+  "start": {
+   "date": "2027-04-26"
+  },
+  "summary": "Passover (Day 5)"
+ },
+ {
+  "end": {
+   "date": "2027-04-28"
+  },
+  "id": "20270427_vp7ola9u7gpe29ln02unlfjuls",
+  "start": {
+   "date": "2027-04-27"
+  },
+  "summary": "Passover (Day 6)"
+ },
+ {
+  "end": {
    "dateTime": "2027-04-27T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -4859,6 +4666,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-04-29"
+  },
+  "id": "20270428_iic4v1ur3vds3l8lv93ahdnlnk",
+  "start": {
+   "date": "2027-04-28"
+  },
+  "summary": "Passover (Day 7)"
  },
  {
   "end": {
@@ -4945,6 +4762,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "금요 응답의 밤"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-05-02"
+  },
+  "id": "20270501_477sgnf5hdri0e7q5t2fmr7fb4",
+  "start": {
+   "date": "2027-05-01"
+  },
+  "summary": "노동절"
+ },
+ {
   "end": {
    "date": "2027-05-02"
   },
@@ -4967,14 +4795,15 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 출 19:16-25\n시편: 시 66:8-20\n서신서: 계 5:6-14\n복음서: 눅 24:44-53",
   "end": {
-   "date": "2027-05-03"
+   "date": "2027-05-02"
   },
-  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270502",
+  "id": "snr2510oo9j6gj778c70iia47s",
   "start": {
    "date": "2027-05-02"
   },
-  "summary": "점심식사후/ 정기당회"
+  "summary": "부활절 여섯째주일 · 교회교육주일/어린이·청소년주일/6일:승천일"
  },
  {
   "end": {
@@ -4988,13 +4817,13 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-05-02"
+   "date": "2027-05-03"
   },
-  "id": "snr2510oo9j6gj778c70iia47s",
+  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270502",
   "start": {
    "date": "2027-05-02"
   },
-  "summary": "부활절 여섯째주일 · 교회교육주일/어린이·청소년주일/6일:승천일"
+  "summary": "점심식사후/ 정기당회"
  },
  {
   "end": {
@@ -5009,6 +4838,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-05-02T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5022,6 +4852,37 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-05-04"
+  },
+  "id": "6ssjicpl65gm6b9m64o30b9k68sjgbb1c8q36b9i64p38cpi6ks6coj56k_20270503",
+  "start": {
+   "date": "2027-05-03"
+  },
+  "summary": "결혼기념일"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-05-04"
+  },
+  "id": "20270503_ik3et817brjsagq1gr0t4qpaq4",
+  "start": {
+   "date": "2027-05-03"
+  },
+  "summary": "쉬는 날 노동절"
+ },
+ {
+  "end": {
+   "date": "2027-05-05"
+  },
+  "id": "20270504_6fkhi1ugagsaat40sai0036ekc",
+  "start": {
+   "date": "2027-05-04"
+  },
+  "summary": "Yom HaShoah"
+ },
+ {
+  "end": {
    "dateTime": "2027-05-04T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -5031,6 +4892,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-05-06"
+  },
+  "id": "20270505_bgl6u671d4md107577q9s9aap4",
+  "start": {
+   "date": "2027-05-05"
+  },
+  "summary": "어린이날"
  },
  {
   "end": {
@@ -5117,6 +4989,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "금요 응답의 밤"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2027-05-09"
+  },
+  "id": "20270508_4ttqsu0u99shqch9sov6u14d3o",
+  "start": {
+   "date": "2027-05-08"
+  },
+  "summary": "어버이날"
+ },
+ {
   "end": {
    "dateTime": "2027-05-08T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5129,16 +5012,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2027-05-09"
-  },
-  "id": "6tqpp4jub3m66k1qvam9vdlkjo",
-  "start": {
-   "date": "2027-05-09"
-  },
-  "summary": "카네이션 달아 드리기, 80대 이상 어르신 선물증정"
- },
- {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 단 7:9-14\n시편: 시 68:1-10, 32-35\n서신서: 고후 5:14-21\n복음서: 요 17:1-11",
   "end": {
    "date": "2027-05-09"
   },
@@ -5147,6 +5021,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-05-09"
   },
   "summary": "부활절 일곱째주일 · 어버이주일"
+ },
+ {
+  "end": {
+   "date": "2027-05-09"
+  },
+  "id": "6tqpp4jub3m66k1qvam9vdlkjo",
+  "start": {
+   "date": "2027-05-09"
+  },
+  "summary": "카네이션 달아 드리기, 80대 이상 어르신 선물증정"
  },
  {
   "end": {
@@ -5161,6 +5045,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-05-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5174,6 +5059,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-05-12"
+  },
+  "id": "20270511_5ja0e4ove0sd1a9oour55e6e38",
+  "start": {
+   "date": "2027-05-11"
+  },
+  "summary": "Yom HaZikaron"
+ },
+ {
+  "end": {
    "dateTime": "2027-05-11T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -5183,6 +5078,59 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-05-13"
+  },
+  "id": "20270512_nea5v7m4204anadivssg521j38",
+  "start": {
+   "date": "2027-05-12"
+  },
+  "summary": "Yom HaAtzmaut"
+ },
+ {
+  "end": {
+   "date": "2027-05-13"
+  },
+  "id": "1rnmrnrqvkpm67gnibobf908ks",
+  "start": {
+   "date": "2027-05-12"
+  },
+  "summary": "장금여사생신"
+ },
+ {
+  "description": "음력 04월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-05-13"
+  },
+  "id": "m1n0cte995rr3r1ul2fcdcvah8",
+  "start": {
+   "date": "2027-05-12"
+  },
+  "summary": "전권사님 생신"
+ },
+ {
+  "description": "음력 04월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-05-13"
+  },
+  "id": "mjidvknuhj9lg031rbf34jqq8s",
+  "start": {
+   "date": "2027-05-12"
+  },
+  "summary": "전장금여사 생신"
+ },
+ {
+  "description": "음력 04월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2027-05-13"
+  },
+  "id": "ke47p18e13jl6q49d58ecre9o0",
+  "start": {
+   "date": "2027-05-12"
+  },
+  "summary": "전장금여사생신"
  },
  {
   "end": {
@@ -5233,6 +5181,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "수요밤 기도회/까페"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-05-14"
+  },
+  "id": "20270513_76qhlvc0dvl179n9durs9vjrk0",
+  "start": {
+   "date": "2027-05-13"
+  },
+  "summary": "부처님오신날"
+ },
+ {
   "end": {
    "dateTime": "2027-05-13T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5279,6 +5238,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "목자연합 야유회"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2027-05-16"
+  },
+  "id": "20270515_41fsb4rblubvnprd9mqh6kkgh0",
+  "start": {
+   "date": "2027-05-15"
+  },
+  "summary": "스승의날"
+ },
+ {
   "end": {
    "dateTime": "2027-05-15T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5301,6 +5271,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "새가족부 모임 "
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 신 5:1-21\n시편: 시 104:24-34;35\n서신서: 행 2:1-13\n복음서: 요 14:15-31",
   "end": {
    "date": "2027-05-16"
   },
@@ -5323,6 +5294,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-05-16T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5442,16 +5414,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-05-23"
-  },
-  "id": "81jgo5clag3d37t0bn3kfv32bg",
-  "start": {
-   "date": "2027-05-23"
-  },
-  "summary": "성령강림후 첫째주일 · 도시·농어촌선교주일"
- },
- {
-  "end": {
    "date": "2027-05-24"
   },
   "id": "9mfmsc4t53fgsv084gmdq73e7j_20270523",
@@ -5471,6 +5433,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "상반기 청년 새가족 환영회"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 52:7-10\n시편: 시 31:1-5, 19-24\n서신서: 고전 9:13-18\n복음서: 눅 10:1-16",
+  "end": {
+   "date": "2027-05-23"
+  },
+  "id": "81jgo5clag3d37t0bn3kfv32bg",
+  "start": {
+   "date": "2027-05-23"
+  },
+  "summary": "성령강림후 첫째주일 · 도시·농어촌선교주일"
+ },
+ {
   "end": {
    "dateTime": "2027-05-23T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5483,6 +5456,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-05-23T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5493,6 +5467,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-05-26"
+  },
+  "id": "20270525_a4v101svi599vpj31jptppsuj8",
+  "start": {
+   "date": "2027-05-25"
+  },
+  "summary": "Lag BaOmer"
  },
  {
   "end": {
@@ -5556,6 +5540,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-05-28"
+  },
+  "id": "ccp38d3669ijab9p68sjeb9k71j3cbb26tij0bb664rmaphh68sjcp1l6s",
+  "start": {
+   "date": "2027-05-27"
+  },
+  "summary": "제미나이 무료 끝나는 날"
+ },
+ {
+  "end": {
    "dateTime": "2027-05-27T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -5606,21 +5600,22 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-05-30"
   },
-  "id": "6pmnpc07u5tj9o1h79k35mr1dc",
-  "start": {
-   "date": "2027-05-30"
-  },
-  "summary": "성령강림후 둘째주일"
- },
- {
-  "end": {
-   "date": "2027-05-30"
-  },
   "id": "qo2dchl23brrbhoulqun4ff204",
   "start": {
    "date": "2027-05-30"
   },
   "summary": "상반기 새가족 환영잔치"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 미 7:18-20\n시편: 시 33:1-12\n서신서: 갈 6:1-10\n복음서: 요 7:53-8:11",
+  "end": {
+   "date": "2027-05-30"
+  },
+  "id": "6pmnpc07u5tj9o1h79k35mr1dc",
+  "start": {
+   "date": "2027-05-30"
+  },
+  "summary": "성령강림후 둘째주일"
  },
  {
   "end": {
@@ -5635,6 +5630,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-05-30T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5720,6 +5716,26 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-06-05"
+  },
+  "id": "20270604_naq0blv7hnfkh8rgc0cf4oetj8",
+  "start": {
+   "date": "2027-06-04"
+  },
+  "summary": "Jerusalem Day"
+ },
+ {
+  "end": {
+   "date": "2027-06-05"
+  },
+  "id": "20270604_dfks2tpd4341djs2bc5dofmvpo",
+  "start": {
+   "date": "2027-06-04"
+  },
+  "summary": "Memorial Day for Ethiopian Jews"
+ },
+ {
+  "end": {
    "dateTime": "2027-06-04T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -5766,15 +5782,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-06-07"
+   "date": "2027-06-06"
   },
-  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270606",
+  "id": "btpdnl6fi2b5977g8akii3l6gg",
   "start": {
    "date": "2027-06-06"
   },
-  "summary": "점심식사후/ 정기당회"
+  "summary": "개척 50주년 희년 감사·입당 예배 @서울한신"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 호 2:14-23\n시편: 시 100\n서신서: 고전 1:18-25\n복음서: 눅 14:15-24",
   "end": {
    "date": "2027-06-06"
   },
@@ -5786,13 +5803,13 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-06-06"
+   "date": "2027-06-07"
   },
-  "id": "btpdnl6fi2b5977g8akii3l6gg",
+  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20270606",
   "start": {
    "date": "2027-06-06"
   },
-  "summary": "개척 50주년 희년 감사·입당 예배 @서울한신"
+  "summary": "점심식사후/ 정기당회"
  },
  {
   "end": {
@@ -5803,6 +5820,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-06-06"
   },
   "summary": "창립주일"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-06-07"
+  },
+  "id": "20270606_o9d19knp54u7ckpmhfbiikc260",
+  "start": {
+   "date": "2027-06-06"
+  },
+  "summary": "현충일"
  },
  {
   "end": {
@@ -5817,6 +5845,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-06-06T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -5890,6 +5919,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-06-11"
+  },
+  "id": "20270610_uf4d5q3pagsin21kc7q5sbtgas",
+  "start": {
+   "date": "2027-06-10"
+  },
+  "summary": "Shavuot Eve"
+ },
+ {
+  "end": {
    "dateTime": "2027-06-10T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -5899,6 +5938,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2027-06-12"
+  },
+  "id": "20270611_lo0gjltrojoe22u1638n6qhlac",
+  "start": {
+   "date": "2027-06-11"
+  },
+  "summary": "Shavuot"
  },
  {
   "end": {
@@ -5947,6 +5996,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "노타이 캠페인 시작"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 룻 1:8-18\n시편: 시 69:7-12\n서신서: 갈 3:23-29\n복음서: 요 4:7-26",
   "end": {
    "date": "2027-06-13"
   },
@@ -5969,6 +6019,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-06-13T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -6052,6 +6103,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-06-19"
+  },
+  "id": "c5j32c1o74p3gb9g6lh68b9k65j62b9p71hj4b9p6so3gpb275gjgphp64_20270618",
+  "start": {
+   "date": "2027-06-18"
+  },
+  "summary": "제부생일"
+ },
+ {
+  "end": {
    "dateTime": "2027-06-18T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -6088,16 +6149,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-06-20"
-  },
-  "id": "2laqqe2a6oncbo6d0v56vidijs",
-  "start": {
-   "date": "2027-06-20"
-  },
-  "summary": "성령강림후 다섯째주일 · 6·25민족화해주일"
- },
- {
-  "end": {
    "date": "2027-06-21"
   },
   "id": "cgtbp3edplecpt721oief9t6o5_20270620",
@@ -6105,6 +6156,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-06-20"
   },
   "summary": "새가족부 모임 "
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 욜 2:1-11\n시편: 시 13\n서신서: 살전 5:1-11\n복음서: 막 4:21-34",
+  "end": {
+   "date": "2027-06-20"
+  },
+  "id": "2laqqe2a6oncbo6d0v56vidijs",
+  "start": {
+   "date": "2027-06-20"
+  },
+  "summary": "성령강림후 다섯째주일 · 6·25민족화해주일"
  },
  {
   "end": {
@@ -6119,6 +6181,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-06-20T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -6250,6 +6313,17 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-06-28"
+  },
+  "id": "coqj4dhm68om8b9i6di62b9k70r3eb9p6ko68bb374s32pb175h3cdhn6k_20270627",
+  "start": {
+   "date": "2027-06-27"
+  },
+  "summary": "김집사생일 [!]"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 습 1:14-18\n시편: 시 45:10-17\n서신서: 벧후 3:8-13\n복음서: 눅 17:20-37",
+  "end": {
    "date": "2027-06-27"
   },
   "id": "k7tjl42nor9puhve5r65g016q4",
@@ -6271,6 +6345,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-06-27T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -6332,156 +6407,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-07-23"
-  },
-  "id": "20270722_69nai7iagj3t2gob9r3vtmenhg",
-  "start": {
-   "date": "2027-07-22"
-  },
-  "summary": "17th of Tammuz"
- },
- {
-  "end": {
-   "date": "2027-08-12"
-  },
-  "id": "20270811_c3idcemk7gi65tok5lrbjlloe8",
-  "start": {
-   "date": "2027-08-11"
-  },
-  "summary": "Tisha B'Av Eve"
- },
- {
-  "end": {
-   "date": "2027-08-13"
-  },
-  "id": "20270812_hbl8lpkn91b0prjp5lh9ag7agg",
-  "start": {
-   "date": "2027-08-12"
-  },
-  "summary": "Tisha B'Av"
- },
- {
-  "end": {
-   "date": "2027-07-18"
-  },
-  "id": "20270717_9ch4l9cej0s9kjohjhd8glc6qc",
-  "start": {
-   "date": "2027-07-17"
-  },
-  "summary": "제헌절"
- },
- {
-  "end": {
-   "date": "2027-07-20"
-  },
-  "id": "20270719_gthh18urnm1v3g4f6ccnqrkl3o",
-  "start": {
-   "date": "2027-07-19"
-  },
-  "summary": "쉬는 날 제헌절"
- },
- {
-  "end": {
-   "date": "2027-08-16"
-  },
-  "id": "20270815_plhcq7cmjnv25h4j4a8r1ef9pc",
-  "start": {
-   "date": "2027-08-15"
-  },
-  "summary": "광복절"
- },
- {
-  "end": {
-   "date": "2027-08-17"
-  },
-  "id": "20270816_f4ro1s0r4v1b11duirphhmki9g",
-  "start": {
-   "date": "2027-08-16"
-  },
-  "summary": "쉬는 날 광복절"
- },
- {
-  "end": {
-   "date": "2027-09-15"
-  },
-  "id": "20270914_gq33mb2eoqr8m7ajg5a5lusqf4",
-  "start": {
-   "date": "2027-09-14"
-  },
-  "summary": "추석 연휴"
- },
- {
-  "end": {
-   "date": "2027-09-16"
-  },
-  "id": "20270915_cpcdg1iolt2dfc9kia510cisfc",
-  "start": {
-   "date": "2027-09-15"
-  },
-  "summary": "추석"
- },
- {
-  "end": {
-   "date": "2027-09-17"
-  },
-  "id": "20270916_0iiro8665bmhk3vjini6c5sd00",
-  "start": {
-   "date": "2027-09-16"
-  },
-  "summary": "추석 연휴"
- },
- {
-  "end": {
-   "date": "2027-07-12"
-  },
-  "id": "cgr6ceb469j3ebb6c5gj4b9kc5ij8b9o68qjebb56pj64pb274r38p1occ_20270711",
-  "start": {
-   "date": "2027-07-11"
-  },
-  "summary": "성은이 생일 [!]"
- },
- {
-  "end": {
-   "date": "2027-07-23"
-  },
-  "id": "70s3cd346hijeb9lcoojgb9kc4rmab9o6ss3cbb4cos62ob16sq62oj26c_20270722",
-  "start": {
-   "date": "2027-07-22"
-  },
-  "summary": "유성암목사 생일"
- },
- {
-  "end": {
-   "date": "2027-07-29"
-  },
-  "id": "6sqj6cj270pj2b9iccrjab9kcop3ab9pclgm8b9k61i36d1k68rj0p9gcc_20270728",
-  "start": {
-   "date": "2027-07-28"
-  },
-  "summary": "시원이 생일"
- },
- {
-  "end": {
-   "date": "2027-08-21"
-  },
-  "id": "6cq34dpn75i3cb9hclgj0b9kclgjib9p6gq32b9o6ko36dr5c5i3ic9h64",
-  "start": {
-   "date": "2027-08-20"
-  },
-  "summary": " 클로드 1년분 선납(18만원)분 끝나는 날"
- },
- {
-  "end": {
-   "date": "2027-08-27"
-  },
-  "id": "cgqjid1n6lj68b9jchh6cb9k61ijcb9p60o64bb374p3ap3461h66eb168_20270826",
-  "start": {
-   "date": "2027-08-26"
-  },
-  "summary": "예리생일"
- },
- {
-  "end": {
    "dateTime": "2027-07-01T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -6539,6 +6464,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 64:1-9\n시편: 시 65:9-13\n서신서: 엡 1:3-14\n복음서: 막 13:28-37",
   "end": {
    "date": "2027-07-04"
   },
@@ -6571,6 +6497,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-07-04T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -6596,16 +6523,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-07-08"
-  },
-  "id": "6csj2p3174qjib9k74r66b9k65hj4bb16os6ab9n64sjcd36cgojcd9lc4_20270707",
-  "start": {
-   "date": "2027-07-07"
-  },
-  "summary": "고 이중표목사님 기일"
- },
- {
-  "end": {
    "date": "2027-07-07"
   },
   "id": "bu3d54m78ifiu2trfiu3m9m108",
@@ -6613,6 +6530,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-07-07"
   },
   "summary": "故 이중표 목사 22주기 추모 찬양예배(설교 윤교희 담임목사 @서울한신)"
+ },
+ {
+  "end": {
+   "date": "2027-07-08"
+  },
+  "id": "6csj2p3174qjib9k74r66b9k65hj4bb16os6ab9n64sjcd36cgojcd9lc4_20270707",
+  "start": {
+   "date": "2027-07-07"
+  },
+  "summary": "고 이중표목사님 기일"
  },
  {
   "end": {
@@ -6724,6 +6651,17 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-07-11"
   },
+  "id": "mej0gl1kcgd92kdoo0nab4srf0",
+  "start": {
+   "date": "2027-07-11"
+  },
+  "summary": "목장 방학"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 신 8:1-20\n시편: 시 86:11-17\n서신서: 롬 13:1-7\n복음서: 마 22:15-20",
+  "end": {
+   "date": "2027-07-11"
+  },
   "id": "coim9vgh2hg781ofv9btv7c7ng",
   "start": {
    "date": "2027-07-11"
@@ -6732,13 +6670,13 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-07-11"
+   "date": "2027-07-12"
   },
-  "id": "mej0gl1kcgd92kdoo0nab4srf0",
+  "id": "cgr6ceb469j3ebb6c5gj4b9kc5ij8b9o68qjebb56pj64pb274r38p1occ_20270711",
   "start": {
    "date": "2027-07-11"
   },
-  "summary": "목장 방학"
+  "summary": "성은이 생일 [!]"
  },
  {
   "end": {
@@ -6753,6 +6691,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-07-11T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -6861,6 +6800,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "금요 응답의 밤"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-07-18"
+  },
+  "id": "20270717_9ch4l9cej0s9kjohjhd8glc6qc",
+  "start": {
+   "date": "2027-07-17"
+  },
+  "summary": "제헌절"
+ },
+ {
   "end": {
    "date": "2027-07-19"
   },
@@ -6884,16 +6834,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-07-19"
-  },
-  "id": "cgtbp3edplecpt721oief9t6o5_20270718",
-  "start": {
-   "date": "2027-07-18"
-  },
-  "summary": "새가족부 모임 "
- },
- {
-  "end": {
    "date": "2027-07-18"
   },
   "id": "ocvk2tu5vrd9eedcq7073f8hgk",
@@ -6903,6 +6843,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "상반기 제직회 장학금 신청"
  },
  {
+  "end": {
+   "date": "2027-07-19"
+  },
+  "id": "cgtbp3edplecpt721oief9t6o5_20270718",
+  "start": {
+   "date": "2027-07-18"
+  },
+  "summary": "새가족부 모임 "
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 왕상 17:8-16\n시편: 시 105:1-11, 45\n서신서: 행 6:1-7\n복음서: 막 6:30-44",
   "end": {
    "date": "2027-07-18"
   },
@@ -6925,6 +6876,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-07-18T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -6935,6 +6887,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-07-20"
+  },
+  "id": "20270719_gthh18urnm1v3g4f6ccnqrkl3o",
+  "start": {
+   "date": "2027-07-19"
+  },
+  "summary": "쉬는 날 제헌절"
  },
  {
   "end": {
@@ -6983,6 +6946,26 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "수요밤 기도회/까페"
+ },
+ {
+  "end": {
+   "date": "2027-07-23"
+  },
+  "id": "20270722_69nai7iagj3t2gob9r3vtmenhg",
+  "start": {
+   "date": "2027-07-22"
+  },
+  "summary": "17th of Tammuz"
+ },
+ {
+  "end": {
+   "date": "2027-07-23"
+  },
+  "id": "70s3cd346hijeb9lcoojgb9kc4rmab9o6ss3cbb4cos62ob16sq62oj26c_20270722",
+  "start": {
+   "date": "2027-07-22"
+  },
+  "summary": "유성암목사 생일"
  },
  {
   "end": {
@@ -7044,16 +7027,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-07-25"
-  },
-  "id": "66p4lumvqf8va7t77ovc399nkg",
-  "start": {
-   "date": "2027-07-25"
-  },
-  "summary": "성령강림후 열째주일"
- },
- {
-  "end": {
    "date": "2027-07-26"
   },
   "id": "9mfmsc4t53fgsv084gmdq73e7j_20270725",
@@ -7061,6 +7034,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-07-25"
   },
   "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 29:13-24\n시편: 시 17:1-7, 15\n서신서: 행 8:4-13\n복음서: 막 1:21-28",
+  "end": {
+   "date": "2027-07-25"
+  },
+  "id": "66p4lumvqf8va7t77ovc399nkg",
+  "start": {
+   "date": "2027-07-25"
+  },
+  "summary": "성령강림후 열째주일"
  },
  {
   "end": {
@@ -7075,6 +7059,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-07-25T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -7097,6 +7082,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-07-29"
+  },
+  "id": "6sqj6cj270pj2b9iccrjab9kcop3ab9pclgm8b9k61i36d1k68rj0p9gcc_20270728",
+  "start": {
+   "date": "2027-07-28"
+  },
+  "summary": "시원이 생일"
  },
  {
   "end": {
@@ -7195,6 +7190,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 겔 47:1-12\n시편: 시 85:8-13\n서신서: 행 3:1-10\n복음서: 막 1:29-39",
   "end": {
    "date": "2027-08-01"
   },
@@ -7227,6 +7223,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-08-01T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -7357,6 +7354,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": " ",
   "end": {
    "date": "2027-08-09"
   },
@@ -7367,6 +7365,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "분당한신 입당주일"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 42:18-43:7\n시편: 시 67\n서신서: 롬 10:5-17\n복음서: 막 7:31-37",
   "end": {
    "date": "2027-08-08"
   },
@@ -7389,6 +7388,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-08-08T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -7411,6 +7411,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-08-12"
+  },
+  "id": "20270811_c3idcemk7gi65tok5lrbjlloe8",
+  "start": {
+   "date": "2027-08-11"
+  },
+  "summary": "Tisha B'Av Eve"
  },
  {
   "end": {
@@ -7462,6 +7472,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-08-13"
+  },
+  "id": "20270812_hbl8lpkn91b0prjp5lh9ag7agg",
+  "start": {
+   "date": "2027-08-12"
+  },
+  "summary": "Tisha B'Av"
+ },
+ {
+  "end": {
    "dateTime": "2027-08-12T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -7509,6 +7529,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-08-16"
+  },
+  "id": "20270815_plhcq7cmjnv25h4j4a8r1ef9pc",
+  "start": {
+   "date": "2027-08-15"
+  },
+  "summary": "광복절"
+ },
+ {
   "end": {
    "date": "2027-08-16"
   },
@@ -7519,6 +7550,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "새가족부 모임 "
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 42:14-16\n시편: 시 124\n서신서: 행 21:39-22:16\n복음서: 막 10:46-52",
   "end": {
    "date": "2027-08-15"
   },
@@ -7532,21 +7564,21 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-08-15"
   },
-  "id": "r8n9289u4aupqlksq4vuir5e8c",
-  "start": {
-   "date": "2027-08-15"
-  },
-  "summary": "하반기 장학생 장학증서 수여"
- },
- {
-  "end": {
-   "date": "2027-08-15"
-  },
   "id": "t1fnd3m3ec7rdi0mml25bskpek",
   "start": {
    "date": "2027-08-15"
   },
   "summary": "입당예배"
+ },
+ {
+  "end": {
+   "date": "2027-08-15"
+  },
+  "id": "r8n9289u4aupqlksq4vuir5e8c",
+  "start": {
+   "date": "2027-08-15"
+  },
+  "summary": "하반기 장학생 장학증서 수여"
  },
  {
   "end": {
@@ -7561,6 +7593,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-08-15T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -7571,6 +7604,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-08-17"
+  },
+  "id": "20270816_f4ro1s0r4v1b11duirphhmki9g",
+  "start": {
+   "date": "2027-08-16"
+  },
+  "summary": "쉬는 날 광복절"
  },
  {
   "end": {
@@ -7634,6 +7678,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-08-21"
+  },
+  "id": "6cq34dpn75i3cb9hclgj0b9kclgjib9p6gq32b9o6ko36dr5c5i3ic9h64",
+  "start": {
+   "date": "2027-08-20"
+  },
+  "summary": " 클로드 1년분 선납(18만원)분 끝나는 날"
+ },
+ {
+  "end": {
    "dateTime": "2027-08-20T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -7670,16 +7724,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-08-22"
-  },
-  "id": "3r4ce0nrdfpcvkeqhn8imtepac",
-  "start": {
-   "date": "2027-08-22"
-  },
-  "summary": "목장개강"
- },
- {
-  "end": {
    "date": "2027-08-23"
   },
   "id": "9mfmsc4t53fgsv084gmdq73e7j_20270822",
@@ -7689,6 +7733,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "1시30분 교육국/ 정기모임"
  },
  {
+  "end": {
+   "date": "2027-08-22"
+  },
+  "id": "3r4ce0nrdfpcvkeqhn8imtepac",
+  "start": {
+   "date": "2027-08-22"
+  },
+  "summary": "목장개강"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 왕하 5:1-14\n시편: 시 26:1-8\n서신서: 약 5:13-20\n복음서: 막 5:1-12",
   "end": {
    "date": "2027-08-22"
   },
@@ -7711,6 +7766,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-08-22T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -7784,6 +7840,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-08-27"
+  },
+  "id": "cgqjid1n6lj68b9jchh6cb9k61ijcb9p60o64bb374p3ap3461h66eb168_20270826",
+  "start": {
+   "date": "2027-08-26"
+  },
+  "summary": "예리생일"
+ },
+ {
+  "end": {
    "dateTime": "2027-08-26T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -7831,6 +7897,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 30:19-26\n시편: 시 119:33-40\n서신서: 엡 4:17-24\n복음서: 막 5:1-20",
   "end": {
    "date": "2027-08-29"
   },
@@ -7853,6 +7920,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-08-29T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -7986,11 +8054,11 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-09-05"
   },
-  "id": "6f36kol57f1ngr6ev3p8o08s2c",
+  "id": "aeecsvrgaoh33d8vji773bpmu0",
   "start": {
    "date": "2027-09-05"
   },
-  "summary": "창조절 첫째주일 · 재일동포선교주일/개척선교주일"
+  "summary": "가을학기 성경공부 및 제자훈련"
  },
  {
   "end": {
@@ -8003,14 +8071,15 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "점심식사후/ 정기당회"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 잠 8:22-31\n시편: 시 8\n서신서: 골 1:15-20\n복음서: 요 1:1-14",
   "end": {
    "date": "2027-09-05"
   },
-  "id": "aeecsvrgaoh33d8vji773bpmu0",
+  "id": "6f36kol57f1ngr6ev3p8o08s2c",
   "start": {
    "date": "2027-09-05"
   },
-  "summary": "가을학기 성경공부 및 제자훈련"
+  "summary": "창조절 첫째주일 · 재일동포선교주일/개척선교주일"
  },
  {
   "end": {
@@ -8025,6 +8094,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-09-05T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -8145,16 +8215,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2027-09-12"
-  },
-  "id": "3oirnhil3e39su195br9r0ruis",
-  "start": {
-   "date": "2027-09-12"
-  },
-  "summary": "하반기 노타이 운동 종료"
- },
- {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 렘 17:5-8\n시편: 시 22:1-15\n서신서: 엡 6:10-20\n복음서: 마 6:25-34",
   "end": {
    "date": "2027-09-12"
   },
@@ -8163,6 +8224,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-09-12"
   },
   "summary": "창조절 둘째주일 · 교회연합주일/한가위감사주일"
+ },
+ {
+  "end": {
+   "date": "2027-09-12"
+  },
+  "id": "3oirnhil3e39su195br9r0ruis",
+  "start": {
+   "date": "2027-09-12"
+  },
+  "summary": "하반기 노타이 운동 종료"
  },
  {
   "end": {
@@ -8177,6 +8248,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-09-12T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -8189,6 +8261,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-09-15"
+  },
+  "id": "20270914_gq33mb2eoqr8m7ajg5a5lusqf4",
+  "start": {
+   "date": "2027-09-14"
+  },
+  "summary": "추석 연휴"
+ },
+ {
   "end": {
    "dateTime": "2027-09-14T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -8199,6 +8282,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-09-16"
+  },
+  "id": "20270915_cpcdg1iolt2dfc9kia510cisfc",
+  "start": {
+   "date": "2027-09-15"
+  },
+  "summary": "추석"
  },
  {
   "end": {
@@ -8235,6 +8329,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "수요밤 기도회/까페"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-09-17"
+  },
+  "id": "20270916_0iiro8665bmhk3vjini6c5sd00",
+  "start": {
+   "date": "2027-09-16"
+  },
+  "summary": "추석 연휴"
  },
  {
   "end": {
@@ -8295,6 +8400,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "새가족부 모임 "
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 55:6-13\n시편: 시 91:9-16\n서신서: 벧전 1:13-21\n복음서: 마 6:5-15",
   "end": {
    "date": "2027-09-19"
   },
@@ -8317,6 +8423,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-09-19T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -8447,6 +8554,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "1시30분 교육국/ 정기모임"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 대하 1:7-12\n시편: 시 34:1-10\n서신서: 살전 5:12-28\n복음서: 마 7:1-12",
   "end": {
    "date": "2027-09-26"
   },
@@ -8469,6 +8577,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-09-26T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -8551,226 +8660,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "Rosh Hashana Eve"
  },
  {
-  "end": {
-   "date": "2027-10-03"
-  },
-  "id": "20271002_c5qfgetcpnp8hdn9ov1u78hnvo",
-  "start": {
-   "date": "2027-10-02"
-  },
-  "summary": "Rosh Hashana"
- },
- {
-  "end": {
-   "date": "2027-10-04"
-  },
-  "id": "20271003_ecfordtobvfmf1mapms1kut9ec",
-  "start": {
-   "date": "2027-10-03"
-  },
-  "summary": "Rosh Hashana (Day 2)"
- },
- {
-  "end": {
-   "date": "2027-10-05"
-  },
-  "id": "20271004_8mul3k0gtrdlnfnr9ncnqer5a4",
-  "start": {
-   "date": "2027-10-04"
-  },
-  "summary": "Gedaliah Fast"
- },
- {
-  "end": {
-   "date": "2027-10-11"
-  },
-  "id": "20271010_s49lku86c9dupfd9ve58o4bjas",
-  "start": {
-   "date": "2027-10-10"
-  },
-  "summary": "Yom Kippur Eve"
- },
- {
-  "end": {
-   "date": "2027-10-12"
-  },
-  "id": "20271011_k83nuuqtutqsr1v765nkug4gfc",
-  "start": {
-   "date": "2027-10-11"
-  },
-  "summary": "Yom Kippur"
- },
- {
-  "end": {
-   "date": "2027-10-16"
-  },
-  "id": "20271015_rh4e48k4v2dci41p2q4239fbu8",
-  "start": {
-   "date": "2027-10-15"
-  },
-  "summary": "Sukkot Eve"
- },
- {
-  "end": {
-   "date": "2027-10-17"
-  },
-  "id": "20271016_6l0niokjs7tvo44rq2msu0jitg",
-  "start": {
-   "date": "2027-10-16"
-  },
-  "summary": "Sukkot (Day 1)"
- },
- {
-  "end": {
-   "date": "2027-10-18"
-  },
-  "id": "20271017_qvf60lsfh8ir3vv3v1k22c45no",
-  "start": {
-   "date": "2027-10-17"
-  },
-  "summary": "Sukkot (Day 2)"
- },
- {
-  "end": {
-   "date": "2027-10-19"
-  },
-  "id": "20271018_0a7lj9k49jqj7hrst86hpoqu24",
-  "start": {
-   "date": "2027-10-18"
-  },
-  "summary": "Sukkot (Day 3)"
- },
- {
-  "end": {
-   "date": "2027-10-20"
-  },
-  "id": "20271019_ub4pnvep97gk406411g7l2fg6g",
-  "start": {
-   "date": "2027-10-19"
-  },
-  "summary": "Sukkot (Day 4)"
- },
- {
-  "end": {
-   "date": "2027-10-21"
-  },
-  "id": "20271020_cdo06rbi2vavg0v9s6gh81l9vs",
-  "start": {
-   "date": "2027-10-20"
-  },
-  "summary": "Sukkot (Day 5)"
- },
- {
-  "end": {
-   "date": "2027-10-22"
-  },
-  "id": "20271021_da0if2pn3l59jp12g47mbmsofc",
-  "start": {
-   "date": "2027-10-21"
-  },
-  "summary": "Sukkot (Day 6)"
- },
- {
-  "end": {
-   "date": "2027-10-23"
-  },
-  "id": "20271022_e7ha0e8s8n2peu6dm713p6dk5o",
-  "start": {
-   "date": "2027-10-22"
-  },
-  "summary": "Sukkot (Day 7) / Hoshanah Rabah"
- },
- {
-  "end": {
-   "date": "2027-10-24"
-  },
-  "id": "20271023_pbo4hsunddvp3fbsl72mro2ias",
-  "start": {
-   "date": "2027-10-23"
-  },
-  "summary": "Shemini Atzeret / Simchat Torah"
- },
- {
-  "end": {
-   "date": "2027-11-30"
-  },
-  "id": "20271129_60nd8qc2kse5s6qt196trrjpvk",
-  "start": {
-   "date": "2027-11-29"
-  },
-  "summary": "Sigd"
- },
- {
-  "end": {
-   "date": "2027-12-26"
-  },
-  "id": "20271225_k6hjqg6dglve22n0tgar3i6eh8",
-  "start": {
-   "date": "2027-12-25"
-  },
-  "summary": "Hanukkah (Day 1)"
- },
- {
-  "end": {
-   "date": "2027-12-27"
-  },
-  "id": "20271226_ph8ujes4354mtbiefa0b6eo3j4",
-  "start": {
-   "date": "2027-12-26"
-  },
-  "summary": "Hanukkah (Day 2)"
- },
- {
-  "end": {
-   "date": "2027-12-28"
-  },
-  "id": "20271227_tlq4u2m2p74t4eebktmor9og04",
-  "start": {
-   "date": "2027-12-27"
-  },
-  "summary": "Hanukkah (Day 3)"
- },
- {
-  "end": {
-   "date": "2027-12-29"
-  },
-  "id": "20271228_j5b4oba230ihh67auatif30ifg",
-  "start": {
-   "date": "2027-12-28"
-  },
-  "summary": "Hanukkah (Day 4)"
- },
- {
-  "end": {
-   "date": "2027-12-30"
-  },
-  "id": "20271229_vc8djagf0cnrh79m8b4hvo9mu8",
-  "start": {
-   "date": "2027-12-29"
-  },
-  "summary": "Hanukkah (Day 5)"
- },
- {
-  "end": {
-   "date": "2027-12-31"
-  },
-  "id": "20271230_uh5no2s1l86tni251ool26g7g4",
-  "start": {
-   "date": "2027-12-30"
-  },
-  "summary": "Hanukkah (Day 6) / Rosh Chodesh Tevet"
- },
- {
-  "end": {
-   "date": "2028-01-01"
-  },
-  "id": "20271231_ando2atmdloc8kn77r5hg63k64",
-  "start": {
-   "date": "2027-12-31"
-  },
-  "summary": "Hanukkah (Day 7)"
- },
- {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
   "end": {
    "date": "2027-10-02"
   },
@@ -8779,146 +8669,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-10-01"
   },
   "summary": "국군의날"
- },
- {
-  "end": {
-   "date": "2027-10-04"
-  },
-  "id": "20271003_63li0e7bqej3hs9qmutoct67jo",
-  "start": {
-   "date": "2027-10-03"
-  },
-  "summary": "개천절"
- },
- {
-  "end": {
-   "date": "2027-10-05"
-  },
-  "id": "20271004_8l7ggdk6arslpto9fc5k1c67b4",
-  "start": {
-   "date": "2027-10-04"
-  },
-  "summary": "쉬는 날 개천절"
- },
- {
-  "end": {
-   "date": "2027-10-10"
-  },
-  "id": "20271009_p3ibiib8g7o5lsuobdee6jc1eo",
-  "start": {
-   "date": "2027-10-09"
-  },
-  "summary": "한글날"
- },
- {
-  "end": {
-   "date": "2027-10-12"
-  },
-  "id": "20271011_bfns8b3mccj5muoq6kr17e5lpk",
-  "start": {
-   "date": "2027-10-11"
-  },
-  "summary": "쉬는 날 한글날"
- },
- {
-  "end": {
-   "date": "2027-12-04"
-  },
-  "id": "20271203_mvr2oqgiq5cfdlvnrpm8grin4o",
-  "start": {
-   "date": "2027-12-03"
-  },
-  "summary": "국민주권의 날"
- },
- {
-  "end": {
-   "date": "2027-12-25"
-  },
-  "id": "20271224_u81svek4afea4ah8qmur5di68k",
-  "start": {
-   "date": "2027-12-24"
-  },
-  "summary": "크리스마스 이브"
- },
- {
-  "end": {
-   "date": "2027-12-26"
-  },
-  "id": "20271225_pgkb9drg5om18qj4an5q5qc4qs",
-  "start": {
-   "date": "2027-12-25"
-  },
-  "summary": "크리스마스"
- },
- {
-  "end": {
-   "date": "2027-12-28"
-  },
-  "id": "20271227_r74h3chmdslddave64lv3abm5o",
-  "start": {
-   "date": "2027-12-27"
-  },
-  "summary": "쉬는 날 크리스마스"
- },
- {
-  "end": {
-   "date": "2028-01-01"
-  },
-  "id": "20271231_ar5tl5orgl5lg3eflh68i6k8rs",
-  "start": {
-   "date": "2027-12-31"
-  },
-  "summary": "섣달 그믐날"
- },
- {
-  "end": {
-   "date": "2027-10-14"
-  },
-  "id": "coo3goj165im8b9ocoqj6b9k74q3cbb1clhm6b9o6cpjedhoccpm6e1hcc_20271013",
-  "start": {
-   "date": "2027-10-13"
-  },
-  "summary": "생일/윤종필목사"
- },
- {
-  "end": {
-   "date": "2027-10-17"
-  },
-  "id": "75j30oj16di68bb16grjgb9kcdh68b9o74o3gb9ocgqj4p9i75h66e1h6k_20271016",
-  "start": {
-   "date": "2027-10-16"
-  },
-  "summary": "오빠생일"
- },
- {
-  "end": {
-   "date": "2027-11-15"
-  },
-  "id": "fe7tmk7l1i4i1pp68n9ab514pg_20271114",
-  "start": {
-   "date": "2027-11-14"
-  },
-  "summary": "원로목사님 생신"
- },
- {
-  "end": {
-   "date": "2027-11-22"
-  },
-  "id": "knaoqrptpv8vvq86s5v72kuhp4_20271121",
-  "start": {
-   "date": "2027-11-21"
-  },
-  "summary": "시할머니기일"
- },
- {
-  "end": {
-   "date": "2027-12-14"
-  },
-  "id": "6th3coj164r36b9jc4p32b9k6oojebb1chimcb9g6sp30cr46so30ohh60_20271213",
-  "start": {
-   "date": "2027-12-13"
-  },
-  "summary": "동욱이생일"
  },
  {
   "end": {
@@ -8948,6 +8698,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-10-03"
   },
+  "id": "20271002_c5qfgetcpnp8hdn9ov1u78hnvo",
+  "start": {
+   "date": "2027-10-02"
+  },
+  "summary": "Rosh Hashana"
+ },
+ {
+  "end": {
+   "date": "2027-10-03"
+  },
   "id": "60sj0dr5cgo6ab9i70ojeb9k71hmcb9pcgpj8bb268s62or3cpj32cpmcc_20271002",
   "start": {
    "date": "2027-10-02"
@@ -8970,6 +8730,27 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-10-04"
   },
+  "id": "20271003_ecfordtobvfmf1mapms1kut9ec",
+  "start": {
+   "date": "2027-10-03"
+  },
+  "summary": "Rosh Hashana (Day 2)"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-10-04"
+  },
+  "id": "20271003_63li0e7bqej3hs9qmutoct67jo",
+  "start": {
+   "date": "2027-10-03"
+  },
+  "summary": "개천절"
+ },
+ {
+  "end": {
+   "date": "2027-10-04"
+  },
   "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20271003",
   "start": {
    "date": "2027-10-03"
@@ -8977,6 +8758,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "점심식사후/ 정기당회"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 출 16:1-8, 13-15\n시편: 시 119:1-8\n서신서: 고전 11:23-26\n복음서: 요 6:26-35",
   "end": {
    "date": "2027-10-03"
   },
@@ -8999,6 +8781,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-10-03T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -9009,6 +8792,27 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-10-05"
+  },
+  "id": "20271004_8mul3k0gtrdlnfnr9ncnqer5a4",
+  "start": {
+   "date": "2027-10-04"
+  },
+  "summary": "Gedaliah Fast"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-10-05"
+  },
+  "id": "20271004_8l7ggdk6arslpto9fc5k1c67b4",
+  "start": {
+   "date": "2027-10-04"
+  },
+  "summary": "쉬는 날 개천절"
  },
  {
   "end": {
@@ -9107,6 +8911,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "금요 응답의 밤"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-10-10"
+  },
+  "id": "20271009_p3ibiib8g7o5lsuobdee6jc1eo",
+  "start": {
+   "date": "2027-10-09"
+  },
+  "summary": "한글날"
+ },
+ {
   "end": {
    "dateTime": "2027-10-09T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -9119,6 +8934,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2027-10-11"
+  },
+  "id": "20271010_s49lku86c9dupfd9ve58o4bjas",
+  "start": {
+   "date": "2027-10-10"
+  },
+  "summary": "Yom Kippur Eve"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 창 8:13-22\n시편: 시 127\n서신서: 골 3:12-17\n복음서: 눅 17:11-19",
   "end": {
    "date": "2027-10-10"
   },
@@ -9141,6 +8967,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-10-10T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -9154,6 +8981,27 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-10-12"
+  },
+  "id": "20271011_k83nuuqtutqsr1v765nkug4gfc",
+  "start": {
+   "date": "2027-10-11"
+  },
+  "summary": "Yom Kippur"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-10-12"
+  },
+  "id": "20271011_bfns8b3mccj5muoq6kr17e5lpk",
+  "start": {
+   "date": "2027-10-11"
+  },
+  "summary": "쉬는 날 한글날"
+ },
+ {
+  "end": {
    "dateTime": "2027-10-12T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -9163,6 +9011,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-10-14"
+  },
+  "id": "coo3goj165im8b9ocoqj6b9k74q3cbb1clhm6b9o6cpjedhoccpm6e1hcc_20271013",
+  "start": {
+   "date": "2027-10-13"
+  },
+  "summary": "생일/윤종필목사"
  },
  {
   "end": {
@@ -9226,6 +9084,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-10-16"
+  },
+  "id": "20271015_rh4e48k4v2dci41p2q4239fbu8",
+  "start": {
+   "date": "2027-10-15"
+  },
+  "summary": "Sukkot Eve"
+ },
+ {
+  "end": {
    "dateTime": "2027-10-15T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -9250,6 +9118,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-10-17"
+  },
+  "id": "20271016_6l0niokjs7tvo44rq2msu0jitg",
+  "start": {
+   "date": "2027-10-16"
+  },
+  "summary": "Sukkot (Day 1)"
+ },
+ {
+  "end": {
    "date": "2027-10-16"
   },
   "id": "7s964vm907sdksgi0ghsdlbfig",
@@ -9257,6 +9135,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-10-16"
   },
   "summary": "목자 위로회"
+ },
+ {
+  "end": {
+   "date": "2027-10-17"
+  },
+  "id": "75j30oj16di68bb16grjgb9kcdh68b9o74o3gb9ocgqj4p9i75h66e1h6k_20271016",
+  "start": {
+   "date": "2027-10-16"
+  },
+  "summary": "오빠생일"
  },
  {
   "end": {
@@ -9274,6 +9162,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-10-18"
   },
+  "id": "20271017_qvf60lsfh8ir3vv3v1k22c45no",
+  "start": {
+   "date": "2027-10-17"
+  },
+  "summary": "Sukkot (Day 2)"
+ },
+ {
+  "end": {
+   "date": "2027-10-18"
+  },
   "id": "cgtbp3edplecpt721oief9t6o5_20271017",
   "start": {
    "date": "2027-10-17"
@@ -9281,6 +9179,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "새가족부 모임 "
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 창 9:1-7\n시편: 시 16\n서신서: 벧전 4:1-11\n복음서: 마 25:14-30",
   "end": {
    "date": "2027-10-17"
   },
@@ -9303,6 +9202,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-10-17T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -9316,6 +9216,26 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-10-19"
+  },
+  "id": "20271018_0a7lj9k49jqj7hrst86hpoqu24",
+  "start": {
+   "date": "2027-10-18"
+  },
+  "summary": "Sukkot (Day 3)"
+ },
+ {
+  "end": {
+   "date": "2027-10-20"
+  },
+  "id": "20271019_ub4pnvep97gk406411g7l2fg6g",
+  "start": {
+   "date": "2027-10-19"
+  },
+  "summary": "Sukkot (Day 4)"
+ },
+ {
+  "end": {
    "dateTime": "2027-10-19T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -9325,6 +9245,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-10-21"
+  },
+  "id": "20271020_cdo06rbi2vavg0v9s6gh81l9vs",
+  "start": {
+   "date": "2027-10-20"
+  },
+  "summary": "Sukkot (Day 5)"
  },
  {
   "end": {
@@ -9364,6 +9294,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-10-22"
+  },
+  "id": "20271021_da0if2pn3l59jp12g47mbmsofc",
+  "start": {
+   "date": "2027-10-21"
+  },
+  "summary": "Sukkot (Day 6)"
+ },
+ {
+  "end": {
    "date": "2027-10-21"
   },
   "id": "h68r6g4k48u1j0vuda9a7sk53s",
@@ -9383,6 +9323,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2027-10-23"
+  },
+  "id": "20271022_e7ha0e8s8n2peu6dm713p6dk5o",
+  "start": {
+   "date": "2027-10-22"
+  },
+  "summary": "Sukkot (Day 7) / Hoshanah Rabah"
  },
  {
   "end": {
@@ -9410,6 +9360,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-10-24"
+  },
+  "id": "20271023_pbo4hsunddvp3fbsl72mro2ias",
+  "start": {
+   "date": "2027-10-23"
+  },
+  "summary": "Shemini Atzeret / Simchat Torah"
+ },
+ {
+  "end": {
    "dateTime": "2027-10-23T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -9422,16 +9382,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-10-24"
-  },
-  "id": "8odj523ut3vt3e97tet3cth4ng",
-  "start": {
-   "date": "2027-10-24"
-  },
-  "summary": "하반기 청년부 새가족 환영회"
- },
- {
-  "end": {
    "date": "2027-10-25"
   },
   "id": "9mfmsc4t53fgsv084gmdq73e7j_20271024",
@@ -9441,6 +9391,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "1시30분 교육국/ 정기모임"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 출 20:1-21\n시편: 시 24:7-10\n서신서: 빌 4:8-9\n복음서: 막 12:28-34",
   "end": {
    "date": "2027-10-24"
   },
@@ -9449,6 +9400,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-10-24"
   },
   "summary": "창조절 여덟째주일"
+ },
+ {
+  "end": {
+   "date": "2027-10-24"
+  },
+  "id": "8odj523ut3vt3e97tet3cth4ng",
+  "start": {
+   "date": "2027-10-24"
+  },
+  "summary": "하반기 청년부 새가족 환영회"
  },
  {
   "end": {
@@ -9463,6 +9424,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-10-24T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -9583,16 +9545,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2027-10-31"
-  },
-  "id": "cr6i7ns1t7fn2g4j79tljbv5dg",
-  "start": {
-   "date": "2027-10-31"
-  },
-  "summary": "하반기 새가족 환영축제"
- },
- {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 신 7:6-11\n시편: 시 40:5-10\n서신서: 롬 1:1-7\n복음서: 마 5:43-48",
   "end": {
    "date": "2027-10-31"
   },
@@ -9601,6 +9554,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-10-31"
   },
   "summary": "창조절 아홉째주일 · 종교개혁주일"
+ },
+ {
+  "end": {
+   "date": "2027-10-31"
+  },
+  "id": "cr6i7ns1t7fn2g4j79tljbv5dg",
+  "start": {
+   "date": "2027-10-31"
+  },
+  "summary": "하반기 새가족 환영축제"
  },
  {
   "end": {
@@ -9615,6 +9578,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-10-31T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -9756,16 +9720,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-11-07"
-  },
-  "id": "1cad4vsd730bvcsvfrl0ep3no4",
-  "start": {
-   "date": "2027-11-07"
-  },
-  "summary": "창조절 열째주일"
- },
- {
-  "end": {
    "date": "2027-11-08"
   },
   "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20271107",
@@ -9773,6 +9727,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-11-07"
   },
   "summary": "점심식사후/ 정기당회"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 삼하 23:13-17\n시편: 시 113\n서신서: 약 4:1-10\n복음서: 마 10:34-39",
+  "end": {
+   "date": "2027-11-07"
+  },
+  "id": "1cad4vsd730bvcsvfrl0ep3no4",
+  "start": {
+   "date": "2027-11-07"
+  },
+  "summary": "창조절 열째주일"
  },
  {
   "end": {
@@ -9787,6 +9752,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-11-07T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -9908,6 +9874,17 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-11-15"
+  },
+  "id": "fe7tmk7l1i4i1pp68n9ab514pg_20271114",
+  "start": {
+   "date": "2027-11-14"
+  },
+  "summary": "원로목사님 생신"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 잠 3:13-23\n시편: 시 126\n서신서: 약 3:13-18\n복음서: 눅 6:39-45",
+  "end": {
    "date": "2027-11-14"
   },
   "id": "22lfu0n1r43hl559uq1g1jcnp0",
@@ -9929,6 +9906,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-11-14T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10058,16 +10036,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-11-21"
-  },
-  "id": "7rll97816emj6sq473a4k0qo5o",
-  "start": {
-   "date": "2027-11-21"
-  },
-  "summary": "창조절 열두째주일 · 추수감사주일"
- },
- {
-  "end": {
    "date": "2027-11-22"
   },
   "id": "cgtbp3edplecpt721oief9t6o5_20271121",
@@ -10078,6 +10046,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-11-22"
+  },
+  "id": "knaoqrptpv8vvq86s5v72kuhp4_20271121",
+  "start": {
+   "date": "2027-11-21"
+  },
+  "summary": "시할머니기일"
+ },
+ {
+  "end": {
    "date": "2027-11-21"
   },
   "id": "q88odr8ce1e5i8qsiooefc2nic",
@@ -10085,6 +10063,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-11-21"
   },
   "summary": "이웃 초청의 날(문화전도): 찬송 뮤지컬 공연"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 민 20:1-12\n시편: 시 93\n서신서: 약 3:1-12\n복음서: 마 18:1-9",
+  "end": {
+   "date": "2027-11-21"
+  },
+  "id": "7rll97816emj6sq473a4k0qo5o",
+  "start": {
+   "date": "2027-11-21"
+  },
+  "summary": "창조절 열두째주일 · 추수감사주일"
  },
  {
   "end": {
@@ -10099,6 +10088,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-11-21T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10229,6 +10219,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "1시30분 교육국/ 정기모임"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 말 3:1-7\n시편: 시 2; 80:1-7, 17-19\n서신서: 계 3:14-22\n복음서: 눅 3:1-17",
   "end": {
    "date": "2027-11-28"
   },
@@ -10251,6 +10242,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-11-28T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10261,6 +10253,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-11-30"
+  },
+  "id": "20271129_60nd8qc2kse5s6qt196trrjpvk",
+  "start": {
+   "date": "2027-11-29"
+  },
+  "summary": "Sigd"
  },
  {
   "end": {
@@ -10335,6 +10337,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "전도팀 모임"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2027-12-04"
+  },
+  "id": "20271203_mvr2oqgiq5cfdlvnrpm8grin4o",
+  "start": {
+   "date": "2027-12-03"
+  },
+  "summary": "국민주권의 날"
+ },
+ {
   "end": {
    "dateTime": "2027-12-03T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10360,16 +10373,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-12-05"
-  },
-  "id": "60sj0dr5cgo6ab9i70ojeb9k71hmcb9pcgpj8bb268s62or3cpj32cpmcc_20271204",
-  "start": {
-   "date": "2027-12-04"
-  },
-  "summary": "온가족 새벽기도회"
- },
- {
-  "end": {
    "date": "2027-12-04"
   },
   "id": "7v5bhr268m9pesnlfmghliuq94",
@@ -10377,6 +10380,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-12-04"
   },
   "summary": "2028년 정책당회"
+ },
+ {
+  "end": {
+   "date": "2027-12-05"
+  },
+  "id": "60sj0dr5cgo6ab9i70ojeb9k71hmcb9pcgpj8bb268s62or3cpj32cpmcc_20271204",
+  "start": {
+   "date": "2027-12-04"
+  },
+  "summary": "온가족 새벽기도회"
  },
  {
   "end": {
@@ -10391,16 +10404,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2027-12-06"
-  },
-  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20271205",
-  "start": {
-   "date": "2027-12-05"
-  },
-  "summary": "점심식사후/ 정기당회"
- },
- {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 합 2:1-4\n시편: 시 85:1-2, 8-13\n서신서: 롬 13:8-14\n복음서: 마 25:1-13",
   "end": {
    "date": "2027-12-05"
   },
@@ -10422,6 +10426,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-12-06"
+  },
+  "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20271205",
+  "start": {
+   "date": "2027-12-05"
+  },
+  "summary": "점심식사후/ 정기당회"
+ },
+ {
+  "end": {
    "dateTime": "2027-12-05T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -10433,6 +10447,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-12-05T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10553,6 +10568,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 애 3:19-33\n시편: 시 126\n서신서: 히 6:9-20\n복음서: 눅 1:68-79",
   "end": {
    "date": "2027-12-12"
   },
@@ -10585,6 +10601,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-12-12T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10595,6 +10612,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-12-14"
+  },
+  "id": "6th3coj164r36b9jc4p32b9k6oojebb1chimcb9g6sp30cr46so30ohh60_20271213",
+  "start": {
+   "date": "2027-12-13"
+  },
+  "summary": "동욱이생일"
  },
  {
   "end": {
@@ -10706,16 +10733,6 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-12-19"
   },
-  "id": "5lvbdkoll5412hesfmihc65sic",
-  "start": {
-   "date": "2027-12-19"
-  },
-  "summary": "목장방학"
- },
- {
-  "end": {
-   "date": "2027-12-19"
-  },
   "id": "bvkugis4ca63qo1cljhbsk32o4",
   "start": {
    "date": "2027-12-19"
@@ -10723,6 +10740,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "공동의회"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 35:1-10\n시편: 시 89:1-4, 19-26\n서신서: 벧전 1:22-2:3\n복음서: 막 9:33-37",
   "end": {
    "date": "2027-12-19"
   },
@@ -10731,6 +10749,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-12-19"
   },
   "summary": "대림절 넷째주일"
+ },
+ {
+  "end": {
+   "date": "2027-12-19"
+  },
+  "id": "5lvbdkoll5412hesfmihc65sic",
+  "start": {
+   "date": "2027-12-19"
+  },
+  "summary": "목장방학"
  },
  {
   "end": {
@@ -10755,6 +10783,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-12-19T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10839,6 +10868,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "전도팀 모임"
  },
  {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 2:2-4\n시편: 시 96\n서신서: 요일 2:7-11\n복음서: 눅 2:1-20",
   "end": {
    "date": "2027-12-24"
   },
@@ -10847,6 +10877,17 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-12-24"
   },
   "summary": "성탄전야"
+ },
+ {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2027-12-25"
+  },
+  "id": "20271224_u81svek4afea4ah8qmur5di68k",
+  "start": {
+   "date": "2027-12-24"
+  },
+  "summary": "크리스마스 이브"
  },
  {
   "end": {
@@ -10874,6 +10915,17 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-12-26"
+  },
+  "id": "20271225_k6hjqg6dglve22n0tgar3i6eh8",
+  "start": {
+   "date": "2027-12-25"
+  },
+  "summary": "Hanukkah (Day 1)"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 미 5:2-5\n시편: 시 97; 98\n서신서: 요일 4:7-12\n복음서: 요 3:16-21",
+  "end": {
    "date": "2027-12-25"
   },
   "id": "5u944kc7scnh6pp97pl37ubid8",
@@ -10893,6 +10945,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "칸타타, 유아세례"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-12-26"
+  },
+  "id": "20271225_pgkb9drg5om18qj4an5q5qc4qs",
+  "start": {
+   "date": "2027-12-25"
+  },
+  "summary": "크리스마스"
+ },
+ {
   "end": {
    "dateTime": "2027-12-25T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10906,16 +10969,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2027-12-26"
-  },
-  "id": "60h9s3grh2cjl1jantu385olug",
-  "start": {
-   "date": "2027-12-26"
-  },
-  "summary": "성탄절 첫째주일 · 송년주일"
- },
- {
-  "end": {
    "date": "2027-12-27"
   },
   "id": "9mfmsc4t53fgsv084gmdq73e7j_20271226",
@@ -10923,6 +10976,27 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-12-26"
   },
   "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
+   "date": "2027-12-27"
+  },
+  "id": "20271226_ph8ujes4354mtbiefa0b6eo3j4",
+  "start": {
+   "date": "2027-12-26"
+  },
+  "summary": "Hanukkah (Day 2)"
+ },
+ {
+  "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 삼상 1:19-28\n시편: 시 148\n서신서: 히 2:9-18\n복음서: 눅 2:41-52",
+  "end": {
+   "date": "2027-12-26"
+  },
+  "id": "60h9s3grh2cjl1jantu385olug",
+  "start": {
+   "date": "2027-12-26"
+  },
+  "summary": "성탄절 첫째주일 · 송년주일"
  },
  {
   "end": {
@@ -10937,6 +11011,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2027-12-26T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -10950,6 +11025,37 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-12-28"
+  },
+  "id": "20271227_tlq4u2m2p74t4eebktmor9og04",
+  "start": {
+   "date": "2027-12-27"
+  },
+  "summary": "Hanukkah (Day 3)"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2027-12-28"
+  },
+  "id": "20271227_r74h3chmdslddave64lv3abm5o",
+  "start": {
+   "date": "2027-12-27"
+  },
+  "summary": "쉬는 날 크리스마스"
+ },
+ {
+  "end": {
+   "date": "2027-12-29"
+  },
+  "id": "20271228_j5b4oba230ihh67auatif30ifg",
+  "start": {
+   "date": "2027-12-28"
+  },
+  "summary": "Hanukkah (Day 4)"
+ },
+ {
+  "end": {
    "dateTime": "2027-12-28T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -10959,6 +11065,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-12-30"
+  },
+  "id": "20271229_vc8djagf0cnrh79m8b4hvo9mu8",
+  "start": {
+   "date": "2027-12-29"
+  },
+  "summary": "Hanukkah (Day 5)"
  },
  {
   "end": {
@@ -10998,6 +11114,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-12-31"
+  },
+  "id": "20271230_uh5no2s1l86tni251ool26g7g4",
+  "start": {
+   "date": "2027-12-30"
+  },
+  "summary": "Hanukkah (Day 6) / Rosh Chodesh Tevet"
+ },
+ {
+  "end": {
    "dateTime": "2027-12-30T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -11007,6 +11133,27 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2028-01-01"
+  },
+  "id": "20271231_ando2atmdloc8kn77r5hg63k64",
+  "start": {
+   "date": "2027-12-31"
+  },
+  "summary": "Hanukkah (Day 7)"
+ },
+ {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2028-01-01"
+  },
+  "id": "20271231_ar5tl5orgl5lg3eflh68i6k8rs",
+  "start": {
+   "date": "2027-12-31"
+  },
+  "summary": "섣달 그믐날"
  },
  {
   "end": {
@@ -11043,66 +11190,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "Hanukkah (Day 8)"
  },
  {
-  "end": {
-   "date": "2028-01-10"
-  },
-  "id": "20280109_qi4g7u5n7eqnl0n4mcl5rpmmu0",
-  "start": {
-   "date": "2028-01-09"
-  },
-  "summary": "Asarah B'Tevet (Tenth of Tevet)"
- },
- {
-  "end": {
-   "date": "2028-02-13"
-  },
-  "id": "20280212_v1mc6q15s13v176d59napp6k2g",
-  "start": {
-   "date": "2028-02-12"
-  },
-  "summary": "Tu Bishvat"
- },
- {
-  "end": {
-   "date": "2028-03-10"
-  },
-  "id": "20280309_7qbmkde2ofo7d8elkhukjjqrcg",
-  "start": {
-   "date": "2028-03-09"
-  },
-  "summary": "Fast of Esther"
- },
- {
-  "end": {
-   "date": "2028-03-12"
-  },
-  "id": "20280311_56h1jaq2udcoailjuq87upnrqk",
-  "start": {
-   "date": "2028-03-11"
-  },
-  "summary": "Purim Eve"
- },
- {
-  "end": {
-   "date": "2028-03-13"
-  },
-  "id": "20280312_653a9ha9h1hkuaa2dk6ntmhvv0",
-  "start": {
-   "date": "2028-03-12"
-  },
-  "summary": "Purim"
- },
- {
-  "end": {
-   "date": "2028-03-14"
-  },
-  "id": "20280313_pdh6q8tv6kihhoelp2dagfo2fc",
-  "start": {
-   "date": "2028-03-13"
-  },
-  "summary": "Shushan Purim"
- },
- {
+  "description": "공휴일",
   "end": {
    "date": "2028-01-02"
   },
@@ -11111,186 +11199,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2028-01-01"
   },
   "summary": "새해첫날"
- },
- {
-  "end": {
-   "date": "2028-01-27"
-  },
-  "id": "20280126_ieqb9tkm1pvnr3q9hul7ckklik",
-  "start": {
-   "date": "2028-01-26"
-  },
-  "summary": "설날"
- },
- {
-  "end": {
-   "date": "2028-01-28"
-  },
-  "id": "20280127_5gsqa47dck251osg79mvi09k14",
-  "start": {
-   "date": "2028-01-27"
-  },
-  "summary": "설날 연휴"
- },
- {
-  "end": {
-   "date": "2028-03-02"
-  },
-  "id": "20280301_p1b35b645gv65lvruga01mv6g0",
-  "start": {
-   "date": "2028-03-01"
-  },
-  "summary": "삼일절"
- },
- {
-  "end": {
-   "date": "2028-01-04"
-  },
-  "id": "3pqblm3miggg83nmq02qjfpc3g",
-  "start": {
-   "date": "2028-01-03"
-  },
-  "summary": "곽여사생신"
- },
- {
-  "end": {
-   "date": "2028-01-04"
-  },
-  "id": "a3c6auscknn387gs542t6note0",
-  "start": {
-   "date": "2028-01-03"
-  },
-  "summary": "곽권사님 생신"
- },
- {
-  "end": {
-   "date": "2028-01-04"
-  },
-  "id": "d8jc0skdjom1hl9u7oerlq7qas",
-  "start": {
-   "date": "2028-01-03"
-  },
-  "summary": "곽여사생신"
- },
- {
-  "end": {
-   "date": "2028-01-04"
-  },
-  "id": "gh7fp8vmtp0bhf5g5f5ppu7r38",
-  "start": {
-   "date": "2028-01-03"
-  },
-  "summary": "곽여사생신"
- },
- {
-  "end": {
-   "date": "2028-01-17"
-  },
-  "id": "1oevfm1hm970k4l9ibvlrpo2pg",
-  "start": {
-   "date": "2028-01-16"
-  },
-  "summary": "성수씨 생일"
- },
- {
-  "end": {
-   "date": "2028-01-17"
-  },
-  "id": "cnvae826m64ta7bi2e27vd3l48",
-  "start": {
-   "date": "2028-01-16"
-  },
-  "summary": "성수씨 생일"
- },
- {
-  "end": {
-   "date": "2028-01-17"
-  },
-  "id": "rii49l1hiojo5m3rkunjetppj0",
-  "start": {
-   "date": "2028-01-16"
-  },
-  "summary": "성수씨 생일"
- },
- {
-  "end": {
-   "date": "2028-02-09"
-  },
-  "id": "brk3b3057i73vanru6tij6i904_20280208",
-  "start": {
-   "date": "2028-02-08"
-  },
-  "summary": "강현주전도사 돌파의 통로님의 생일"
- },
- {
-  "end": {
-   "date": "2028-02-09"
-  },
-  "id": "vjgngj1kli3aasvqbsl4qeen6s_20280208",
-  "start": {
-   "date": "2028-02-08"
-  },
-  "summary": "생일 축하합니다!"
- },
- {
-  "end": {
-   "date": "2028-02-12"
-  },
-  "id": "6os3ed1iccs3ebb36cp64b9k6kr3ib9ocph3cb9mccojgdr36hj3ee1ic8_20280211",
-  "start": {
-   "date": "2028-02-11"
-  },
-  "summary": "재원이생일"
- },
- {
-  "end": {
-   "date": "2028-02-25"
-  },
-  "id": "e141mvd8isvmbegpf5cifjucn0",
-  "start": {
-   "date": "2028-02-24"
-  },
-  "summary": "강장로님 생신"
- },
- {
-  "end": {
-   "date": "2028-02-25"
-  },
-  "id": "g1l4katera38lrcjlo1gvs9kbg",
-  "start": {
-   "date": "2028-02-24"
-  },
-  "summary": "강장로님생신"
- },
- {
-  "end": {
-   "date": "2028-02-25"
-  },
-  "id": "gaini1vggsd15lrdfls2uacvns",
-  "start": {
-   "date": "2028-02-24"
-  },
-  "summary": "강장로님생신"
- },
- {
-  "end": {
-   "date": "2028-02-25"
-  },
-  "id": "v1o2pfofdti737978fphuf1plg",
-  "start": {
-   "date": "2028-02-24"
-  },
-  "summary": "강장로님 생신"
- },
- {
-  "end": {
-   "date": "2028-03-23"
-  },
-  "id": "6him6c1i6grj2b9h6oo34b9k61hmcb9o6sq62b9n6hj6cdb26lh6apj16g_20280322",
-  "start": {
-   "date": "2028-03-22"
-  },
-  "summary": "지연이 생일"
  },
  {
   "end": {
@@ -11337,6 +11245,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-01-02T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -11347,6 +11256,49 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "음력 12월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-01-04"
+  },
+  "id": "a3c6auscknn387gs542t6note0",
+  "start": {
+   "date": "2028-01-03"
+  },
+  "summary": "곽권사님 생신"
+ },
+ {
+  "end": {
+   "date": "2028-01-04"
+  },
+  "id": "3pqblm3miggg83nmq02qjfpc3g",
+  "start": {
+   "date": "2028-01-03"
+  },
+  "summary": "곽여사생신"
+ },
+ {
+  "description": "음력 12월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-01-04"
+  },
+  "id": "d8jc0skdjom1hl9u7oerlq7qas",
+  "start": {
+   "date": "2028-01-03"
+  },
+  "summary": "곽여사생신"
+ },
+ {
+  "description": "음력 12월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-01-04"
+  },
+  "id": "gh7fp8vmtp0bhf5g5f5ppu7r38",
+  "start": {
+   "date": "2028-01-03"
+  },
+  "summary": "곽여사생신"
  },
  {
   "end": {
@@ -11458,6 +11410,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-01-10"
+  },
+  "id": "20280109_qi4g7u5n7eqnl0n4mcl5rpmmu0",
+  "start": {
+   "date": "2028-01-09"
+  },
+  "summary": "Asarah B'Tevet (Tenth of Tevet)"
+ },
+ {
+  "end": {
    "dateTime": "2028-01-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -11469,6 +11431,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-01-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -11599,6 +11562,38 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "새가족부 모임 "
  },
  {
+  "description": "음력 12월20 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-01-17"
+  },
+  "id": "1oevfm1hm970k4l9ibvlrpo2pg",
+  "start": {
+   "date": "2028-01-16"
+  },
+  "summary": "성수씨 생일"
+ },
+ {
+  "description": "음력 12월20 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-01-17"
+  },
+  "id": "cnvae826m64ta7bi2e27vd3l48",
+  "start": {
+   "date": "2028-01-16"
+  },
+  "summary": "성수씨 생일"
+ },
+ {
+  "end": {
+   "date": "2028-01-17"
+  },
+  "id": "rii49l1hiojo5m3rkunjetppj0",
+  "start": {
+   "date": "2028-01-16"
+  },
+  "summary": "성수씨 생일"
+ },
+ {
   "end": {
    "dateTime": "2028-01-16T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -11611,6 +11606,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-01-16T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -11741,6 +11737,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-01-23T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -11763,6 +11760,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-01-27"
+  },
+  "id": "20280126_ieqb9tkm1pvnr3q9hul7ckklik",
+  "start": {
+   "date": "2028-01-26"
+  },
+  "summary": "설날"
  },
  {
   "end": {
@@ -11811,6 +11819,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "수요밤 기도회/까페"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-01-28"
+  },
+  "id": "20280127_5gsqa47dck251osg79mvi09k14",
+  "start": {
+   "date": "2028-01-27"
+  },
+  "summary": "설날 연휴"
  },
  {
   "end": {
@@ -11873,6 +11892,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-01-30T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12025,6 +12045,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-02-06T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12035,6 +12056,26 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-02-09"
+  },
+  "id": "brk3b3057i73vanru6tij6i904_20280208",
+  "start": {
+   "date": "2028-02-08"
+  },
+  "summary": "강현주전도사 돌파의 통로님의 생일"
+ },
+ {
+  "end": {
+   "date": "2028-02-09"
+  },
+  "id": "vjgngj1kli3aasvqbsl4qeen6s_20280208",
+  "start": {
+   "date": "2028-02-08"
+  },
+  "summary": "생일 축하합니다!"
  },
  {
   "end": {
@@ -12110,6 +12151,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-02-12"
+  },
+  "id": "6os3ed1iccs3ebb36cp64b9k6kr3ib9ocph3cb9mccojgdr36hj3ee1ic8_20280211",
+  "start": {
+   "date": "2028-02-11"
+  },
+  "summary": "재원이생일"
+ },
+ {
+  "end": {
    "dateTime": "2028-02-11T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -12131,6 +12182,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "금요 응답의 밤"
+ },
+ {
+  "end": {
+   "date": "2028-02-13"
+  },
+  "id": "20280212_v1mc6q15s13v176d59napp6k2g",
+  "start": {
+   "date": "2028-02-12"
+  },
+  "summary": "Tu Bishvat"
  },
  {
   "end": {
@@ -12157,6 +12218,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-02-13T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12287,6 +12349,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-02-20T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12359,6 +12422,49 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "수요밤 기도회/까페"
  },
  {
+  "description": "음력 01월29 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-02-25"
+  },
+  "id": "e141mvd8isvmbegpf5cifjucn0",
+  "start": {
+   "date": "2028-02-24"
+  },
+  "summary": "강장로님 생신"
+ },
+ {
+  "description": "음력 01월29 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-02-25"
+  },
+  "id": "v1o2pfofdti737978fphuf1plg",
+  "start": {
+   "date": "2028-02-24"
+  },
+  "summary": "강장로님 생신"
+ },
+ {
+  "end": {
+   "date": "2028-02-25"
+  },
+  "id": "g1l4katera38lrcjlo1gvs9kbg",
+  "start": {
+   "date": "2028-02-24"
+  },
+  "summary": "강장로님생신"
+ },
+ {
+  "description": "음력 01월29 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-02-25"
+  },
+  "id": "gaini1vggsd15lrdfls2uacvns",
+  "start": {
+   "date": "2028-02-24"
+  },
+  "summary": "강장로님생신"
+ },
+ {
   "end": {
    "dateTime": "2028-02-24T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12429,6 +12535,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-02-27T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12451,6 +12558,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-03-02"
+  },
+  "id": "20280301_p1b35b645gv65lvruga01mv6g0",
+  "start": {
+   "date": "2028-03-01"
+  },
+  "summary": "삼일절"
  },
  {
   "end": {
@@ -12581,6 +12699,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-03-05T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12654,6 +12773,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-03-10"
+  },
+  "id": "20280309_7qbmkde2ofo7d8elkhukjjqrcg",
+  "start": {
+   "date": "2028-03-09"
+  },
+  "summary": "Fast of Esther"
+ },
+ {
+  "end": {
    "dateTime": "2028-03-09T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -12690,6 +12819,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-03-12"
+  },
+  "id": "20280311_56h1jaq2udcoailjuq87upnrqk",
+  "start": {
+   "date": "2028-03-11"
+  },
+  "summary": "Purim Eve"
+ },
+ {
+  "end": {
    "dateTime": "2028-03-11T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -12699,6 +12838,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-03-13"
+  },
+  "id": "20280312_653a9ha9h1hkuaa2dk6ntmhvv0",
+  "start": {
+   "date": "2028-03-12"
+  },
+  "summary": "Purim"
  },
  {
   "end": {
@@ -12713,6 +12862,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-03-12T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12723,6 +12873,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-03-14"
+  },
+  "id": "20280313_pdh6q8tv6kihhoelp2dagfo2fc",
+  "start": {
+   "date": "2028-03-13"
+  },
+  "summary": "Shushan Purim"
  },
  {
   "end": {
@@ -12843,6 +13003,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-03-19T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -12865,6 +13026,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-03-23"
+  },
+  "id": "6him6c1i6grj2b9h6oo34b9k61hmcb9o6sq62b9n6hj6cdb26lh6apj16g_20280322",
+  "start": {
+   "date": "2028-03-22"
+  },
+  "summary": "지연이 생일"
  },
  {
   "end": {
@@ -12985,6 +13156,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-03-26T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -13082,376 +13254,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2028-04-11"
-  },
-  "id": "20280410_u4lcft2tc2n1i260hk23a6g4ts",
-  "start": {
-   "date": "2028-04-10"
-  },
-  "summary": "Passover Eve"
- },
- {
-  "end": {
-   "date": "2028-04-12"
-  },
-  "id": "20280411_ikoalf9u5vtr7mgf4gpt5la44o",
-  "start": {
-   "date": "2028-04-11"
-  },
-  "summary": "Passover (Day 1)"
- },
- {
-  "end": {
-   "date": "2028-04-13"
-  },
-  "id": "20280412_70la8mfl9qslndh6o13o53v1mc",
-  "start": {
-   "date": "2028-04-12"
-  },
-  "summary": "Passover (Day 2)"
- },
- {
-  "end": {
-   "date": "2028-04-14"
-  },
-  "id": "20280413_jcae4chgdtans6794ogi22og04",
-  "start": {
-   "date": "2028-04-13"
-  },
-  "summary": "Passover (Day 3)"
- },
- {
-  "end": {
-   "date": "2028-04-15"
-  },
-  "id": "20280414_57dd9aqv20031qh397on3q17e0",
-  "start": {
-   "date": "2028-04-14"
-  },
-  "summary": "Passover (Day 4)"
- },
- {
-  "end": {
-   "date": "2028-04-16"
-  },
-  "id": "20280415_ea8un2icj5a6shvgtmdufk4tbk",
-  "start": {
-   "date": "2028-04-15"
-  },
-  "summary": "Passover (Day 5)"
- },
- {
-  "end": {
-   "date": "2028-04-17"
-  },
-  "id": "20280416_lh30kc03nhgsslohk1hngai3tk",
-  "start": {
-   "date": "2028-04-16"
-  },
-  "summary": "Passover (Day 6)"
- },
- {
-  "end": {
-   "date": "2028-04-18"
-  },
-  "id": "20280417_a11vrv84pnlpn96kr80qh66g68",
-  "start": {
-   "date": "2028-04-17"
-  },
-  "summary": "Passover (Day 7)"
- },
- {
-  "end": {
-   "date": "2028-04-25"
-  },
-  "id": "20280424_6d2ejg4g8q76vvimcch1lmqs3s",
-  "start": {
-   "date": "2028-04-24"
-  },
-  "summary": "Yom HaShoah"
- },
- {
-  "end": {
-   "date": "2028-05-02"
-  },
-  "id": "20280501_2c8ibi0vqmtv76f4fq0cmib1q0",
-  "start": {
-   "date": "2028-05-01"
-  },
-  "summary": "Yom HaZikaron"
- },
- {
-  "end": {
-   "date": "2028-05-03"
-  },
-  "id": "20280502_053vo855pb51qtnb88mm00tdms",
-  "start": {
-   "date": "2028-05-02"
-  },
-  "summary": "Yom HaAtzmaut"
- },
- {
-  "end": {
-   "date": "2028-05-15"
-  },
-  "id": "20280514_dsrmjlecc6rv0rfom6laj3n9gc",
-  "start": {
-   "date": "2028-05-14"
-  },
-  "summary": "Lag BaOmer"
- },
- {
-  "end": {
-   "date": "2028-05-25"
-  },
-  "id": "20280524_4onclapi2ob7e1r588k44ai4jc",
-  "start": {
-   "date": "2028-05-24"
-  },
-  "summary": "Memorial Day for Ethiopian Jews"
- },
- {
-  "end": {
-   "date": "2028-05-25"
-  },
-  "id": "20280524_sm0c1g21lrvbe8dfoju6kmgl8o",
-  "start": {
-   "date": "2028-05-24"
-  },
-  "summary": "Jerusalem Day"
- },
- {
-  "end": {
-   "date": "2028-05-31"
-  },
-  "id": "20280530_cr9920atqnu43pgk2stnoti00g",
-  "start": {
-   "date": "2028-05-30"
-  },
-  "summary": "Shavuot Eve"
- },
- {
-  "end": {
-   "date": "2028-06-01"
-  },
-  "id": "20280531_vsesaca3hq0v22se9gpml41a58",
-  "start": {
-   "date": "2028-05-31"
-  },
-  "summary": "Shavuot"
- },
- {
-  "end": {
-   "date": "2028-04-06"
-  },
-  "id": "20280405_h66ckjbj04mqup6vubuhsmjjag",
-  "start": {
-   "date": "2028-04-05"
-  },
-  "summary": "식목일"
- },
- {
-  "end": {
-   "date": "2028-05-02"
-  },
-  "id": "20280501_b8m48m4ulb1q3uhnv9tbsfl130",
-  "start": {
-   "date": "2028-05-01"
-  },
-  "summary": "노동절"
- },
- {
-  "end": {
-   "date": "2028-05-03"
-  },
-  "id": "20280502_kl4tkh4tuvjqnoeht682ft2el4",
-  "start": {
-   "date": "2028-05-02"
-  },
-  "summary": "부처님오신날"
- },
- {
-  "end": {
-   "date": "2028-05-06"
-  },
-  "id": "20280505_dnsluqi3mn1cpadki68o7ji74k",
-  "start": {
-   "date": "2028-05-05"
-  },
-  "summary": "어린이날"
- },
- {
-  "end": {
-   "date": "2028-05-09"
-  },
-  "id": "20280508_1uvjhpnhejf8nb60njqfpoo70k",
-  "start": {
-   "date": "2028-05-08"
-  },
-  "summary": "어버이날"
- },
- {
-  "end": {
-   "date": "2028-05-16"
-  },
-  "id": "20280515_17bdn6m4utjglk53dpbqelt9bg",
-  "start": {
-   "date": "2028-05-15"
-  },
-  "summary": "스승의날"
- },
- {
-  "end": {
-   "date": "2028-06-07"
-  },
-  "id": "20280606_8vstmrlq94n4h2v6fqrbm42m80",
-  "start": {
-   "date": "2028-06-06"
-  },
-  "summary": "현충일"
- },
- {
-  "end": {
-   "date": "2028-04-03"
-  },
-  "id": "sgap2it8vckq3afqa4ch78rt7k_20280402",
-  "start": {
-   "date": "2028-04-02"
-  },
-  "summary": "방울이생일"
- },
- {
-  "end": {
-   "date": "2028-04-04"
-  },
-  "id": "915pheq49jkk8udu5lpoj6hee4",
-  "start": {
-   "date": "2028-04-03"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2028-04-04"
-  },
-  "id": "is450isf7dn4j849ha4hu0ik7s",
-  "start": {
-   "date": "2028-04-03"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2028-04-04"
-  },
-  "id": "jdespg3h5qlcrkrki84i1g1ij4",
-  "start": {
-   "date": "2028-04-03"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2028-04-04"
-  },
-  "id": "rf1jmf46l68gmnard7g8h449ac",
-  "start": {
-   "date": "2028-04-03"
-  },
-  "summary": "시아버지 생신"
- },
- {
-  "end": {
-   "date": "2028-04-10"
-  },
-  "id": "6cqj2d3268sj0b9h6opj4b9k6hj3ebb26kp64b9nc5hjedpp6tj64p9i6g_20280409",
-  "start": {
-   "date": "2028-04-09"
-  },
-  "summary": "하은이생일 [!]"
- },
- {
-  "end": {
-   "date": "2028-04-16"
-  },
-  "id": "71j68d9lc8q6cb9kc8rm4b9k6kq3gbb1chijebb6c4r30e9l60p3gchkck",
-  "start": {
-   "date": "2028-04-15"
-  },
-  "summary": "성은이 결혼식"
- },
- {
-  "end": {
-   "date": "2028-05-02"
-  },
-  "id": "6bs84hilegahk5r3ooqucmgakg",
-  "start": {
-   "date": "2028-05-01"
-  },
-  "summary": "전장금여사생신"
- },
- {
-  "end": {
-   "date": "2028-05-02"
-  },
-  "id": "9k9bkli4uct6i4v9595rkadeb0",
-  "start": {
-   "date": "2028-05-01"
-  },
-  "summary": "장금여사생신"
- },
- {
-  "end": {
-   "date": "2028-05-02"
-  },
-  "id": "iuf153fu8u9kk8u52ju3qm69bs",
-  "start": {
-   "date": "2028-05-01"
-  },
-  "summary": "전권사님 생신"
- },
- {
-  "end": {
-   "date": "2028-05-02"
-  },
-  "id": "n0soha9vg6761g90iidc8fvhlc",
-  "start": {
-   "date": "2028-05-01"
-  },
-  "summary": "전장금여사 생신"
- },
- {
-  "end": {
-   "date": "2028-05-04"
-  },
-  "id": "6ssjicpl65gm6b9m64o30b9k68sjgbb1c8q36b9i64p38cpi6ks6coj56k_20280503",
-  "start": {
-   "date": "2028-05-03"
-  },
-  "summary": "결혼기념일"
- },
- {
-  "end": {
-   "date": "2028-06-19"
-  },
-  "id": "c5j32c1o74p3gb9g6lh68b9k65j62b9p71hj4b9p6so3gpb275gjgphp64_20280618",
-  "start": {
-   "date": "2028-06-18"
-  },
-  "summary": "제부생일"
- },
- {
-  "end": {
-   "date": "2028-06-28"
-  },
-  "id": "coqj4dhm68om8b9i6di62b9k70r3eb9p6ko68bb374s32pb175h3cdhn6k_20280627",
-  "start": {
-   "date": "2028-06-27"
-  },
-  "summary": "김집사생일 [!]"
- },
- {
-  "end": {
    "date": "2028-04-02"
   },
   "id": "60sj0dr5cgo6ab9i70ojeb9k71hmcb9pcgpj8bb268s62or3cpj32cpmcc_20280401",
@@ -13476,6 +13278,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2028-04-03"
   },
+  "id": "sgap2it8vckq3afqa4ch78rt7k_20280402",
+  "start": {
+   "date": "2028-04-02"
+  },
+  "summary": "방울이생일"
+ },
+ {
+  "end": {
+   "date": "2028-04-03"
+  },
   "id": "75hm4db374rjib9o6krj4b9k6cr6ab9o6ks66b9m61j3ic9ocgq3cor16k_20280402",
   "start": {
    "date": "2028-04-02"
@@ -13495,6 +13307,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-04-02T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -13507,6 +13320,49 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "음력 03월09 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-04-04"
+  },
+  "id": "915pheq49jkk8udu5lpoj6hee4",
+  "start": {
+   "date": "2028-04-03"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
+  "description": "음력 03월09 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-04-04"
+  },
+  "id": "is450isf7dn4j849ha4hu0ik7s",
+  "start": {
+   "date": "2028-04-03"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
+  "description": "음력 03월09 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-04-04"
+  },
+  "id": "jdespg3h5qlcrkrki84i1g1ij4",
+  "start": {
+   "date": "2028-04-03"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
+  "end": {
+   "date": "2028-04-04"
+  },
+  "id": "rf1jmf46l68gmnard7g8h449ac",
+  "start": {
+   "date": "2028-04-03"
+  },
+  "summary": "시아버지 생신"
+ },
+ {
   "end": {
    "dateTime": "2028-04-04T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -13517,6 +13373,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2028-04-06"
+  },
+  "id": "20280405_h66ckjbj04mqup6vubuhsmjjag",
+  "start": {
+   "date": "2028-04-05"
+  },
+  "summary": "식목일"
  },
  {
   "end": {
@@ -13626,6 +13493,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-04-10"
+  },
+  "id": "6cqj2d3268sj0b9h6opj4b9k6hj3ebb26kp64b9nc5hjedpp6tj64p9i6g_20280409",
+  "start": {
+   "date": "2028-04-09"
+  },
+  "summary": "하은이생일 [!]"
+ },
+ {
+  "end": {
    "dateTime": "2028-04-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -13637,6 +13514,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-04-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -13650,6 +13528,26 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-04-11"
+  },
+  "id": "20280410_u4lcft2tc2n1i260hk23a6g4ts",
+  "start": {
+   "date": "2028-04-10"
+  },
+  "summary": "Passover Eve"
+ },
+ {
+  "end": {
+   "date": "2028-04-12"
+  },
+  "id": "20280411_ikoalf9u5vtr7mgf4gpt5la44o",
+  "start": {
+   "date": "2028-04-11"
+  },
+  "summary": "Passover (Day 1)"
+ },
+ {
+  "end": {
    "dateTime": "2028-04-11T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -13659,6 +13557,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-04-13"
+  },
+  "id": "20280412_70la8mfl9qslndh6o13o53v1mc",
+  "start": {
+   "date": "2028-04-12"
+  },
+  "summary": "Passover (Day 2)"
  },
  {
   "end": {
@@ -13710,6 +13618,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-04-14"
+  },
+  "id": "20280413_jcae4chgdtans6794ogi22og04",
+  "start": {
+   "date": "2028-04-13"
+  },
+  "summary": "Passover (Day 3)"
+ },
+ {
+  "end": {
    "dateTime": "2028-04-13T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -13719,6 +13637,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2028-04-15"
+  },
+  "id": "20280414_57dd9aqv20031qh397on3q17e0",
+  "start": {
+   "date": "2028-04-14"
+  },
+  "summary": "Passover (Day 4)"
  },
  {
   "end": {
@@ -13746,6 +13674,26 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-04-16"
+  },
+  "id": "20280415_ea8un2icj5a6shvgtmdufk4tbk",
+  "start": {
+   "date": "2028-04-15"
+  },
+  "summary": "Passover (Day 5)"
+ },
+ {
+  "end": {
+   "date": "2028-04-16"
+  },
+  "id": "71j68d9lc8q6cb9kc8rm4b9k6kq3gbb1chijebb6c4r30e9l60p3gchkck",
+  "start": {
+   "date": "2028-04-15"
+  },
+  "summary": "성은이 결혼식"
+ },
+ {
+  "end": {
    "dateTime": "2028-04-15T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -13755,6 +13703,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-04-17"
+  },
+  "id": "20280416_lh30kc03nhgsslohk1hngai3tk",
+  "start": {
+   "date": "2028-04-16"
+  },
+  "summary": "Passover (Day 6)"
  },
  {
   "end": {
@@ -13779,6 +13737,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-04-16T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -13789,6 +13748,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-04-18"
+  },
+  "id": "20280417_a11vrv84pnlpn96kr80qh66g68",
+  "start": {
+   "date": "2028-04-17"
+  },
+  "summary": "Passover (Day 7)"
  },
  {
   "end": {
@@ -13909,6 +13878,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-04-23T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -13919,6 +13889,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-04-25"
+  },
+  "id": "20280424_6d2ejg4g8q76vvimcch1lmqs3s",
+  "start": {
+   "date": "2028-04-24"
+  },
+  "summary": "Yom HaShoah"
  },
  {
   "end": {
@@ -14041,6 +14021,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-04-30T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -14054,6 +14035,91 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-05-02"
+  },
+  "id": "20280501_2c8ibi0vqmtv76f4fq0cmib1q0",
+  "start": {
+   "date": "2028-05-01"
+  },
+  "summary": "Yom HaZikaron"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-05-02"
+  },
+  "id": "20280501_b8m48m4ulb1q3uhnv9tbsfl130",
+  "start": {
+   "date": "2028-05-01"
+  },
+  "summary": "노동절"
+ },
+ {
+  "end": {
+   "date": "2028-05-02"
+  },
+  "id": "9k9bkli4uct6i4v9595rkadeb0",
+  "start": {
+   "date": "2028-05-01"
+  },
+  "summary": "장금여사생신"
+ },
+ {
+  "description": "음력 04월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-05-02"
+  },
+  "id": "iuf153fu8u9kk8u52ju3qm69bs",
+  "start": {
+   "date": "2028-05-01"
+  },
+  "summary": "전권사님 생신"
+ },
+ {
+  "description": "음력 04월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-05-02"
+  },
+  "id": "n0soha9vg6761g90iidc8fvhlc",
+  "start": {
+   "date": "2028-05-01"
+  },
+  "summary": "전장금여사 생신"
+ },
+ {
+  "description": "음력 04월07 일 기념일 반복입니다.",
+  "end": {
+   "date": "2028-05-02"
+  },
+  "id": "6bs84hilegahk5r3ooqucmgakg",
+  "start": {
+   "date": "2028-05-01"
+  },
+  "summary": "전장금여사생신"
+ },
+ {
+  "end": {
+   "date": "2028-05-03"
+  },
+  "id": "20280502_053vo855pb51qtnb88mm00tdms",
+  "start": {
+   "date": "2028-05-02"
+  },
+  "summary": "Yom HaAtzmaut"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-05-03"
+  },
+  "id": "20280502_kl4tkh4tuvjqnoeht682ft2el4",
+  "start": {
+   "date": "2028-05-02"
+  },
+  "summary": "부처님오신날"
+ },
+ {
+  "end": {
    "dateTime": "2028-05-02T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -14063,6 +14129,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-05-04"
+  },
+  "id": "6ssjicpl65gm6b9m64o30b9k68sjgbb1c8q36b9i64p38cpi6ks6coj56k_20280503",
+  "start": {
+   "date": "2028-05-03"
+  },
+  "summary": "결혼기념일"
  },
  {
   "end": {
@@ -14123,6 +14199,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-05-06"
+  },
+  "id": "20280505_dnsluqi3mn1cpadki68o7ji74k",
+  "start": {
+   "date": "2028-05-05"
+  },
+  "summary": "어린이날"
  },
  {
   "end": {
@@ -14193,6 +14280,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-05-07T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -14203,6 +14291,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2028-05-09"
+  },
+  "id": "20280508_1uvjhpnhejf8nb60njqfpoo70k",
+  "start": {
+   "date": "2028-05-08"
+  },
+  "summary": "어버이날"
  },
  {
   "end": {
@@ -14314,6 +14413,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-05-15"
+  },
+  "id": "20280514_dsrmjlecc6rv0rfom6laj3n9gc",
+  "start": {
+   "date": "2028-05-14"
+  },
+  "summary": "Lag BaOmer"
+ },
+ {
+  "end": {
    "dateTime": "2028-05-14T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -14325,6 +14434,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-05-14T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -14335,6 +14445,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2028-05-16"
+  },
+  "id": "20280515_17bdn6m4utjglk53dpbqelt9bg",
+  "start": {
+   "date": "2028-05-15"
+  },
+  "summary": "스승의날"
  },
  {
   "end": {
@@ -14455,6 +14576,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-05-21T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -14477,6 +14599,26 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-05-25"
+  },
+  "id": "20280524_sm0c1g21lrvbe8dfoju6kmgl8o",
+  "start": {
+   "date": "2028-05-24"
+  },
+  "summary": "Jerusalem Day"
+ },
+ {
+  "end": {
+   "date": "2028-05-25"
+  },
+  "id": "20280524_4onclapi2ob7e1r588k44ai4jc",
+  "start": {
+   "date": "2028-05-24"
+  },
+  "summary": "Memorial Day for Ethiopian Jews"
  },
  {
   "end": {
@@ -14597,6 +14739,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-05-28T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -14610,6 +14753,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-05-31"
+  },
+  "id": "20280530_cr9920atqnu43pgk2stnoti00g",
+  "start": {
+   "date": "2028-05-30"
+  },
+  "summary": "Shavuot Eve"
+ },
+ {
+  "end": {
    "dateTime": "2028-05-30T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -14619,6 +14772,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-06-01"
+  },
+  "id": "20280531_vsesaca3hq0v22se9gpml41a58",
+  "start": {
+   "date": "2028-05-31"
+  },
+  "summary": "Shavuot"
  },
  {
   "end": {
@@ -14747,6 +14910,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-06-04T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -14757,6 +14921,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-06-07"
+  },
+  "id": "20280606_8vstmrlq94n4h2v6fqrbm42m80",
+  "start": {
+   "date": "2028-06-06"
+  },
+  "summary": "현충일"
  },
  {
   "end": {
@@ -14879,6 +15054,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-06-11T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -15010,6 +15186,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-06-19"
+  },
+  "id": "c5j32c1o74p3gb9g6lh68b9k65j62b9p71hj4b9p6so3gpb275gjgphp64_20280618",
+  "start": {
+   "date": "2028-06-18"
+  },
+  "summary": "제부생일"
+ },
+ {
+  "end": {
    "dateTime": "2028-06-18T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -15021,6 +15207,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-06-18T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -15151,6 +15338,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-06-25T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -15161,6 +15349,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-06-28"
+  },
+  "id": "coqj4dhm68om8b9i6di62b9k70r3eb9p6ko68bb374s32pb175h3cdhn6k_20280627",
+  "start": {
+   "date": "2028-06-27"
+  },
+  "summary": "김집사생일 [!]"
  },
  {
   "end": {
@@ -15260,156 +15458,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2028-07-12"
-  },
-  "id": "20280711_e2pkl26o24f0rvocemqh6acj4o",
-  "start": {
-   "date": "2028-07-11"
-  },
-  "summary": "17th of Tammuz"
- },
- {
-  "end": {
-   "date": "2028-08-01"
-  },
-  "id": "20280731_9so3418tko3otegmo1u6su1kjc",
-  "start": {
-   "date": "2028-07-31"
-  },
-  "summary": "Tisha B'Av Eve"
- },
- {
-  "end": {
-   "date": "2028-08-02"
-  },
-  "id": "20280801_o69nf7fatdc5odu9egpcgng2ak",
-  "start": {
-   "date": "2028-08-01"
-  },
-  "summary": "Tisha B'Av"
- },
- {
-  "end": {
-   "date": "2028-09-21"
-  },
-  "id": "20280920_b07jkitu8avfrgtc16087vqoss",
-  "start": {
-   "date": "2028-09-20"
-  },
-  "summary": "Rosh Hashana Eve"
- },
- {
-  "end": {
-   "date": "2028-09-22"
-  },
-  "id": "20280921_rk9tl9raq4vnvqu8fcktq8g6v0",
-  "start": {
-   "date": "2028-09-21"
-  },
-  "summary": "Rosh Hashana"
- },
- {
-  "end": {
-   "date": "2028-09-23"
-  },
-  "id": "20280922_kapbagjo9gkt5savlpg4c1ht3o",
-  "start": {
-   "date": "2028-09-22"
-  },
-  "summary": "Rosh Hashana (Day 2)"
- },
- {
-  "end": {
-   "date": "2028-09-25"
-  },
-  "id": "20280924_e3rhho9tt4f6fm43us51u3afas",
-  "start": {
-   "date": "2028-09-24"
-  },
-  "summary": "Gedaliah Fast"
- },
- {
-  "end": {
-   "date": "2028-09-30"
-  },
-  "id": "20280929_ip7ekoii56k6d1ci4gv8in9pgs",
-  "start": {
-   "date": "2028-09-29"
-  },
-  "summary": "Yom Kippur Eve"
- },
- {
-  "end": {
-   "date": "2028-10-01"
-  },
-  "id": "20280930_bnujj07ba13u5555p6h5vf5vbk",
-  "start": {
-   "date": "2028-09-30"
-  },
-  "summary": "Yom Kippur"
- },
- {
-  "end": {
-   "date": "2028-07-18"
-  },
-  "id": "20280717_ovqrdtu8s37tujlvvbo2fgos6c",
-  "start": {
-   "date": "2028-07-17"
-  },
-  "summary": "제헌절"
- },
- {
-  "end": {
-   "date": "2028-08-16"
-  },
-  "id": "20280815_27mpdpjvvm3p4aas71d0e1fl14",
-  "start": {
-   "date": "2028-08-15"
-  },
-  "summary": "광복절"
- },
- {
-  "end": {
-   "date": "2028-07-12"
-  },
-  "id": "cgr6ceb469j3ebb6c5gj4b9kc5ij8b9o68qjebb56pj64pb274r38p1occ_20280711",
-  "start": {
-   "date": "2028-07-11"
-  },
-  "summary": "성은이 생일 [!]"
- },
- {
-  "end": {
-   "date": "2028-07-23"
-  },
-  "id": "70s3cd346hijeb9lcoojgb9kc4rmab9o6ss3cbb4cos62ob16sq62oj26c_20280722",
-  "start": {
-   "date": "2028-07-22"
-  },
-  "summary": "유성암목사 생일"
- },
- {
-  "end": {
-   "date": "2028-07-29"
-  },
-  "id": "6sqj6cj270pj2b9iccrjab9kcop3ab9pclgm8b9k61i36d1k68rj0p9gcc_20280728",
-  "start": {
-   "date": "2028-07-28"
-  },
-  "summary": "시원이 생일"
- },
- {
-  "end": {
-   "date": "2028-08-27"
-  },
-  "id": "cgqjid1n6lj68b9jchh6cb9k61ijcb9p60o64bb374p3ap3461h66eb168_20280826",
-  "start": {
-   "date": "2028-08-26"
-  },
-  "summary": "예리생일"
- },
- {
-  "end": {
    "date": "2028-07-02"
   },
   "id": "60sj0dr5cgo6ab9i70ojeb9k71hmcb9pcgpj8bb268s62or3cpj32cpmcc_20280701",
@@ -15453,6 +15501,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-07-02T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -15595,6 +15644,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-07-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -15605,6 +15655,26 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-07-12"
+  },
+  "id": "20280711_e2pkl26o24f0rvocemqh6acj4o",
+  "start": {
+   "date": "2028-07-11"
+  },
+  "summary": "17th of Tammuz"
+ },
+ {
+  "end": {
+   "date": "2028-07-12"
+  },
+  "id": "cgr6ceb469j3ebb6c5gj4b9kc5ij8b9o68qjebb56pj64pb274r38p1occ_20280711",
+  "start": {
+   "date": "2028-07-11"
+  },
+  "summary": "성은이 생일 [!]"
  },
  {
   "end": {
@@ -15737,6 +15807,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-07-16T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -15747,6 +15818,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-07-18"
+  },
+  "id": "20280717_ovqrdtu8s37tujlvvbo2fgos6c",
+  "start": {
+   "date": "2028-07-17"
+  },
+  "summary": "제헌절"
  },
  {
   "end": {
@@ -15834,6 +15916,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-07-23"
+  },
+  "id": "70s3cd346hijeb9lcoojgb9kc4rmab9o6ss3cbb4cos62ob16sq62oj26c_20280722",
+  "start": {
+   "date": "2028-07-22"
+  },
+  "summary": "유성암목사 생일"
+ },
+ {
+  "end": {
    "dateTime": "2028-07-22T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -15867,6 +15959,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-07-23T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -15952,6 +16045,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-07-29"
+  },
+  "id": "6sqj6cj270pj2b9iccrjab9kcop3ab9pclgm8b9k61i36d1k68rj0p9gcc_20280728",
+  "start": {
+   "date": "2028-07-28"
+  },
+  "summary": "시원이 생일"
+ },
+ {
+  "end": {
    "dateTime": "2028-07-28T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -15999,6 +16102,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-07-30T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -16009,6 +16113,26 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-08-01"
+  },
+  "id": "20280731_9so3418tko3otegmo1u6su1kjc",
+  "start": {
+   "date": "2028-07-31"
+  },
+  "summary": "Tisha B'Av Eve"
+ },
+ {
+  "end": {
+   "date": "2028-08-02"
+  },
+  "id": "20280801_o69nf7fatdc5odu9egpcgng2ak",
+  "start": {
+   "date": "2028-08-01"
+  },
+  "summary": "Tisha B'Av"
  },
  {
   "end": {
@@ -16151,6 +16275,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-08-06T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -16271,6 +16396,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": " ",
   "end": {
    "date": "2028-08-14"
   },
@@ -16293,6 +16419,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-08-13T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -16303,6 +16430,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-08-16"
+  },
+  "id": "20280815_27mpdpjvvm3p4aas71d0e1fl14",
+  "start": {
+   "date": "2028-08-15"
+  },
+  "summary": "광복절"
  },
  {
   "end": {
@@ -16423,6 +16561,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-08-20T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -16532,6 +16671,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-08-27"
+  },
+  "id": "cgqjid1n6lj68b9jchh6cb9k61ijcb9p60o64bb374p3ap3461h66eb168_20280826",
+  "start": {
+   "date": "2028-08-26"
+  },
+  "summary": "예리생일"
+ },
+ {
+  "end": {
    "dateTime": "2028-08-26T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -16565,6 +16714,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-08-27T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -16705,6 +16855,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-09-03T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -16837,6 +16988,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-09-10T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -16979,6 +17131,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-09-17T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -17001,6 +17154,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-09-21"
+  },
+  "id": "20280920_b07jkitu8avfrgtc16087vqoss",
+  "start": {
+   "date": "2028-09-20"
+  },
+  "summary": "Rosh Hashana Eve"
  },
  {
   "end": {
@@ -17040,6 +17203,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-09-22"
+  },
+  "id": "20280921_rk9tl9raq4vnvqu8fcktq8g6v0",
+  "start": {
+   "date": "2028-09-21"
+  },
+  "summary": "Rosh Hashana"
+ },
+ {
+  "end": {
    "dateTime": "2028-09-21T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17049,6 +17222,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2028-09-23"
+  },
+  "id": "20280922_kapbagjo9gkt5savlpg4c1ht3o",
+  "start": {
+   "date": "2028-09-22"
+  },
+  "summary": "Rosh Hashana (Day 2)"
  },
  {
   "end": {
@@ -17098,6 +17281,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-09-25"
+  },
+  "id": "20280924_e3rhho9tt4f6fm43us51u3afas",
+  "start": {
+   "date": "2028-09-24"
+  },
+  "summary": "Gedaliah Fast"
+ },
+ {
+  "end": {
    "dateTime": "2028-09-24T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17109,6 +17302,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-09-24T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -17194,6 +17388,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-09-30"
+  },
+  "id": "20280929_ip7ekoii56k6d1ci4gv8in9pgs",
+  "start": {
+   "date": "2028-09-29"
+  },
+  "summary": "Yom Kippur Eve"
+ },
+ {
+  "end": {
    "dateTime": "2028-09-29T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17218,6 +17422,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-10-01"
+  },
+  "id": "20280930_bnujj07ba13u5555p6h5vf5vbk",
+  "start": {
+   "date": "2028-09-30"
+  },
+  "summary": "Yom Kippur"
+ },
+ {
+  "end": {
    "dateTime": "2028-09-30T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17229,196 +17443,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2028-10-05"
-  },
-  "id": "20281004_g1dope6opm29765ko9jar34reo",
-  "start": {
-   "date": "2028-10-04"
-  },
-  "summary": "Sukkot Eve"
- },
- {
-  "end": {
-   "date": "2028-10-06"
-  },
-  "id": "20281005_jqqgsj8uvu51vkkbqljijcqa2k",
-  "start": {
-   "date": "2028-10-05"
-  },
-  "summary": "Sukkot (Day 1)"
- },
- {
-  "end": {
-   "date": "2028-10-07"
-  },
-  "id": "20281006_vpvltttdgl1i2jp4g0m4prf4n0",
-  "start": {
-   "date": "2028-10-06"
-  },
-  "summary": "Sukkot (Day 2)"
- },
- {
-  "end": {
-   "date": "2028-10-08"
-  },
-  "id": "20281007_voj2732g95do1e4mrdl4nsqr3k",
-  "start": {
-   "date": "2028-10-07"
-  },
-  "summary": "Sukkot (Day 3)"
- },
- {
-  "end": {
-   "date": "2028-10-09"
-  },
-  "id": "20281008_mpu2shrnd9qk78rm1rs3djuuj8",
-  "start": {
-   "date": "2028-10-08"
-  },
-  "summary": "Sukkot (Day 4)"
- },
- {
-  "end": {
-   "date": "2028-10-10"
-  },
-  "id": "20281009_ocq8nap7dr392iic1v60nj3ul4",
-  "start": {
-   "date": "2028-10-09"
-  },
-  "summary": "Sukkot (Day 5)"
- },
- {
-  "end": {
-   "date": "2028-10-11"
-  },
-  "id": "20281010_0vjpjrb65fkvl02kslk4esog44",
-  "start": {
-   "date": "2028-10-10"
-  },
-  "summary": "Sukkot (Day 6)"
- },
- {
-  "end": {
-   "date": "2028-10-12"
-  },
-  "id": "20281011_5frgnkndhj5i0naippdonh7elo",
-  "start": {
-   "date": "2028-10-11"
-  },
-  "summary": "Sukkot (Day 7) / Hoshanah Rabah"
- },
- {
-  "end": {
-   "date": "2028-10-13"
-  },
-  "id": "20281012_3ur04lek97v8v5pfcujabsf1b0",
-  "start": {
-   "date": "2028-10-12"
-  },
-  "summary": "Shemini Atzeret / Simchat Torah"
- },
- {
-  "end": {
-   "date": "2028-11-19"
-  },
-  "id": "20281118_codpdj294g2fl9o8ofo7mnou48",
-  "start": {
-   "date": "2028-11-18"
-  },
-  "summary": "Sigd"
- },
- {
-  "end": {
-   "date": "2028-12-14"
-  },
-  "id": "20281213_qb3h7liklnla4l06v59j6najnk",
-  "start": {
-   "date": "2028-12-13"
-  },
-  "summary": "Hanukkah (Day 1)"
- },
- {
-  "end": {
-   "date": "2028-12-15"
-  },
-  "id": "20281214_7g0eaq5harjhsamgk8tdraagfo",
-  "start": {
-   "date": "2028-12-14"
-  },
-  "summary": "Hanukkah (Day 2)"
- },
- {
-  "end": {
-   "date": "2028-12-16"
-  },
-  "id": "20281215_pak0enur87ioc4qkcuo4q3olq0",
-  "start": {
-   "date": "2028-12-15"
-  },
-  "summary": "Hanukkah (Day 3)"
- },
- {
-  "end": {
-   "date": "2028-12-17"
-  },
-  "id": "20281216_gj4lbrg60j8lukgj9lbvpa3v7s",
-  "start": {
-   "date": "2028-12-16"
-  },
-  "summary": "Hanukkah (Day 4)"
- },
- {
-  "end": {
-   "date": "2028-12-18"
-  },
-  "id": "20281217_097nnmf2too62kt0ithin8j3kc",
-  "start": {
-   "date": "2028-12-17"
-  },
-  "summary": "Hanukkah (Day 5)"
- },
- {
-  "end": {
-   "date": "2028-12-19"
-  },
-  "id": "20281218_8b31cth019ds1tipvqa78adlgk",
-  "start": {
-   "date": "2028-12-18"
-  },
-  "summary": "Hanukkah (Day 6) / Rosh Chodesh Tevet"
- },
- {
-  "end": {
-   "date": "2028-12-20"
-  },
-  "id": "20281219_bcr1lael7no40v08q2j4ggpfa0",
-  "start": {
-   "date": "2028-12-19"
-  },
-  "summary": "Hanukkah (Day 7)"
- },
- {
-  "end": {
-   "date": "2028-12-21"
-  },
-  "id": "20281220_5gup2ugte13cv6qnlein7lid4c",
-  "start": {
-   "date": "2028-12-20"
-  },
-  "summary": "Hanukkah (Day 8)"
- },
- {
-  "end": {
-   "date": "2028-12-29"
-  },
-  "id": "20281228_3sjbdrg10bbt51foo1aa7jm024",
-  "start": {
-   "date": "2028-12-28"
-  },
-  "summary": "Asarah B'Tevet (Tenth of Tevet)"
- },
- {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
   "end": {
    "date": "2028-10-02"
   },
@@ -17427,146 +17452,6 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2028-10-01"
   },
   "summary": "국군의날"
- },
- {
-  "end": {
-   "date": "2028-10-03"
-  },
-  "id": "20281002_dbevjhb78v9n53qp8g9bm3b9fo",
-  "start": {
-   "date": "2028-10-02"
-  },
-  "summary": "추석 연휴"
- },
- {
-  "end": {
-   "date": "2028-10-04"
-  },
-  "id": "20281003_et78mc3m69slcmkaoiesaggjtc",
-  "start": {
-   "date": "2028-10-03"
-  },
-  "summary": "추석"
- },
- {
-  "end": {
-   "date": "2028-10-04"
-  },
-  "id": "20281003_oji3s4rdh4dgbjglfhm9a04p34",
-  "start": {
-   "date": "2028-10-03"
-  },
-  "summary": "개천절"
- },
- {
-  "end": {
-   "date": "2028-10-05"
-  },
-  "id": "20281004_0kdpofvkr0kc64u46dde9gjgbs",
-  "start": {
-   "date": "2028-10-04"
-  },
-  "summary": "추석 연휴"
- },
- {
-  "end": {
-   "date": "2028-10-10"
-  },
-  "id": "20281009_qhspotac9edm51ejuotg24mkq4",
-  "start": {
-   "date": "2028-10-09"
-  },
-  "summary": "한글날"
- },
- {
-  "end": {
-   "date": "2028-12-04"
-  },
-  "id": "20281203_u6540cur9d351026hegcba85ag",
-  "start": {
-   "date": "2028-12-03"
-  },
-  "summary": "국민주권의 날"
- },
- {
-  "end": {
-   "date": "2028-12-25"
-  },
-  "id": "20281224_36rdhq234s82q45i91us10t7p8",
-  "start": {
-   "date": "2028-12-24"
-  },
-  "summary": "크리스마스 이브"
- },
- {
-  "end": {
-   "date": "2028-12-26"
-  },
-  "id": "20281225_hgvvqamb3h2ja5leq6tl7ii3so",
-  "start": {
-   "date": "2028-12-25"
-  },
-  "summary": "크리스마스"
- },
- {
-  "end": {
-   "date": "2029-01-01"
-  },
-  "id": "20281231_jc6us2uhutgv9m9jf6fmp29nqo",
-  "start": {
-   "date": "2028-12-31"
-  },
-  "summary": "섣달 그믐날"
- },
- {
-  "end": {
-   "date": "2028-10-14"
-  },
-  "id": "coo3goj165im8b9ocoqj6b9k74q3cbb1clhm6b9o6cpjedhoccpm6e1hcc_20281013",
-  "start": {
-   "date": "2028-10-13"
-  },
-  "summary": "생일/윤종필목사"
- },
- {
-  "end": {
-   "date": "2028-10-17"
-  },
-  "id": "75j30oj16di68bb16grjgb9kcdh68b9o74o3gb9ocgqj4p9i75h66e1h6k_20281016",
-  "start": {
-   "date": "2028-10-16"
-  },
-  "summary": "오빠생일"
- },
- {
-  "end": {
-   "date": "2028-11-15"
-  },
-  "id": "fe7tmk7l1i4i1pp68n9ab514pg_20281114",
-  "start": {
-   "date": "2028-11-14"
-  },
-  "summary": "원로목사님 생신"
- },
- {
-  "end": {
-   "date": "2028-11-22"
-  },
-  "id": "knaoqrptpv8vvq86s5v72kuhp4_20281121",
-  "start": {
-   "date": "2028-11-21"
-  },
-  "summary": "시할머니기일"
- },
- {
-  "end": {
-   "date": "2028-12-14"
-  },
-  "id": "6th3coj164r36b9jc4p32b9k6oojebb1chimcb9g6sp30cr46so30ohh60_20281213",
-  "start": {
-   "date": "2028-12-13"
-  },
-  "summary": "동욱이생일"
  },
  {
   "end": {
@@ -17591,6 +17476,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-10-01T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -17603,6 +17489,39 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-10-03"
+  },
+  "id": "20281002_dbevjhb78v9n53qp8g9bm3b9fo",
+  "start": {
+   "date": "2028-10-02"
+  },
+  "summary": "추석 연휴"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-10-04"
+  },
+  "id": "20281003_oji3s4rdh4dgbjglfhm9a04p34",
+  "start": {
+   "date": "2028-10-03"
+  },
+  "summary": "개천절"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-10-04"
+  },
+  "id": "20281003_et78mc3m69slcmkaoiesaggjtc",
+  "start": {
+   "date": "2028-10-03"
+  },
+  "summary": "추석"
+ },
+ {
   "end": {
    "dateTime": "2028-10-03T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -17613,6 +17532,27 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-10-05"
+  },
+  "id": "20281004_g1dope6opm29765ko9jar34reo",
+  "start": {
+   "date": "2028-10-04"
+  },
+  "summary": "Sukkot Eve"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-10-05"
+  },
+  "id": "20281004_0kdpofvkr0kc64u46dde9gjgbs",
+  "start": {
+   "date": "2028-10-04"
+  },
+  "summary": "추석 연휴"
  },
  {
   "end": {
@@ -17664,6 +17604,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-10-06"
+  },
+  "id": "20281005_jqqgsj8uvu51vkkbqljijcqa2k",
+  "start": {
+   "date": "2028-10-05"
+  },
+  "summary": "Sukkot (Day 1)"
+ },
+ {
+  "end": {
    "dateTime": "2028-10-05T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17673,6 +17623,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2028-10-07"
+  },
+  "id": "20281006_vpvltttdgl1i2jp4g0m4prf4n0",
+  "start": {
+   "date": "2028-10-06"
+  },
+  "summary": "Sukkot (Day 2)"
  },
  {
   "end": {
@@ -17702,6 +17662,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2028-10-08"
   },
+  "id": "20281007_voj2732g95do1e4mrdl4nsqr3k",
+  "start": {
+   "date": "2028-10-07"
+  },
+  "summary": "Sukkot (Day 3)"
+ },
+ {
+  "end": {
+   "date": "2028-10-08"
+  },
   "id": "60sj0dr5cgo6ab9i70ojeb9k71hmcb9pcgpj8bb268s62or3cpj32cpmcc_20281007",
   "start": {
    "date": "2028-10-07"
@@ -17722,6 +17692,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-10-09"
+  },
+  "id": "20281008_mpu2shrnd9qk78rm1rs3djuuj8",
+  "start": {
+   "date": "2028-10-08"
+  },
+  "summary": "Sukkot (Day 4)"
+ },
+ {
+  "end": {
    "dateTime": "2028-10-08T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17733,6 +17713,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-10-08T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -17746,6 +17727,37 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-10-10"
+  },
+  "id": "20281009_ocq8nap7dr392iic1v60nj3ul4",
+  "start": {
+   "date": "2028-10-09"
+  },
+  "summary": "Sukkot (Day 5)"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-10-10"
+  },
+  "id": "20281009_qhspotac9edm51ejuotg24mkq4",
+  "start": {
+   "date": "2028-10-09"
+  },
+  "summary": "한글날"
+ },
+ {
+  "end": {
+   "date": "2028-10-11"
+  },
+  "id": "20281010_0vjpjrb65fkvl02kslk4esog44",
+  "start": {
+   "date": "2028-10-10"
+  },
+  "summary": "Sukkot (Day 6)"
+ },
+ {
+  "end": {
    "dateTime": "2028-10-10T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17755,6 +17767,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-10-12"
+  },
+  "id": "20281011_5frgnkndhj5i0naippdonh7elo",
+  "start": {
+   "date": "2028-10-11"
+  },
+  "summary": "Sukkot (Day 7) / Hoshanah Rabah"
  },
  {
   "end": {
@@ -17806,6 +17828,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-10-13"
+  },
+  "id": "20281012_3ur04lek97v8v5pfcujabsf1b0",
+  "start": {
+   "date": "2028-10-12"
+  },
+  "summary": "Shemini Atzeret / Simchat Torah"
+ },
+ {
+  "end": {
    "dateTime": "2028-10-12T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17815,6 +17847,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2028-10-14"
+  },
+  "id": "coo3goj165im8b9ocoqj6b9k74q3cbb1clhm6b9o6cpjedhoccpm6e1hcc_20281013",
+  "start": {
+   "date": "2028-10-13"
+  },
+  "summary": "생일/윤종필목사"
  },
  {
   "end": {
@@ -17875,6 +17917,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-10-15T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -17885,6 +17928,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-10-17"
+  },
+  "id": "75j30oj16di68bb16grjgb9kcdh68b9o74o3gb9ocgqj4p9i75h66e1h6k_20281016",
+  "start": {
+   "date": "2028-10-16"
+  },
+  "summary": "오빠생일"
  },
  {
   "end": {
@@ -18005,6 +18058,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-10-22T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18137,6 +18191,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-10-29T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18289,6 +18344,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-11-05T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18421,6 +18477,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-11-12T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18431,6 +18488,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-11-15"
+  },
+  "id": "fe7tmk7l1i4i1pp68n9ab514pg_20281114",
+  "start": {
+   "date": "2028-11-14"
+  },
+  "summary": "원로목사님 생신"
  },
  {
   "end": {
@@ -18518,6 +18585,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-11-19"
+  },
+  "id": "20281118_codpdj294g2fl9o8ofo7mnou48",
+  "start": {
+   "date": "2028-11-18"
+  },
+  "summary": "Sigd"
+ },
+ {
+  "end": {
    "dateTime": "2028-11-18T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -18551,6 +18628,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-11-19T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18561,6 +18639,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-11-22"
+  },
+  "id": "knaoqrptpv8vvq86s5v72kuhp4_20281121",
+  "start": {
+   "date": "2028-11-21"
+  },
+  "summary": "시할머니기일"
  },
  {
   "end": {
@@ -18693,6 +18781,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-11-26T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18811,6 +18900,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2028-12-04"
+  },
+  "id": "20281203_u6540cur9d351026hegcba85ag",
+  "start": {
+   "date": "2028-12-03"
+  },
+  "summary": "국민주권의 날"
+ },
+ {
   "end": {
    "date": "2028-12-04"
   },
@@ -18833,6 +18933,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-12-03T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18965,6 +19066,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-12-10T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -18987,6 +19089,26 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-12-14"
+  },
+  "id": "20281213_qb3h7liklnla4l06v59j6najnk",
+  "start": {
+   "date": "2028-12-13"
+  },
+  "summary": "Hanukkah (Day 1)"
+ },
+ {
+  "end": {
+   "date": "2028-12-14"
+  },
+  "id": "6th3coj164r36b9jc4p32b9k6oojebb1chimcb9g6sp30cr46so30ohh60_20281213",
+  "start": {
+   "date": "2028-12-13"
+  },
+  "summary": "동욱이생일"
  },
  {
   "end": {
@@ -19038,6 +19160,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-12-15"
+  },
+  "id": "20281214_7g0eaq5harjhsamgk8tdraagfo",
+  "start": {
+   "date": "2028-12-14"
+  },
+  "summary": "Hanukkah (Day 2)"
+ },
+ {
+  "end": {
    "dateTime": "2028-12-14T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -19047,6 +19179,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "전도팀 모임"
+ },
+ {
+  "end": {
+   "date": "2028-12-16"
+  },
+  "id": "20281215_pak0enur87ioc4qkcuo4q3olq0",
+  "start": {
+   "date": "2028-12-15"
+  },
+  "summary": "Hanukkah (Day 3)"
  },
  {
   "end": {
@@ -19074,6 +19216,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-12-17"
+  },
+  "id": "20281216_gj4lbrg60j8lukgj9lbvpa3v7s",
+  "start": {
+   "date": "2028-12-16"
+  },
+  "summary": "Hanukkah (Day 4)"
+ },
+ {
+  "end": {
    "dateTime": "2028-12-16T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -19088,11 +19240,11 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2028-12-18"
   },
-  "id": "3hphi8fquvstv18s306ir5g97n_20281217",
+  "id": "20281217_097nnmf2too62kt0ithin8j3kc",
   "start": {
    "date": "2028-12-17"
   },
-  "summary": "생신/ 김미정사모님"
+  "summary": "Hanukkah (Day 5)"
  },
  {
   "end": {
@@ -19103,6 +19255,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2028-12-17"
   },
   "summary": "새가족부 모임 "
+ },
+ {
+  "end": {
+   "date": "2028-12-18"
+  },
+  "id": "3hphi8fquvstv18s306ir5g97n_20281217",
+  "start": {
+   "date": "2028-12-17"
+  },
+  "summary": "생신/ 김미정사모님"
  },
  {
   "end": {
@@ -19117,6 +19279,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-12-17T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -19130,6 +19293,26 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-12-19"
+  },
+  "id": "20281218_8b31cth019ds1tipvqa78adlgk",
+  "start": {
+   "date": "2028-12-18"
+  },
+  "summary": "Hanukkah (Day 6) / Rosh Chodesh Tevet"
+ },
+ {
+  "end": {
+   "date": "2028-12-20"
+  },
+  "id": "20281219_bcr1lael7no40v08q2j4ggpfa0",
+  "start": {
+   "date": "2028-12-19"
+  },
+  "summary": "Hanukkah (Day 7)"
+ },
+ {
+  "end": {
    "dateTime": "2028-12-19T10:30:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -19139,6 +19322,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-12-21"
+  },
+  "id": "20281220_5gup2ugte13cv6qnlein7lid4c",
+  "start": {
+   "date": "2028-12-20"
+  },
+  "summary": "Hanukkah (Day 8)"
  },
  {
   "end": {
@@ -19235,6 +19428,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "1시30분 교육국/ 정기모임"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2028-12-25"
+  },
+  "id": "20281224_36rdhq234s82q45i91us10t7p8",
+  "start": {
+   "date": "2028-12-24"
+  },
+  "summary": "크리스마스 이브"
+ },
+ {
   "end": {
    "dateTime": "2028-12-24T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -19247,6 +19451,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-12-24T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -19257,6 +19462,17 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "description": "공휴일",
+  "end": {
+   "date": "2028-12-26"
+  },
+  "id": "20281225_hgvvqamb3h2ja5leq6tl7ii3so",
+  "start": {
+   "date": "2028-12-25"
+  },
+  "summary": "크리스마스"
  },
  {
   "end": {
@@ -19320,6 +19536,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-12-29"
+  },
+  "id": "20281228_3sjbdrg10bbt51foo1aa7jm024",
+  "start": {
+   "date": "2028-12-28"
+  },
+  "summary": "Asarah B'Tevet (Tenth of Tevet)"
+ },
+ {
+  "end": {
    "dateTime": "2028-12-28T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -19367,6 +19593,17 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
+  "end": {
+   "date": "2029-01-01"
+  },
+  "id": "20281231_jc6us2uhutgv9m9jf6fmp29nqo",
+  "start": {
+   "date": "2028-12-31"
+  },
+  "summary": "섣달 그믐날"
+ },
+ {
   "end": {
    "dateTime": "2028-12-31T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -19379,6 +19616,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "보바스병원예배"
  },
  {
+  "description": " ",
   "end": {
    "dateTime": "2028-12-31T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
@@ -19391,6 +19629,7 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  }
 ];
+
 
 // 구글 캘린더 일정을 앱 일정 형식으로 바꿈
 //  - 종일 일정: start.date ~ end.date(제외) → end 하루 전까지 펼침 (end가 start와 같으면 그날 하루)
