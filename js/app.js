@@ -235,10 +235,12 @@ const BackExit = {
     // 새로고침으로 이미 가드 항목 위에 서 있으면 또 쌓지 않는다(뒤로가기를 두 번 눌러야 하는 일 방지)
     if (!this.isGuard(history.state)) this.pushGuard();
     window.addEventListener('popstate', (e) => this.onPop(e));
+    // 뒤로 빠져나갔다가 '앞으로' 되돌아온(bfcache 복원 포함) 경우에도 종료 대기 상태를 풀어 둔다
+    window.addEventListener('pageshow', (e) => { if (e.persisted) { this.exiting = false; clearTimeout(this.timer); } });
   },
   onPop(e) {
-    // '앞으로' 가드 항목에 다시 올라온 경우 등 — 가드는 그대로이므로 손대지 않는다
-    if (this.isGuard(e && e.state)) return;
+    // '앞으로' 가드 항목에 다시 올라온 경우 — 가드는 그대로이고, 종료 대기 중이었다면 풀어 둔다
+    if (this.isGuard(e && e.state)) { this.exiting = false; clearTimeout(this.timer); return; }
     if (this.exiting) return;
     // ① 열려 있는 창이 있으면 그것부터 닫고 가드를 복원한다
     if (this.closeTopOverlay()) { this.pushGuard(); return; }
@@ -322,16 +324,31 @@ const BackExit = {
     this.closeConfirm();
     clearTimeout(this.timer);
     try { history.back(); } catch (e) { }
-    // 첫 히스토리 항목이라 history.back()이 아무 일도 하지 않았으면 잠시 뒤 가드를 되살려 앱에 그대로 남는다
+    // history.back()이 아무 일도 하지 않았을 때(첫 히스토리 항목 — 설치형 PWA 첫 실행 · 새 탭 첫 페이지)를 위한 마무리
+    this.timer = setTimeout(() => this.afterExitBack(), 500);
+  },
+  afterExitBack() {
+    if (!this.exiting) return;
+    if (document.visibilityState === 'hidden') return;
+    // 설치형(PWA) 창이면 창 닫기를 한 번 시도한다 (브라우저가 허용하면 바로 닫힌다)
+    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (standalone) { try { window.close(); } catch (e) { } }
+    clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       if (!this.exiting) return;
-      this.exiting = false;
       if (document.visibilityState === 'hidden') return;
-      if (!this.isGuard(history.state)) this.pushGuard();
-      // 설치형(PWA) 창에서 돌아갈 히스토리가 더 없을 때 — 브라우저가 허용하면 창을 닫는다
-      const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-      if (standalone) { try { window.close(); } catch (e) { } }
-    }, 600);
+      // 여기까지 왔다는 것은 history.back()이 통하지 않았다는 뜻 — 지금은 뒤로 갈 히스토리가 없으므로
+      // 뒤로가기를 한 번 더 누르면 브라우저·설치형 앱이 기본 동작으로 앱을 닫는다.
+      // 가드를 잠시 비워 둔 채 한 번 더 뒤로가기를 기다리고, 누르지 않으면 가드를 되살린다.
+      UI.toast('뒤로가기를 한 번 더 누르면 앱이 닫힙니다', 2600);
+      this.timer = setTimeout(() => this.finishExitWait(), 2800);
+    }, standalone ? 350 : 0);
+  },
+  finishExitWait() {
+    if (!this.exiting) return;
+    this.exiting = false;
+    if (document.visibilityState === 'hidden') return;
+    if (!this.isGuard(history.state)) this.pushGuard();
   }
 };
 
