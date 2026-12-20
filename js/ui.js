@@ -1,6 +1,91 @@
 // 레마 노트 (모바일) - 화면 도우미 (알림·모달·시트·양식)
 'use strict';
 
+// ── 할 일 우선순위 A·B·C 커스텀 드롭다운 (v1.2.36) ──
+// 크롬 기본 검정 <select> 대신 앱 테마(버튼색·다크)에 맞춘 팝오버 메뉴를 연다.
+// 버튼에는 지금 우선순위를 간결히 `B ▾`로 보여 주고, 누르면 `A · 매우중요` / `B · 중요` / `C · 보통`
+// 세 항목이 열린다. 바깥 탭 · ESC · 항목 선택 시 닫히고, 위·아래 화살표 · Home/End · Enter/Space 키로도 고를 수 있다.
+const PRI_DEFS = [
+  { v: 'A', label: '매우중요' },
+  { v: 'B', label: '중요' },
+  { v: 'C', label: '보통' }
+];
+function priLabelOf(v) { const d = PRI_DEFS.find(x => x.v === v) || PRI_DEFS[1]; return `${d.v} · ${d.label}`; }
+function priDropdownHTML(opts = {}) {
+  const val = ['A', 'B', 'C'].includes(opts.value) ? opts.value : 'B';
+  const lbl = opts.label || '우선순위';
+  const idAttr = opts.id ? ` id="${esc(opts.id)}"` : '';
+  const nameAttr = opts.name ? ` name="${esc(opts.name)}"` : '';
+  return `<span class="pri-dd${opts.full ? ' full' : ''}" data-pri-dd data-value="${val}" data-label="${esc(lbl)}">
+    <input type="hidden"${idAttr}${nameAttr} value="${val}">
+    <button type="button" class="pri-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(lbl)}: ${priLabelOf(val)}" title="${priLabelOf(val)}"><span class="pri-btn-txt">${val} <i class="pri-caret" aria-hidden="true">▾</i></span></button>
+    <span class="pri-menu" role="listbox" aria-label="${esc(lbl)}" hidden>
+      ${PRI_DEFS.map(d => `<button type="button" class="pri-opt${d.v === val ? ' on' : ''}" role="option" data-v="${d.v}" aria-selected="${d.v === val}"><span class="pri-opt-code ${d.v}">${d.v}</span> · ${d.label}</button>`).join('')}
+    </span>
+  </span>`;
+}
+const PriDrop = {
+  bound: false,
+  init() {
+    if (this.bound) return; this.bound = true;
+    document.addEventListener('click', (e) => {
+      const opt = e.target.closest ? e.target.closest('.pri-opt') : null;
+      if (opt) { const dd = opt.closest('[data-pri-dd]'); if (dd) { e.preventDefault(); this.set(dd, opt.dataset.v); } return; }
+      const btn = e.target.closest ? e.target.closest('.pri-btn') : null;
+      if (btn) { const dd = btn.closest('[data-pri-dd]'); if (dd) { e.preventDefault(); this.toggle(dd); } return; }
+      if (!e.target.closest || !e.target.closest('.pri-dd')) this.closeAll();
+    });
+    document.addEventListener('keydown', (e) => {
+      const open = document.querySelector('.pri-dd.open');
+      if (!open) return;
+      const opts = [...open.querySelectorAll('.pri-opt')];
+      const cur = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.pri-opt') : null;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); this.close(open, true); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const curIdx = cur ? opts.indexOf(cur) : opts.findIndex(o => o.getAttribute('aria-selected') === 'true');
+        const next = opts[(Math.max(0, curIdx) + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length];
+        if (next) next.focus();
+      }
+      else if (e.key === 'Home') { e.preventDefault(); opts[0] && opts[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1] && opts[opts.length - 1].focus(); }
+      else if (e.key === 'Tab') this.close(open);
+    });
+  },
+  toggle(dd) {
+    const wasOpen = dd.classList.contains('open');
+    this.closeAll();
+    if (wasOpen) return;
+    dd.classList.add('open');
+    const menu = dd.querySelector('.pri-menu'); if (menu) menu.hidden = false;
+    const btn = dd.querySelector('.pri-btn'); if (btn) btn.setAttribute('aria-expanded', 'true');
+    const sel = dd.querySelector('.pri-opt[aria-selected="true"]') || dd.querySelector('.pri-opt');
+    if (sel) setTimeout(() => { try { sel.focus(); } catch { } }, 0);
+  },
+  close(dd, focusBtn) {
+    if (!dd) return;
+    dd.classList.remove('open');
+    const menu = dd.querySelector('.pri-menu'); if (menu) menu.hidden = true;
+    const btn = dd.querySelector('.pri-btn');
+    if (btn) { btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
+  },
+  closeAll(except) {
+    document.querySelectorAll('.pri-dd.open').forEach(dd => { if (dd !== except) this.close(dd); });
+  },
+  set(dd, v) {
+    if (!dd || !['A', 'B', 'C'].includes(v)) return;
+    dd.dataset.value = v;
+    const inp = dd.querySelector('input[type="hidden"]');
+    if (inp) { inp.value = v; inp.dispatchEvent(new Event('change', { bubbles: true })); }
+    const txt = dd.querySelector('.pri-btn-txt'); if (txt) txt.innerHTML = `${v} <i class="pri-caret" aria-hidden="true">▾</i>`;
+    const lbl = dd.dataset.label || '우선순위';
+    const btn = dd.querySelector('.pri-btn'); if (btn) { btn.setAttribute('aria-label', `${lbl}: ${priLabelOf(v)}`); btn.title = priLabelOf(v); }
+    dd.querySelectorAll('.pri-opt').forEach(o => { const on = o.dataset.v === v; o.classList.toggle('on', on); o.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    this.close(dd, true);
+  }
+};
+PriDrop.init();
+
 const UI = (() => {
   function toast(msg, ms = 2200) {
     const t = $('#toast'); if (!t) return;
@@ -84,6 +169,7 @@ const UI = (() => {
       let input;
       if (f.type === 'textarea') input = `<textarea name="${f.key}" rows="${f.rows || 4}" placeholder="${esc(f.ph || '')}">${esc(v)}</textarea>`;
       else if (f.type === 'select') input = `<select name="${f.key}">${f.options.map(o => { const [ov, ol] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(ov)}" ${String(ov) === String(v) ? 'selected' : ''}>${esc(ol)}</option>`; }).join('')}</select>`;
+      else if (f.type === 'priority') input = priDropdownHTML({ name: f.key, value: v, label: f.label || '우선순위', full: true });
       else if (f.type === 'checkbox') input = `<label class="checkrow"><input type="checkbox" name="${f.key}" ${v ? 'checked' : ''}> <span>${esc(f.text || '')}</span></label>`;
       else input = `<input type="${f.type || 'text'}" name="${f.key}" value="${esc(v)}" placeholder="${esc(f.ph || '')}">`;
       return `<label class="f">${esc(f.label || '')}</label>${input}`;
@@ -128,5 +214,5 @@ const UI = (() => {
       document.body.appendChild(i); i.click();
     });
   }
-  return { toast, delegate, modal, confirm, prompt, sheet, form, readForm, download, pickFile, pickFileBuffer };
+  return { toast, delegate, modal, confirm, prompt, sheet, form, readForm, download, pickFile, pickFileBuffer, priDropdown: priDropdownHTML };
 })();

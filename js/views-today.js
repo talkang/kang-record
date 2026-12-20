@@ -240,7 +240,7 @@ const TodayView = {
             <div class="dc-head">
               <div class="dc-stepper">
                 <button type="button" class="btn sm icon dc-step" data-act="prev" aria-label="이전 날짜">‹</button>
-                <button type="button" class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}" data-act="ev-add" data-k="${k}" title="${D.label(k)} · 일정 추가" aria-label="${D.label(k)} 일정 추가">${d.getDate()}<span class="dc-plus" aria-hidden="true">＋</span></button>
+                <button type="button" class="dc-num ${dow === 0 || hol.length ? 'hol' : ''}" data-act="ev-add" data-k="${k}" title="${D.label(k)} · 일정 추가" aria-label="${D.label(k)} 일정 추가">${d.getDate()}</button>
                 <button type="button" class="btn sm icon dc-step" data-act="next" aria-label="다음 날짜">›</button>
               </div>
               <div class="dc-ymd">${d.getFullYear()}년 ${d.getMonth() + 1}월 · ${DOW[dow]}요일${Weather.buttonHTML(k)}</div>
@@ -317,10 +317,10 @@ const TodayView = {
         </section>
 
         <section class="card task-card">
-          <div class="section-head"><h3>할 일</h3><span class="hint" title="A 반드시 · B 해야 함 · C 하면 좋음">A·B·C</span><span class="spacer"></span><span class="pill" title="완료/전체">${done}/${active}</span></div>
+          <div class="section-head"><h3>할 일</h3><span class="hint" title="A 매우중요 · B 중요 · C 보통">A·B·C</span><span class="spacer"></span><span class="pill" title="완료/전체">${done}/${active}</span></div>
           ${leftover.length && k === today ? `<div class="leftover"><span>📌 지난날 못한 일 <b>${leftover.length}개</b></span><button type="button" class="btn sm accent" data-act="bring">오늘로 가져오기</button></div>` : ''}
           <div class="addbar">
-            <select id="newPri" aria-label="우선순위"><option>A</option><option selected>B</option><option>C</option></select>
+            ${UI.priDropdown({ id: 'newPri', value: 'B' })}
             <input type="text" id="newTask" placeholder="할 일 적기" enterkeyhint="done" autocomplete="off">
             <button type="button" class="btn dark sm" data-act="t-add">추가</button>
           </div>

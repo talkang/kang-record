@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.35';
+const APP_VERSION = '1.2.36';
 
 const App = {
   tab: 'today',
@@ -182,6 +182,7 @@ const QuickInput = {
         <p class="small muted" style="margin-top:12px;line-height:1.75">
           • <b>시간</b>이 있으면 일정: <i>내일 오후 3시 회의</i> · <i>다음 주 수요일 10시~12시 교역자 회의</i><br>
           • 없으면 할 일: <i>A 주보 원고</i> · <i>금요일 B 회의 자료</i><br>
+          • 우선순위: <b>A · 매우중요</b> / <b>B · 중요</b> / <b>C · 보통</b><br>
           • 여러 개는 쉼표나 ‘그리고’로 나눠 적습니다</p>`,
       actions: [{ label: '취소' }, { label: '넣기', cls: 'dark', onClick: (el) => this.commit($('#qi', el).value, base) }]
     });
@@ -193,7 +194,7 @@ const QuickInput = {
       const items = QuickParser.parse(qi.value, base);
       qp.innerHTML = items.map(it => it.type === 'event'
         ? `<div class="qp-item ev">일정 · ${D.short(it.date)} ${it.start}~${it.end} · <b>${esc(it.title)}</b></div>`
-        : `<div class="qp-item tk">✓ 할 일 · ${it.date ? D.short(it.date) : '오늘'} · <b style="color:var(--${it.pri})">${it.pri}</b> ${esc(it.title)}</div>`).join('');
+        : `<div class="qp-item tk">✓ 할 일 · ${it.date ? D.short(it.date) : '오늘'} · <b class="pri-txt ${it.pri}">${priLabelOf(it.pri)}</b> ${esc(it.title)}</div>`).join('');
     };
     qi.addEventListener('input', preview);
     qi.addEventListener('keydown', (e) => {

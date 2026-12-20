@@ -369,11 +369,13 @@ const RoutineWeek = {
     return `${a.getMonth() + 1}/${a.getDate()}(일) ~ ${b.getMonth() + 1}/${b.getDate()}(토)`;
   },
   // v1.2.28: sel(선택한 날짜)을 넘기면 그 요일 헤더를 .sel로 강조하고 '한 번 더 누르면 일정 추가' 안내를 붙인다
-  render(ws = this.ws, sel = '') {
+  // v1.2.36: dayAdd=true(달력 → 주간)이면 요일 헤더 어느 날을 눌러도 그 날짜로 일정 추가 창이 열리므로 안내도 '일정 추가'로
+  render(ws = this.ws, sel = '', dayAdd = false) {
     const days = this.days(ws); const today = D.today();
     const head = days.map(d => {
       const dd = D.parse(d); const w = dd.getDay(); const isSel = d === sel;
-      return `<th class="wk-day ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${d === today ? 'today' : '' } ${isSel ? 'sel' : ''}"><button type="button" data-act="wk-day" data-k="${d}" title="${D.label(d)}${isSel ? ' · 한 번 더 누르면 일정 추가' : ' 열기'}"><span class="wk-dow">${DOW[w]}</span><b>${dd.getDate()}</b></button></th>`;
+      const dayTitle = dayAdd ? `${D.label(d)} · 일정 추가` : `${D.label(d)}${isSel ? ' · 한 번 더 누르면 일정 추가' : ' 열기'}`;
+      return `<th class="wk-day ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${d === today ? 'today' : '' } ${isSel ? 'sel' : ''}"><button type="button" data-act="wk-day" data-k="${d}" title="${dayTitle}"><span class="wk-dow">${DOW[w]}</span><b>${dd.getDate()}</b></button></th>`;
     }).join('');
     const active = RoutineCfg.active();
     const rows = active.map(it => {
@@ -449,7 +451,7 @@ const TaskUI = {
       title: '할 일 고치기',
       body: UI.form([
         { key: 'title', label: '할 일', value: t.title },
-        { key: 'pri', label: '우선순위', type: 'select', options: [['A', 'A · 반드시'], ['B', 'B · 해야 함'], ['C', 'C · 하면 좋음']], value: t.pri },
+        { key: 'pri', label: '우선순위', type: 'priority', value: t.pri },
         { key: 'date', label: '날짜 (비우면 날짜 없음)', type: 'date', value: t.date || '' },
         { key: 'note', label: '메모', type: 'textarea', rows: 2, value: t.note || '' }
       ]),

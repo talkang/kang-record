@@ -15,6 +15,11 @@
   --sky-soft-active: #d3e5f8; /* v1.2.20: 연동 하이라이트를 누를 때 */
   --btn-soft-accent: #011337; --btn-soft-accent-active: #0b2558; --btn-soft-accent-ink: #ffffff; /* v1.2.18: 주요 액션 버튼 색 — 진한 남색(#011337, 사용자 견본 RGB(1,19,55)) · v1.2.20: 버튼색(btnColor) 4종 */
   --A: #b3372b; --B: #c07a12; --C: #2f6f9f; --church: #6b3fa0;
+  /* v1.2.36: 할 일 우선순위 A·B·C 색 — 고른 버튼색 테마(--btn-soft-accent)·하이라이트(--sky-soft)에 맞춰 A(진한 테마색) > B(중간 톤) > C(은은한 테마색) 위계 */
+  --pri-a-bg: var(--btn-soft-accent); --pri-a-fg: var(--btn-soft-accent-ink);
+  --pri-b-bg: color-mix(in srgb, var(--btn-soft-accent) 78%, var(--sky-soft)); --pri-b-fg: var(--btn-soft-accent-ink);
+  --pri-c-bg: var(--sky-soft); --pri-c-fg: var(--btn-soft-accent); --pri-c-line: color-mix(in srgb, var(--btn-soft-accent) 34%, transparent);
+  --pri-a-ink: var(--btn-soft-accent); --pri-b-ink: color-mix(in srgb, var(--btn-soft-accent) 72%, var(--ink-3)); --pri-c-ink: color-mix(in srgb, var(--btn-soft-accent) 46%, var(--ink-3));
   --card: rgba(255, 255, 255, .62);
   --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif; /* v1.2.21: 산세리프 대체 글꼴 묶음(시스템 폰트·연필체 fallback) · v1.2.24: 주소미체(Jusomi) fallback */
   --title-font: 'Gowun Batang', 'Batang', serif;
@@ -74,6 +79,9 @@
   --sky-soft: #1f3044; --sky-soft-active: #2e455e; /* v1.2.15: 다크 테마 — 어두운 남청 하이라이트 · v1.2.20: 버튼색 선택과 무관하게 유지 */
   --btn-soft-accent: #f4e842; --btn-soft-accent-active: #e0d53a; --btn-soft-accent-ink: #171c18; /* v1.2.17: 다크 테마 주요 액션 버튼 — 형광 노랑 유지·통일 */
   --A: #ef7b6e; --B: #e0a94b; --C: #7fb4e6; --church: #c7a6f2;
+  --pri-b-bg: color-mix(in srgb, var(--btn-soft-accent) 58%, var(--paper)); --pri-b-fg: var(--btn-soft-accent-ink);
+  --pri-c-line: color-mix(in srgb, var(--btn-soft-accent) 55%, transparent);
+  --pri-b-ink: color-mix(in srgb, var(--btn-soft-accent) 70%, var(--ink-3)); --pri-c-ink: color-mix(in srgb, var(--btn-soft-accent) 45%, var(--ink-3));
   --card: rgba(255, 255, 255, .045);
 }
 
@@ -216,11 +224,10 @@ textarea { width: 100%; resize: vertical; line-height: 1.65; }
 .dc-stepper .dc-step:active { background: var(--sky-soft); transform: none; }
 .dc-num { font-family: var(--title-font); font-weight: 700; font-size: calc(34px * var(--font-scale, 1)); line-height: 1; color: var(--accent); flex: none; padding-top: 1px; font-variant-numeric: tabular-nums; }
 .dc-num.hol { color: var(--A); }
-/* v1.2.28: 큰 날짜 숫자가 버튼 — 누르면 그 날짜로 일정 추가 모달이 열린다(작은 ＋ 힌트) */
+/* v1.2.28: 큰 날짜 숫자가 버튼 — 누르면 그 날짜로 일정 추가 모달이 열린다 · v1.2.36: 숫자 옆 작은 ＋ 힌트 삭제 */
 button.dc-num { border: 0; background: transparent; border-radius: 4px; padding: 1px 4px 0; cursor: pointer; display: inline-flex; align-items: flex-start; }
 button.dc-num:active { background: var(--sky-soft); }
 button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline-offset: 1px; }
-.dc-num .dc-plus { font-family: var(--body-font); font-size: calc(10px * var(--font-scale, 1)); font-weight: 700; line-height: 1; color: var(--btn-soft-accent); margin-left: 1px; transform: translateY(-1px); }
 /* v1.2.19: 날짜 카드 요일 줄 — 날씨 이모지를 요일 글씨 높이에 맞춰 15→19px(버튼 23→26px)로 키우고 flex 세로 가운데 정렬 */
 .dc-ymd { min-width: 0; max-width: 100%; font-family: var(--title-font); font-size: calc(14.5px * var(--font-scale, 1)); font-weight: 700; line-height: 1.3; word-break: keep-all; padding-top: 1px; text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 3px; flex-wrap: nowrap; white-space: nowrap; }
 .dc-ymd .wx-btn { display: inline-grid; width: 26px; height: 26px; margin-left: 0; border-radius: 4px; flex: none; }
@@ -583,6 +590,7 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .today-bottom .leftover { padding: 6px 7px; font-size: calc(10.5px * var(--font-scale, 1)); gap: 4px; line-height: 1.4; }
 .today-bottom .leftover .btn { padding: 3px 6px; font-size: calc(10.5px * var(--font-scale, 1)); border-radius: 4px; }
 .today-bottom .addbar { gap: 4px; margin-bottom: 3px; }
+.today-bottom .addbar .pri-btn { height: 28px; min-width: 42px; padding: 4px 6px; font-size: calc(11.5px * var(--font-scale, 1)); }
 /* v1.2.13: 할 일 입력 칸(우선순위·할 일 적기)도 테두리 없이 종이 톤으로 통일 */
 .today-bottom .addbar select, .today-bottom .addbar input { padding: 5px 6px; font-size: calc(12px * var(--font-scale, 1)); border: 0; border-radius: 4px; height: 28px; background: var(--paper); box-shadow: none; outline: none; }
 .today-bottom .addbar select { width: 36px; padding: 5px 1px; font-size: calc(11.5px * var(--font-scale, 1)); }
@@ -616,8 +624,36 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .leftover { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 4px; background: var(--sky-soft); font-size: calc(12px * var(--font-scale, 1)); margin-bottom: 8px; }
 .addbar { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
 .addbar select { width: 54px; flex: none; padding: 8px 4px; }
+.addbar .pri-btn { height: 36px; min-width: 50px; padding: 6px 8px; font-size: calc(13px * var(--font-scale, 1)); }
 .addbar input { flex: 1; min-width: 0; }
 .addbar .btn { flex: none; }
+
+/* v1.2.36: 할 일 우선순위 A·B·C 커스텀 드롭다운 — 크롬 기본 검정 <select> 대신 테마 색 팝오버 */
+.pri-dd { position: relative; display: inline-block; flex: none; }
+.pri-dd.full { display: block; width: 100%; }
+.pri-btn { display: inline-flex; align-items: center; justify-content: center; gap: 1px; border: 0; border-radius: 4px; padding: 4px 6px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; background: var(--pri-b-bg); color: var(--pri-b-fg); }
+.pri-dd[data-value="A"] .pri-btn { background: var(--pri-a-bg); color: var(--pri-a-fg); }
+.pri-dd[data-value="B"] .pri-btn { background: var(--pri-b-bg); color: var(--pri-b-fg); }
+.pri-dd[data-value="C"] .pri-btn { background: var(--pri-c-bg); color: var(--pri-c-fg); box-shadow: inset 0 0 0 1px var(--pri-c-line); }
+.pri-btn:focus-visible { outline: 2px solid var(--btn-soft-accent); outline-offset: 1px; }
+.pri-btn:active { filter: brightness(.94); }
+.pri-caret { font-style: normal; font-size: .82em; opacity: .9; }
+.pri-dd.full .pri-btn { width: 100%; justify-content: flex-start; padding: 10px 12px; font-size: calc(14px * var(--font-scale, 1)); }
+.pri-menu { position: absolute; left: 0; top: calc(100% + 4px); z-index: 70; min-width: 148px; display: flex; flex-direction: column; gap: 2px; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 8px 22px rgba(0, 0, 0, .24); }
+.pri-menu[hidden] { display: none; }
+.pri-opt { display: flex; align-items: center; width: 100%; border: 0; background: transparent; color: var(--ink); border-radius: 4px; padding: 8px 9px; font-size: calc(13px * var(--font-scale, 1)); font-weight: 700; line-height: 1.25; text-align: left; white-space: nowrap; }
+.pri-opt-code { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; margin-right: 5px; border-radius: 3px; font-size: calc(11px * var(--font-scale, 1)); font-weight: 800; line-height: 1; }
+.pri-opt-code.A { background: var(--pri-a-bg); color: var(--pri-a-fg); }
+.pri-opt-code.B { background: var(--pri-b-bg); color: var(--pri-b-fg); }
+.pri-opt-code.C { background: var(--pri-c-bg); color: var(--pri-c-fg); box-shadow: inset 0 0 0 1px var(--pri-c-line); }
+.pri-opt:hover, .pri-opt:focus-visible { background: var(--sky-soft); outline: none; }
+.pri-opt:active { background: var(--sky-soft-active); }
+.pri-opt.on { background: var(--sky-soft); color: var(--btn-soft-accent); }
+.pri-opt.on::after { content: '✓'; margin-left: auto; padding-left: 10px; font-weight: 800; color: var(--btn-soft-accent); }
+.pri-txt { font-weight: 800; }
+.pri-txt.A { color: var(--pri-a-ink); }
+.pri-txt.B { color: var(--pri-b-ink); }
+.pri-txt.C { color: var(--pri-c-ink); }
 .task-list { display: flex; flex-direction: column; }
 .task { display: flex; align-items: center; gap: 8px; padding: 7px 1px; border-bottom: 0; }
 .task:last-child { border-bottom: 0; } /* v1.2.13: 할 일 목록 항목 구분선 삭제 */
@@ -625,9 +661,9 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .task.done .task-box { background: var(--btn-soft-accent); border-color: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); } /* v1.2.19: 완료 체크박스 — 주요 버튼 색 통일 */
 .task.doing .task-box { border-color: var(--accent); }
 .code { font-size: calc(10.5px * var(--font-scale, 1)); font-weight: 800; border-radius: 3px; padding: 2px 5px; color: #fff; flex: none; line-height: 1.2; }
-.code.A { background: var(--A); }
-.code.B { background: var(--B); }
-.code.C { background: var(--C); }
+.code.A { background: var(--pri-a-bg); color: var(--pri-a-fg); }
+.code.B { background: var(--pri-b-bg); color: var(--pri-b-fg); }
+.code.C { background: var(--pri-c-bg); color: var(--pri-c-fg); box-shadow: inset 0 0 0 1px var(--pri-c-line); } /* v1.2.36: A·B·C 배지 — 테마 버튼색에 맞춘 진한/중간/은은한 테마 톤 */
 .task-title { flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; padding: 0; font-size: calc(13.5px * var(--font-scale, 1)); display: flex; flex-direction: column; }
 .task-title span { overflow-wrap: anywhere; }
 .task-title small { color: var(--ink-3); font-size: calc(11px * var(--font-scale, 1)); margin-top: 1px; }
@@ -1175,6 +1211,7 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
   .today-col-side .today-bottom .addbar { gap: 6px; margin-bottom: 6px; }
   .today-col-side .today-bottom .addbar select, .today-col-side .today-bottom .addbar input, .today-col-side .today-bottom .addbar .btn { height: 36px; font-size: calc(13px * var(--font-scale, 1)); }
   .today-col-side .today-bottom .addbar select { width: 44px; padding: 6px 2px; font-size: calc(12.5px * var(--font-scale, 1)); }
+  .today-col-side .today-bottom .addbar .pri-btn { height: 36px; min-width: 46px; padding: 6px 8px; font-size: calc(12.5px * var(--font-scale, 1)); }
   .today-col-side .today-bottom .addbar input { padding: 6px 8px; }
   .today-col-side .today-bottom .empty.small { font-size: calc(12.5px * var(--font-scale, 1)); padding: 16px 6px; }
   .today-col-side .today-bottom .leftover { font-size: calc(12px * var(--font-scale, 1)); padding: 8px 10px; }

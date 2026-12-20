@@ -97,13 +97,15 @@ const CalendarView = {
         ...(serms.length > 2 ? [`<span class="wr-more">설교 +${serms.length - 2}</span>`] : []),
         ...drms.slice(0, 2).map(d => `<span class="wr-ev wr-dream" data-dream-id="${esc(d.id)}"><i>꿈</i>${esc(d.title || dreamPreview(d.content, 24) || '꿈 기록')}</span>`),
         ...(drms.length > 2 ? [`<span class="wr-more">꿈 +${drms.length - 2}</span>`] : []),
-        ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}"><i>${e.allDay ? '종일' : e.start}</i>${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}</span>`),
+        ...evs.slice(0, 4).map(e => `<span class="wr-ev ${e.google ? 'g' : ''}" data-ev-id="${esc(e.id)}"><i>${e.allDay ? '종일' : e.start}</i>${Dday.isOn(e) ? '⭐ ' : ''}${esc(e.title)}</span>`),
         ...(evs.length > 4 ? [`<span class="wr-more">일정 +${evs.length - 4}</span>`] : []),
-        ...tasks.slice(0, 3).map(t => `<span class="wr-task ${t.status === 'done' ? 'done' : ''}"><b style="color:var(--${t.pri})">${t.pri}</b> ${esc(t.title)}</span>`),
+        ...tasks.slice(0, 3).map(t => `<span class="wr-task ${t.status === 'done' ? 'done' : ''}"><b class="pri-txt ${t.pri}">${t.pri}</b> ${esc(t.title)}</span>`),
         ...(tasks.length > 3 ? [`<span class="wr-more">할 일 +${tasks.length - 3}</span>`] : [])
       ].join('');
       // v1.2.28: 행 전체가 버튼이던 것을 날짜(일정 추가 버튼)와 내용(그 날 보기 버튼)으로 나눈다
       //  — 왼쪽 날짜/요일(.wr-date.wday)을 누르면 그 날짜로 일정 추가 모달, 오른쪽 내용(.wr-body)을 누르면 그 날 선택
+      // v1.2.36: 달력 → 주간에서는 오른쪽 내용 영역(빈 칸·메타·할 일)을 눌러도 그 날짜를 선택하고 일정 추가 창을 연다
+      //  — 설교·꿈·일정 항목(data-sermon-id·data-dream-id·data-ev-id)을 누르면 각각의 상세/보기 창이 열린다
       return `<div class="wrow ${k === sel ? 'sel' : ''} ${k === today ? 'today' : ''} ${w === 0 ? 'sun' : w === 6 ? 'sat' : ''} ${hol.length ? 'hol' : ''}">
         <button type="button" class="wr-date wday" data-act="ev-add" data-k="${k}" title="${D.label(k)} · 일정 추가" aria-label="${D.label(k)} 일정 추가"><b>${dd.getDate()}</b><span class="wr-dow">${DOW[w]}</span><span class="wr-add" aria-hidden="true">＋</span></button>
         <button type="button" class="wr-body" data-act="cal-sel" data-k="${k}" title="${D.label(k)} · 이 날 보기" aria-label="${D.label(k)} 보기">
@@ -163,7 +165,7 @@ const CalendarView = {
         <div class="detail-sub"><b>할 일</b> <span class="hint">${tasks.filter(t => t.status === 'done').length}/${tasks.filter(t => !['cancelled', 'forwarded'].includes(t.status)).length} 완료</span></div>
         <div class="task-list">${tasks.length ? tasks.map(t => TaskUI.row(t, ++counters[t.pri])).join('') : '<div class="empty small">할 일이 없습니다.</div>'}</div>
         <div class="addbar" style="margin-top:8px">
-          <select id="calNewPri" aria-label="우선순위"><option>A</option><option selected>B</option><option>C</option></select>
+          ${UI.priDropdown({ id: 'calNewPri', value: 'B' })}
           <input type="text" id="calNewTask" placeholder="이 날에 할 일 추가 (Enter)" enterkeyhint="done" autocomplete="off">
           <button type="button" class="btn dark sm" data-act="cal-t-add">추가</button>
         </div>
@@ -172,13 +174,19 @@ const CalendarView = {
 
       <section class="section card" id="routineWeekCard">
         <div class="section-head"><h3>주간 루틴 체크표</h3><span class="hint">매일 체크 ${RoutineCfg.active().length}종 · 일~토</span></div>
-        <div class="weekly-box">${RoutineWeek.render(undefined, sel)}</div>
+        <div class="weekly-box">${RoutineWeek.render(undefined, sel, true)}</div>
       </section>
     </div>`;
 
     this.bind(root);
   },
 
+  // v1.2.36: 달력에서 날짜를 택해 일정 추가 창 열기 — 아직 선택 전인 날이면 먼저 그 날을 선택(상세 카드·선택 강조 갱신)한 뒤 연다
+  addEventFromDay(k) {
+    k = k || App.calSel;
+    if (App.calSel !== k) this.selectDate(k);
+    openEventAdd(k);
+  },
   bind(root) {
     const mode = App.calMode;
     UI.delegate(root, 'click', '[data-act]', async (e, el) => {
@@ -193,14 +201,17 @@ const CalendarView = {
         if (sm) { Sermon.openView(sm.dataset.sermonId); return; } // v1.2.29: 주간 행의 설교 기록을 누르면 설교 읽기/수정 창
         const dm = e.target && e.target.closest ? e.target.closest('[data-dream-id]') : null;
         if (dm) { DreamView.openView(dm.dataset.dreamId); return; } // v1.2.29(추가): 주간 행의 꿈 기록을 누르면 꿈 읽기/수정 창
+        const em = e.target && e.target.closest ? e.target.closest('[data-ev-id]') : null;
+        if (em) { handleEventOpen(em.dataset.evId); return; } // v1.2.36: 주간 행의 일정 항목 → 그 일정의 상세/고치기 창
         // v1.2.28: 월간 보기에서 이미 선택된 날짜를 한 번 더 누르면 그 날짜로 일정 추가 모달
-        if (mode === 'month' && k === App.calSel) openEventAdd(k);
-        else this.selectDate(k);
+        // v1.2.36: 주간 보기에서는 날짜 영역(날짜·빈 칸·메타·할 일) 어디를 눌러도 그 날짜로 일정 추가 창이 열린다
+        if (mode === 'month') { if (k === App.calSel) openEventAdd(k); else this.selectDate(k); }
+        else this.addEventFromDay(k);
       }
       else if (a === 'sermon-open') Sermon.openView(el.dataset.id); // v1.2.29: 달력 상세의 설교 기록 → 읽기/수정 창
       else if (a === 'dream-open') DreamView.openView(el.dataset.id); // v1.2.29(추가): 달력 상세의 꿈 기록 → 읽기/수정 창
       else if (a === 'sermon-add') Sermon.openEditor(null, el.dataset.k || App.calSel);
-      else if (a === 'ev-add') openEventAdd(el.dataset.k || App.calSel); // v1.2.28: 주간 날짜·상세 날짜 헤더 → 그 날짜로 일정 추가
+      else if (a === 'ev-add') this.addEventFromDay(el.dataset.k || App.calSel); // v1.2.28: 주간 날짜·상세 날짜 헤더 → 그 날짜로 일정 추가 (v1.2.36: 누른 날짜를 먼저 선택)
       else if (a === 'goto-day') App.go('today', App.calSel);
       else if (a === 'new-event') openEventAdd(el.dataset.k || App.calSel);
       else if (a === 'ev-open') handleEventOpen(el.dataset.id);
@@ -210,11 +221,8 @@ const CalendarView = {
       else if (a === 't-del') { const t = TaskUI.byId(el.closest('.task').dataset.id); t && TaskUI.remove(t); }
       else if (a === 'cal-t-add') this.addTask(root);
     });
-    // v1.2.28: 주간 체크표 날짜 헤더 — 다른 날은 그 날 선택, 이미 선택된 날은 한 번 더 누르면 일정 추가
-    RoutineWeek.bindActions(root, (day) => {
-      if (day === App.calSel) openEventAdd(day);
-      else this.selectDate(day);
-    });
+    // v1.2.36: 달력 → 주간 체크표의 요일 헤더도 누르면 그 날짜로 일정 추가 창을 연다 (v1.2.28: 선택된 날 한 번 더 누르기)
+    RoutineWeek.bindActions(root, (day) => { this.addEventFromDay(day); });
     const inp = $('#calNewTask', root);
     inp && inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addTask(root); } });
   },
