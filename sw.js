@@ -1,7 +1,7 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.40';
+const VERSION = 'kang-haru-v1.2.41';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
 // v1.2.18: 구글 드라이브 자동 동기화(js/sync.js 추가) · 주요 액션 버튼 #011337 · 기도 탭 활성 필터 #011337 — 새 버전이므로 r1
 // v1.2.19: 오늘의 체크 헤더(✓·0/6)를 아이콘 타일 폭(36px)에 맞춰 가운데 정렬 — ✓ 왼쪽 끝이 이모티콘 박스 왼쪽 시작선과 일치
@@ -28,13 +28,14 @@ const VERSION = 'kang-haru-v1.2.40';
 // v1.2.38: 뒤로가기(Back) 종료 확인 — 루트 가드 히스토리(pushState·popstate) · 열린 모달/시트/드롭다운/토라포션 본문/날씨 팝오버는 먼저 닫고 가드 복원 · 기본 화면 뒤로가기는 '레마 노트를 종료할까요?' 확인 창(취소·바깥·ESC 닫기 · 종료 history.back()) — 새 버전이므로 r1
 // v1.2.39: 구글 캘린더 일정 갱신 — 2026-12-19 ~ 2028-12-31 구간을 최신 조회 1,607건으로 교체(새벽예배 · 강현주전도사/ 김승연권사 · 담임목사님 부부 보바스팀 식사 3건 추가 · 변경/삭제 0) · 모두 1,695건 — 새 버전이므로 r1
 // v1.2.40: 오늘 화면 토라포션 제목 옆 날짜('12월 26일 (토)' · '오늘 · …') 삭제 · 본문 읽기 창 헤더의 날짜 표기도 삭제(주차·포션·다음 주 정보는 유지) — 새 버전이므로 r1
+// v1.2.41: 상단 머리글 '오늘' 버튼을 정중앙 형광 노랑 박스+검정 글씨로 배치 · 실행 중 날짜 변경 자동 추적(syncDayRollover — 매분·visibilitychange·focus) — 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.40', './css/style.css?v=1.2.40',
-  './js/data.js?v=1.2.40', './js/util.js?v=1.2.40', './js/lectionary.js?v=1.2.40', './js/torah-data.js?v=1.2.40', './js/torah-bible.js?v=1.2.40', './js/torah.js?v=1.2.40', './js/google-calendar.js?v=1.2.40', './js/store.js?v=1.2.40', './js/sync.js?v=1.2.40', './js/ui.js?v=1.2.40',
-  './js/views-shared.js?v=1.2.40', './js/views-sermon.js?v=1.2.40', './js/views-today.js?v=1.2.40', './js/views-calendar.js?v=1.2.40', './js/views-ministry.js?v=1.2.40', './js/views-more.js?v=1.2.40', './js/app.js?v=1.2.40',
+  './', './index.html', './manifest.json?v=1.2.41', './css/style.css?v=1.2.41',
+  './js/data.js?v=1.2.41', './js/util.js?v=1.2.41', './js/lectionary.js?v=1.2.41', './js/torah-data.js?v=1.2.41', './js/torah-bible.js?v=1.2.41', './js/torah.js?v=1.2.41', './js/google-calendar.js?v=1.2.41', './js/store.js?v=1.2.41', './js/sync.js?v=1.2.41', './js/ui.js?v=1.2.41',
+  './js/views-shared.js?v=1.2.41', './js/views-sermon.js?v=1.2.41', './js/views-today.js?v=1.2.41', './js/views-calendar.js?v=1.2.41', './js/views-ministry.js?v=1.2.41', './js/views-more.js?v=1.2.41', './js/app.js?v=1.2.41',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2', './fonts/Jusomi.woff2',
-  './icons/icon-192.png?v=1.2.40', './icons/icon-512.png?v=1.2.40', './icons/icon-maskable-192.png?v=1.2.40', './icons/icon-maskable-512.png?v=1.2.40', './icons/apple-touch-icon.png?v=1.2.40'
+  './icons/icon-192.png?v=1.2.41', './icons/icon-512.png?v=1.2.41', './icons/icon-maskable-192.png?v=1.2.41', './icons/icon-maskable-512.png?v=1.2.41', './icons/apple-touch-icon.png?v=1.2.41'
 ];
 
 self.addEventListener('install', (e) => {

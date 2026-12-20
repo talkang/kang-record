@@ -113,13 +113,16 @@ img { max-width: 100%; }
 .app { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 540px; height: 100vh; height: calc(100dvh - env(safe-area-inset-bottom, 0px)); margin: 0 auto; background: var(--paper); overflow: hidden; }
 @media (min-width: 560px) { .app { box-shadow: 0 0 50px rgba(0, 0, 0, .35); } }
 
-.topbar { flex: none; height: var(--top-h); display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--frame); color: #f3ece1; padding-top: env(safe-area-inset-top); box-sizing: content-box; }
-.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+/* v1.2.41: 상단바 3열 그리드 — 왼쪽 레마 노트(.brand) · 정중앙 오늘 버튼(#btnToday) · 오른쪽 날짜(#topDate).
+   #btnToday가 hidden(display:none)일 때도 가운데 auto 열은 0폭으로 남아 날짜는 오른쪽 끝에 고정된다. */
+.topbar { flex: none; height: var(--top-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px; padding: 0 12px; background: var(--frame); color: #f3ece1; padding-top: env(safe-area-inset-top); box-sizing: content-box; }
+.brand { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
 .brand img { width: 30px; height: 30px; border-radius: 4px; flex: none; background: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .30), 0 1px 3px rgba(0, 0, 0, .28); }
 .brand-name { font-family: var(--title-font); font-weight: 700; font-size: calc(16px * var(--font-scale, 1)); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.top-date { flex: none; font-size: calc(12px * var(--font-scale, 1)); color: rgba(246, 239, 226, .78); white-space: nowrap; }
-.top-btn { flex: none; border: 0; border-radius: 4px; padding: 6px 10px; background: rgba(255, 255, 255, .14); color: #f3ece1; font-size: calc(12px * var(--font-scale, 1)); font-weight: 700; white-space: nowrap; }
-.top-btn:active { background: rgba(255, 255, 255, .25); }
+.top-date { grid-column: 3; justify-self: end; font-size: calc(12px * var(--font-scale, 1)); color: rgba(246, 239, 226, .78); white-space: nowrap; }
+/* v1.2.41: 오늘 버튼 — 어떤 상단바 프레임 색 위에서도 한눈에 띄는 형광 노랑 박스 + 검정 글씨 */
+.top-btn { grid-column: 2; justify-self: center; border: 0; border-radius: 6px; padding: 5px 14px; background: #ffee33; color: #111111; font-size: calc(12px * var(--font-scale, 1)); font-weight: 800; line-height: 1.25; letter-spacing: -.01em; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .28); }
+.top-btn:active { background: #e9d81f; }
 
 .view { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(var(--tab-h) + 28px); scrollbar-width: none; }
 .view::-webkit-scrollbar, .wk-wrap::-webkit-scrollbar { display: none; }
@@ -1163,7 +1166,7 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
   .brand img { width: 32px; height: 32px; }
   .brand-name { font-size: calc(18px * var(--font-scale, 1)); }
   .top-date { font-size: calc(13px * var(--font-scale, 1)); }
-  .top-btn { font-size: calc(13px * var(--font-scale, 1)); padding: 7px 12px; }
+  .top-btn { font-size: calc(13px * var(--font-scale, 1)); padding: 6px 16px; }
   .view { padding-bottom: calc(var(--tab-h) + 38px); }
   .page { padding: 20px 28px 28px; gap: 16px; }
 

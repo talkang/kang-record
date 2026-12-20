@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.40';
+const APP_VERSION = '1.2.41';
 
 const App = {
   tab: 'today',
@@ -270,7 +270,7 @@ const BackExit = {
     const back = document.createElement('div');
     back.className = 'modal-back exit-back';
     back.innerHTML = `<div class="exit-dialog" role="alertdialog" aria-modal="true" aria-labelledby="exitTitle" aria-describedby="exitDesc">
-      <div class="exit-icon" aria-hidden="true"><img src="icons/icon-192.png?v=${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.40'}" alt=""></div>
+      <div class="exit-icon" aria-hidden="true"><img src="icons/icon-192.png?v=${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.41'}" alt=""></div>
       <h3 class="exit-title" id="exitTitle">레마 노트를 종료할까요?</h3>
       <p class="exit-desc" id="exitDesc">적어 둔 기록과 체크는 이 기기에 그대로 저장되어 있어요.<br>다음에 다시 열면 이어서 쓸 수 있어요.</p>
       <div class="exit-actions">
@@ -383,16 +383,26 @@ const BackExit = {
   $('#fab').addEventListener('click', () => QuickInput.open());
   $('#btnToday').addEventListener('click', () => App.go('today', D.today()));
 
-  // 날짜가 바뀌면 오늘 화면을 새 날짜로
+  // v1.2.41: 실행 중 날짜가 바뀌면(자정 통과 · 백그라운드에서 다시 열기 · 창 포커스) 오늘 날짜를 자동으로 따라간다
+  //  - 매분 확인 + 화면 복귀(visibilitychange) + 창 포커스(focus) 시 즉시 확인 — 이틀 이상 지났거나 달력 탭에 있어도 반영
   let lastDay = D.today();
-  setInterval(() => {
+  function syncDayRollover() {
     const k = D.today();
-    if (k !== lastDay) {
-      lastDay = k;
-      if (App.tab === 'today' && App.date === D.add(k, -1)) App.date = k;
-      App.refresh();
+    if (k === lastDay) return;
+    const prevDay = lastDay;
+    lastDay = k;
+    // 이전 오늘 날짜를 보고 있던 상태였다면 새 오늘 날짜로 따라간다
+    if (App.date === prevDay) App.date = k;
+    if (App.calSel === prevDay) {
+      App.calSel = k;
+      App.calDate = App.calMode === 'month' ? D.monthStart(k) : D.weekStart(k);
+      RoutineWeek.reset(D.weekStart(App.calSel));
     }
-  }, 60000);
+    App.refresh();
+  }
+  setInterval(syncDayRollover, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncDayRollover(); });
+  window.addEventListener('focus', syncDayRollover);
 
   // 서비스 워커 (오프라인 캐시) — sw.js는 HTTP 캐시를 거치지 않고 늘 새로 확인한다
   // 새 버전이 준비되어도 화면을 자동으로 새로고침하지 않는다 (메인 화면에 들어온 뒤 스플래시가 다시 뜨는 것 방지) — 다음에 열 때 적용
