@@ -387,9 +387,10 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .weekly-card { grid-column: 1 / -1; }
 
 /* 일일 기록 (오늘 기록 · 감사 · 수입·지출) — v1.2.13: 오늘 기록·감사 입력칸은 사각 테두리 없이 종이 위에 바로 쓰고, 구분 점선도 없다 */
-.daily-card { gap: 8px; }
-.daily-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.daily-field textarea { width: 100%; min-width: 0; background: var(--paper); font-size: calc(13px * var(--font-scale, 1)); line-height: 1.6; padding: 7px 8px; border: 0; border-radius: 4px; box-shadow: none; outline: none; }
+/* v1.2.37: 감사·오늘 기록 입력칸 공간 확보 — 넉넉한 최소 높이(3~4줄) · 내부 여백 · 아래 수입·지출과의 여유 간격, 입력한 만큼 auto-resize */
+.daily-card { gap: 12px; }
+.daily-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.daily-field textarea { width: 100%; min-width: 0; background: var(--paper); font-size: calc(13px * var(--font-scale, 1)); line-height: 1.65; padding: 10px; border: 0; border-radius: 4px; box-shadow: none; outline: none; resize: none; overflow-y: hidden; }
 .daily-field textarea:focus { border: 0; box-shadow: none; outline: none; background: var(--sky-soft); }
 .daily-field textarea::placeholder { color: var(--ink-3); }
 .daily-label { display: inline-flex; align-items: center; gap: 5px; font-size: calc(11.5px * var(--font-scale, 1)); font-weight: 700; color: var(--ink-2); }
@@ -398,7 +399,10 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .daily-label.fin::before { background: var(--C); }
 .daily-sep { display: none; }
 .df-main { flex: 1; }
-.df-main textarea { flex: 1; min-height: 60px; }
+.df-main textarea { flex: 1 1 auto; min-height: calc(100px * var(--font-scale, 1)); }
+.df-grat { margin-top: 2px; }
+.df-grat textarea { min-height: calc(96px * var(--font-scale, 1)); }
+.df-ledger { margin-top: 4px; padding-top: 2px; }
 
 /* 수입·지출 (ledger: 지출·수입·선물·나눔, 금액 선택) — v1.2.13: 입력칸(구분·금액·내역)도 테두리 없이 종이 톤으로 통일 */
 .df-ledger { min-width: 0; }
@@ -913,6 +917,28 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 
 /* ── 더보기 ── */
 /* v1.2.13: 더보기 → 돌아보기 — 카드·통계 박스·잠금 버튼·이전/다음 달 버튼의 테두리 선 없이 배경 톤으로만 구분 */
+/* v1.2.37: 더보기 → 감사 모아보기 (일자별 감사 기록) */
+.gratitude-card { border: 0; }
+.gratitude-card.grat-flash, .daily-card.grat-target { animation: gratFlash 1s ease; }
+@keyframes gratFlash { 0%, 100% { background: transparent; } 30% { background: var(--sky-soft); } }
+.grat-head-ico { font-size: calc(14px * var(--font-scale, 1)); margin-right: 4px; }
+.grat-tools { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; flex-wrap: wrap; }
+.grat-seg { flex: none; }
+.grat-seg .seg-btn { padding: 6px 10px; font-size: calc(12px * var(--font-scale, 1)); }
+.grat-search { flex: 1; min-width: 100px; width: auto; font-size: calc(12.5px * var(--font-scale, 1)); padding: 7px 9px; background: color-mix(in srgb, var(--sky-soft) 45%, var(--paper)); }
+.grat-list { display: flex; flex-direction: column; gap: 8px; }
+.grat-item { display: flex; flex-direction: column; gap: 5px; width: 100%; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--sky-soft) 55%, var(--paper)); padding: 10px 11px; text-align: left; color: var(--ink); cursor: pointer; }
+.grat-item:active { background: var(--sky-soft); }
+.grat-item[hidden] { display: none; }
+.grat-date { display: flex; align-items: baseline; gap: 6px; width: 100%; font-size: calc(11.5px * var(--font-scale, 1)); color: var(--ink-2); }
+.grat-date b { font-weight: 700; }
+.grat-go { margin-left: auto; color: var(--btn-soft-accent); font-weight: 700; white-space: nowrap; font-size: calc(10.5px * var(--font-scale, 1)); }
+.grat-text { display: block; font-size: calc(13px * var(--font-scale, 1)); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.grat-empty, .grat-noresult { padding: 10px 2px 4px; line-height: 1.7; text-align: center; }
+.grat-noresult[hidden] { display: none; }
+.rs-link { width: 100%; border: 0; background: transparent; padding: 3px 2px; margin: -3px -2px; border-radius: 4px; text-align: left; color: inherit; cursor: pointer; }
+.rs-link:active { background: var(--sky-soft); }
+.rs-link:focus-visible { outline: 2px solid var(--btn-soft-accent); outline-offset: 1px; }
 .review-card { border: 0; }
 .review-card .stat { border: 0; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 4px; }
 .review-card .stat-locked { border: 0; background: var(--sky-soft); }
@@ -1161,7 +1187,7 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
   .today-col-main .daily-label { font-size: calc(12.5px * var(--font-scale, 1)); }
   .today-col-main .daily-field textarea { font-size: calc(14px * var(--font-scale, 1)); line-height: 1.7; padding: 9px 11px; }
   .today-col-main .df-main textarea { min-height: 150px; }
-  .today-col-main .df-grat textarea { min-height: 84px; }
+  .today-col-main .df-grat textarea { min-height: 96px; }
   .today-col-main .ld-form { grid-template-columns: 96px 1fr auto; gap: 6px; }
   .today-col-main .ld-type, .today-col-main .ld-amt, .today-col-main .ld-desc, .today-col-main .ld-add { height: 34px; font-size: calc(12.5px * var(--font-scale, 1)); }
   .today-col-main .ld-add { padding: 4px 10px; }

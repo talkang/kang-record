@@ -405,10 +405,21 @@ const TodayView = {
 
     const inp = $('#newTask', root);
     inp && inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addTaskFromInput(root, k); } });
+    // v1.2.37: 오늘 기록·감사 입력칸 auto-resize — 한 줄만 써도 CSS min-height(3~4줄)를 유지하고, 여러 줄을 쓰면 그만큼 늘어난다
+    const autoGrow = (ta) => {
+      if (!ta) return;
+      const min = parseFloat(getComputedStyle(ta).minHeight) || 0;
+      const max = Math.max(min, Math.round((window.innerHeight || 844) * 0.45));
+      ta.style.height = 'auto';
+      const h = Math.min(Math.max(ta.scrollHeight, min), max);
+      ta.style.height = h + 'px';
+      ta.style.overflowY = ta.scrollHeight > h + 1 ? 'auto' : 'hidden';
+    };
     const dayNote = $('#dayNote', root);
-    dayNote && dayNote.addEventListener('input', (e) => { Store.record(k).text = e.target.value; Store.save(); });
+    dayNote && dayNote.addEventListener('input', (e) => { Store.record(k).text = e.target.value; Store.save(); autoGrow(dayNote); });
     const grat = $('#grat', root);
-    grat && grat.addEventListener('input', (e) => { Store.record(k).gratitude = e.target.value; Store.save(); });
+    grat && grat.addEventListener('input', (e) => { Store.record(k).gratitude = e.target.value; Store.save(); autoGrow(grat); });
+    autoGrow(dayNote); autoGrow(grat);
     const ldType = $('#ldType', root);
     ldType && ldType.addEventListener('change', () => { this.ledgerType = ledgerType(ldType.value).v; });
     const ldEnter = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.addLedger(root, k); } };

@@ -184,7 +184,7 @@ const Torah = (() => {
 
     if (!ps.length) {
       return `<section class="section card torah-card">
-        <div class="section-head"><h3>토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : '이번 주 안식일 · '}${dateLabel(w.d)}</span></div>
+        <div class="section-head"><h3>토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : ''}${dateLabel(w.d)}</span></div>
         <div class="tp-title"><span class="tp-num">${w.week}주차</span> ${esc(w.n || '절기')}</div>
         <div class="tp-theme">이번 안식일은 절기라 토라포션이 따로 없습니다.</div>
         ${nextLine}
@@ -201,7 +201,7 @@ const Torah = (() => {
     const festNote = w.h ? `<div class="tp-fest">${esc(w.n || '절기')}이라 하프타라가 <b>${esc(label(w.h))}</b>(으)로 바뀝니다</div>` : '';
 
     return `<section class="section card torah-card" data-week="${w.week}">
-      <div class="section-head"><h3>토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : '이번 주 안식일 · '}${dateLabel(w.d)}</span></div>
+      <div class="section-head"><h3>토라포션</h3><span class="hint">${info.isSat ? '오늘 · ' : ''}${dateLabel(w.d)}</span></div>
       <div class="tp-title-row">
         <div class="tp-title"><span class="tp-num">${w.week}주차</span> ${esc(ko)}</div>
         <button type="button" class="btn accent tp-read" data-act="torah-read" data-tp="${w.p.join(',')}">본문 읽기</button>
@@ -259,7 +259,7 @@ const Torah = (() => {
       title: `토라포션 · ${esc(weekTitle(w))}`,
       wide: true,
       body: `<div class="tp-modal">
-        <div class="tp-modal-head">${w.week}주차 · 포션 ${esc(w.p.join('·'))} · ${info.isSat ? '오늘' : '이번 주 안식일'} ${dateLabel(w.d)} · ${esc(transLabel())}</div>
+        <div class="tp-modal-head">${w.week}주차 · 포션 ${esc(w.p.join('·'))} · ${info.isSat ? '오늘 · ' : ''}${dateLabel(w.d)} · ${esc(transLabel())}</div>
         ${srcNote}${merged}${parts}${fest}
         <p class="tp-d-note">절 범위는 ${esc(defaultTrans())}(한글 성경) 기준입니다. 신약 연결은 대표적인 것을 골랐으며 자료에 따라 다를 수 있습니다.${ci ? ` 본문은 내 성경 TXT(${esc(ci.name)})에서 우선 표시하고, 없는 절은 ${esc(defaultTrans())}(으)로 채웁니다.` : ''}</p>
         <div class="tp-ext"><a class="btn sm" href="https://talkang.github.io/rhema-bible/" target="_blank" rel="noopener noreferrer">레마 바이블에서 보기 ↗</a></div>

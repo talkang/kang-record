@@ -20,6 +20,62 @@ function buildICS(events) {
 
 const MoreView = {
   month: null,
+  gratFilter: 'all', // v1.2.37: 감사 모아보기 기간 필터 — all(전체) | month(이번 달)
+  gratQuery: '', // v1.2.37: 감사 모아보기 검색어
+
+  // v1.2.37: 일자별 감사 모아보기 — Store.s.records에서 gratitude가 비어 있지 않은 날을 최신 날짜순으로
+  gratitudeEntries() {
+    const recs = Store.s.records || {};
+    return Object.keys(recs)
+      .filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && recs[k] && typeof recs[k].gratitude === 'string' && recs[k].gratitude.trim())
+      .sort((a, b) => b.localeCompare(a))
+      .map(k => ({ k, text: recs[k].gratitude.replace(/\r\n?/g, '\n').trim() }));
+  },
+
+  gratitudeHTML(entries) {
+    const f = this.gratFilter === 'month' ? 'month' : 'all';
+    const items = entries.map(e => `<button type="button" class="grat-item" data-act="grat-open" data-k="${e.k}" data-month="${e.k.slice(0, 7)}" data-search="${esc(e.text.toLowerCase().replace(/\s+/g, ' '))}" aria-label="${D.label(e.k)} 감사 기록 — 눌러서 이 날짜로 이동">
+        <span class="grat-date"><b>${D.label(e.k)}</b><span class="grat-go">이 날 보기 ›</span></span>
+        <span class="grat-text">${esc(e.text)}</span>
+      </button>`).join('');
+    const empty = entries.length ? '' : '<div class="empty small grat-empty" id="gratEmpty">오늘 화면의 감사 칸에 적은 기록이 날짜별로 모입니다.</div>';
+    return `<section class="section card gratitude-card" id="gratitudeCard">
+        <div class="section-head"><h3><span class="grat-head-ico" aria-hidden="true">🙏</span>감사 모아보기</h3><span class="hint" id="gratCount">총 ${entries.length}일</span></div>
+        <div class="grat-tools">
+          <div class="seg small grat-seg" role="group" aria-label="감사 기간 선택">
+            <button type="button" class="seg-btn ${f === 'all' ? 'on' : ''}" data-act="grat-filter" data-v="all" aria-pressed="${f === 'all' ? 'true' : 'false'}">전체</button>
+            <button type="button" class="seg-btn ${f === 'month' ? 'on' : ''}" data-act="grat-filter" data-v="month" aria-pressed="${f === 'month' ? 'true' : 'false'}">이번 달</button>
+          </div>
+          <input type="search" id="gratSearch" class="grat-search" value="${esc(this.gratQuery)}" placeholder="감사 내용 찾기" aria-label="감사 내용 찾기" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="grat-list" id="gratList">${items || empty}</div>
+        <div class="empty small grat-noresult" id="gratNoResult" hidden>조건에 맞는 감사 기록이 없습니다.</div>
+      </section>`;
+  },
+
+  // v1.2.37: 감사 모아보기 기간·검색어 필터 — 화면을 다시 그리지 않고 항목만 보이거나 숨긴다
+  applyGratFilter(root) {
+    root = root || document;
+    const list = root.querySelector('#gratList'); if (!list) return;
+    const items = [...list.querySelectorAll('.grat-item')];
+    const curMonth = D.today().slice(0, 7);
+    const q = String(this.gratQuery || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    let shown = 0;
+    items.forEach(it => {
+      const okMonth = this.gratFilter !== 'month' || it.dataset.month === curMonth;
+      const okQ = !q || (it.dataset.search || '').includes(q);
+      const show = okMonth && okQ;
+      it.hidden = !show;
+      if (show) shown++;
+    });
+    const total = items.length;
+    const countEl = root.querySelector('#gratCount');
+    if (countEl) countEl.textContent = total === 0 ? '총 0일' : ((this.gratFilter === 'all' && !q) ? `총 ${total}일` : `${shown}일 · 총 ${total}일`);
+    const empty = root.querySelector('#gratEmpty');
+    if (empty) empty.hidden = total > 0;
+    const nores = root.querySelector('#gratNoResult');
+    if (nores) nores.hidden = !(total > 0 && shown === 0);
+  },
 
   stats(from, to) {
     const days = []; let k = from;
@@ -70,6 +126,7 @@ const MoreView = {
     const btnColor = (typeof BTN_COLORS !== 'undefined' && BTN_COLORS[s.settings.btnColor]) ? s.settings.btnColor : 'navy'; // v1.2.20: 버튼·포인트 색상
     const curScale = (typeof clampFontScale === 'function') ? clampFontScale(s.settings.fontScale) : 100; // v1.2.31: 글씨 크기(- 100% +)
     const torahTrans = (typeof TORAH_DATA !== 'undefined' && TORAH_DATA.translation) ? TORAH_DATA.translation : '표준새번역'; // v1.2.33: 기본 내장 성경 본문 이름 (본인용 표준새번역 · 공유용 개역한글)
+    const gratEntries = this.gratitudeEntries(); // v1.2.37: 일자별 감사 모아보기
 
     root.innerHTML = `<div class="page more-page">
       <section class="section card review-card">
@@ -102,9 +159,9 @@ const MoreView = {
           <div class="rs-row"><span class="rs-name"><i style="--c:var(--accent)">📝</i>오늘 기록</span>
             <span class="rs-bar"><i style="width:${monthDays ? ms.textDays / monthDays * 100 : 0}%"></i></span>
             <b>${ms.textDays}/${monthDays}일</b><small>${monthDays ? Math.round(ms.textDays / monthDays * 100) : 0}%</small></div>
-          <div class="rs-row"><span class="rs-name"><i style="--c:var(--B)">🙏</i>감사</span>
+          <button type="button" class="rs-row rs-link" data-act="grat-jump" aria-label="감사 모아보기로 이동 — 이 달 감사 ${ms.gratDays}일 기록"><span class="rs-name"><i style="--c:var(--B)">🙏</i>감사</span>
             <span class="rs-bar"><i style="width:${monthDays ? ms.gratDays / monthDays * 100 : 0}%"></i></span>
-            <b>${ms.gratDays}/${monthDays}일</b><small>${monthDays ? Math.round(ms.gratDays / monthDays * 100) : 0}%</small></div>
+            <b>${ms.gratDays}/${monthDays}일</b><small>${monthDays ? Math.round(ms.gratDays / monthDays * 100) : 0}%</small></button>
           <div class="rs-row"><span class="rs-name"><i style="--c:var(--church)">📖</i>설교노트</span>
             <span class="rs-bar"><i style="width:${monthDays ? ms.sermonDays / monthDays * 100 : 0}%"></i></span>
             <b>${ms.sermonN}편</b><small>${ms.sermonDays}일</small></div>
@@ -116,6 +173,8 @@ const MoreView = {
         </div>` : `<button type="button" class="stat-locked" data-act="lock-unlock">내역·전체 보기 (비밀번호 입력)</button>`}` : '<div class="empty small">이 달의 통계는 아직 없습니다.</div>'}
         <div class="small muted" style="margin-top:10px;line-height:1.7">이번 주 루틴 달성: ${wks.per.length ? wks.per.map(x => `${esc(x.it.label)} ${x.n}/7`).join(' · ') : '표시할 체크 항목 없음'}<br>${RoutineCfg.isOn('sleep') ? `이번 주 수면: ${wks.sleepAvg ? '평균 ' + Routine.fmt(wks.sleepAvg) + '시간 (' + wks.sleepDays + '일 기록)' : '기록 없음'}<br>` : ''}이번 주 일일 기록: 오늘 기록 ${wks.textDays}/7일 · 감사 ${wks.gratDays}/7일${wks.sermonN ? ` · 설교노트 ${wks.sermonN}편` : ''}<br>이번 주 수입·지출: ${lk ? `수입 ${wonFmt(wks.income)}원 (${wks.inN}건) · 지출 ${wonFmt(wks.expense)}원 (${wks.outN}건)` : '잠금 상태'}</div>
       </section>
+
+      ${this.gratitudeHTML(gratEntries)}
 
       <section class="section card">
         <div class="section-head"><h3>테마</h3><span class="hint">밝게/어둡게 · 종이색 · 버튼색 · 글꼴 · 글씨 크기</span></div>
@@ -218,7 +277,7 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.36" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.36'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.37" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.37'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, ${esc(torahTrans)} 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>
@@ -349,7 +408,38 @@ const MoreView = {
   bind(root) {
     UI.delegate(root, 'click', '[data-act]', async (e, el) => {
       const a = el.dataset.act;
-      if (a === 'more-mprev') { this.shiftMonth(-1); }
+      if (a === 'grat-filter') {
+        this.gratFilter = el.dataset.v === 'month' ? 'month' : 'all';
+        root.querySelectorAll('.grat-seg .seg-btn').forEach(b => { const on = b.dataset.v === this.gratFilter; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        this.applyGratFilter(root);
+      }
+      else if (a === 'grat-jump') {
+        const mk = this.month || D.today().slice(0, 7);
+        this.gratFilter = mk === D.today().slice(0, 7) ? 'month' : 'all';
+        root.querySelectorAll('.grat-seg .seg-btn').forEach(b => { const on = b.dataset.v === this.gratFilter; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        this.applyGratFilter(root);
+        const card = root.querySelector('#gratitudeCard');
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          card.classList.remove('grat-flash'); void card.offsetWidth; card.classList.add('grat-flash');
+          setTimeout(() => card.classList.remove('grat-flash'), 1100);
+        }
+      }
+      else if (a === 'grat-open') {
+        const k = el.dataset.k;
+        if (k) {
+          App.go('today', k); // v1.2.37: 감사 항목 → 오늘 탭의 해당 날짜로 이동해 이어서 쓰거나 수정
+          setTimeout(() => {
+            const g = document.querySelector('#grat'); if (!g) return;
+            const card = g.closest('.daily-card') || g;
+            card.scrollIntoView({ block: 'center' });
+            try { g.focus({ preventScroll: true }); } catch (err) { g.focus(); }
+            card.classList.remove('grat-target'); void card.offsetWidth; card.classList.add('grat-target');
+            setTimeout(() => card.classList.remove('grat-target'), 1200);
+          }, 60);
+        }
+      }
+      else if (a === 'more-mprev') { this.shiftMonth(-1); }
       else if (a === 'more-mnext') { this.shiftMonth(1); }
       else if (a === 'theme-dark') { Store.change(st => { st.settings.dark = el.dataset.v === '1'; }); App.applyTheme(); }
       else if (a === 'theme-bg') { Store.change(st => { st.settings.bg = el.dataset.bg; }); App.applyTheme(); }
@@ -419,6 +509,10 @@ const MoreView = {
 
     // v1.2.24: 드래그 핸들로 일일 체크 항목 순서 바꾸기 (포인터 = 터치·마우스 겸용)
     this.bindRoutineDrag(root);
+
+    const gratSearch = $('#gratSearch', root);
+    gratSearch && gratSearch.addEventListener('input', (e) => { this.gratQuery = e.target.value || ''; this.applyGratFilter(root); });
+    this.applyGratFilter(root);
 
     const church = $('#setChurch', root);
     church && church.addEventListener('input', (e) => { Store.s.settings.churchName = e.target.value; Store.save(); });
