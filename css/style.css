@@ -1098,6 +1098,22 @@ button.dc-num:focus-visible { outline: 2px solid var(--btn-soft-accent); outline
 .sheet-item.danger { color: var(--A); font-weight: 700; background: color-mix(in srgb, var(--A) 12%, transparent); }
 .sheet-item.cancel { text-align: center; margin-top: 6px; border-top: 1px solid var(--line); border-radius: 0; color: var(--ink-2); padding-top: 14px; }
 .sheet hr { border: 0; border-top: 1px solid var(--line); margin: 4px 8px; }
+/* v1.2.38: 뒤로가기 종료 확인 창 — 화면 가운데에 뜨는 작은 확인 상자. 종이색(--paper)·글씨(--ink)·버튼색(--btn-soft-accent·--sky-soft)·글꼴(--title-font/--body-font)·글씨 크기 배율(--font-scale)을 그대로 따라가 밝게/어둡게·네이비/그린/레드/브라운 어디서든 앱과 어울린다. */
+.modal-back.exit-back { align-items: center; justify-content: center; padding: 22px; }
+.exit-dialog { width: 100%; max-width: 330px; max-height: calc(100dvh - 44px); overflow-y: auto; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 24px 18px 16px; text-align: center; box-shadow: 0 16px 44px rgba(0, 0, 0, .34); animation: exitpop .18s ease-out; }
+@keyframes exitpop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.exit-icon { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 23%; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 3px 10px rgba(0, 0, 0, .12); overflow: hidden; }
+.exit-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.exit-title { font-family: var(--title-font); font-size: calc(18px * var(--font-scale, 1)); font-weight: 700; line-height: 1.4; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.exit-desc { margin: 8px 0 18px; color: var(--ink-2); font-size: calc(12.5px * var(--font-scale, 1)); line-height: 1.65; overflow-wrap: anywhere; word-break: keep-all; }
+.exit-actions { display: flex; gap: 8px; }
+.exit-btn { flex: 1 1 0; min-width: 0; border: 0; border-radius: 4px; padding: 12px 8px; font-size: calc(14.5px * var(--font-scale, 1)); font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.exit-btn.cancel { background: var(--sky-soft); color: var(--btn-soft-accent); }
+.exit-btn.cancel:active { background: var(--sky-soft-active); }
+.exit-btn.ok { background: var(--btn-soft-accent); color: var(--btn-soft-accent-ink); }
+.exit-btn.ok:active { background: var(--btn-soft-accent-active); }
+.exit-btn:focus-visible { outline: 2px solid var(--btn-soft-accent); outline-offset: 2px; }
+@media (hover: hover) { .exit-btn.cancel:hover { background: var(--sky-soft-active); } .exit-btn.ok:hover { background: var(--btn-soft-accent-active); } }
 
 .toast { position: fixed; left: 50%; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 78px); transform: translate(-50%, 10px); z-index: 200; background: #2b2620; color: #fff; padding: 9px 16px; border-radius: 4px; font-size: calc(13px * var(--font-scale, 1)); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; max-width: 88vw; text-align: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 /* v1.2.32: 두 손가락 핀치 중 현재 글씨 크기를 보여 주는 작은 배지 (손을 떼고 0.7초 뒤 사라짐 · 터치 종료 토스트는 저장 시 1회) */

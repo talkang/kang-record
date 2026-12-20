@@ -6,7 +6,7 @@ window.__appErrors = [];
 window.addEventListener('error', (e) => { window.__appErrors.push(String(e.message || e.error)); console.error(e.error || e.message); });
 window.addEventListener('unhandledrejection', (e) => { window.__appErrors.push('rejection: ' + String(e.reason)); });
 
-const APP_VERSION = '1.2.37';
+const APP_VERSION = '1.2.38';
 
 const App = {
   tab: 'today',
@@ -212,12 +212,136 @@ const QuickInput = {
   }
 };
 
+// ── 뒤로가기 종료 확인 (v1.2.38) ──
+// 안드로이드 폰·태블릿 PWA나 브라우저에서 뒤로가기(Back)를 눌러 앱이 곧바로 닫히지 않도록,
+// 처음에 루트 가드 히스토리 항목을 하나 쌓아 두고(pushState) popstate를 붙잡는다.
+//  ① 열려 있는 창(우선순위 드롭다운 · 모달 · 동작 시트 · 토라포션 본문 읽기 창 · 날씨 선택 팝오버)이 있으면
+//     그것부터 닫고 가드를 다시 쌓는다.
+//  ② 열린 창이 없는 기본 화면에서 뒤로가기를 누르면 '레마 노트를 종료할까요?' 확인 창을 띄운다.
+//     · 취소 · 바깥 · ESC → 창만 닫고 가드를 다시 쌓아 앱에 그대로 머문다(다음 뒤로가기에도 또 묻는다)
+//     · 종료 → history.back()으로 실제로 앱에서 빠져나간다
+const BackExit = {
+  GUARD: 'rhemaNoteGuard',
+  exiting: false,
+  dialog: null,
+  timer: 0,
+  isGuard(state) { return !!(state && state[this.GUARD]); },
+  // 루트 가드 히스토리 항목을 하나 쌓아 둔다 — 같은 주소라 화면·주소 표시는 그대로다
+  pushGuard() {
+    try { history.pushState({ [this.GUARD]: true }, ''); return true; } catch (e) { return false; }
+  },
+  init() {
+    if (!window.history || typeof history.pushState !== 'function' || !window.addEventListener) return;
+    // 새로고침으로 이미 가드 항목 위에 서 있으면 또 쌓지 않는다(뒤로가기를 두 번 눌러야 하는 일 방지)
+    if (!this.isGuard(history.state)) this.pushGuard();
+    window.addEventListener('popstate', (e) => this.onPop(e));
+  },
+  onPop(e) {
+    // '앞으로' 가드 항목에 다시 올라온 경우 등 — 가드는 그대로이므로 손대지 않는다
+    if (this.isGuard(e && e.state)) return;
+    if (this.exiting) return;
+    // ① 열려 있는 창이 있으면 그것부터 닫고 가드를 복원한다
+    if (this.closeTopOverlay()) { this.pushGuard(); return; }
+    // ② 기본 화면 — 종료 확인 창을 띄운다. 이 순간 가드는 이미 소비됐으므로
+    //    '종료'를 누르면 history.back() 한 번으로 이전 화면(앱 밖)으로 나간다.
+    this.openConfirm();
+  },
+  closeTopOverlay() {
+    // 우선순위 드롭다운(A·B·C) — 모달 안에 있어도 가장 위에 떠 있는 팝오버
+    const dd = document.querySelector('.pri-dd.open');
+    if (dd) { if (typeof PriDrop !== 'undefined') PriDrop.close(dd); else dd.classList.remove('open'); return true; }
+    // 모달 · 동작 시트 (겹쳐 있으면 맨 위의 것부터 — 토라포션 본문 읽기 창도 UI.modal)
+    const backs = document.querySelectorAll('#modalRoot > .modal-back');
+    if (backs.length) {
+      const top = backs[backs.length - 1];
+      if (typeof top._rnClose === 'function') top._rnClose(); else top.remove();
+      return true;
+    }
+    // 날씨 선택 팝오버 (오늘 화면 날짜 카드)
+    if (document.querySelector('.wx-pop') && typeof TodayView !== 'undefined' && typeof TodayView.closeWeatherPicker === 'function') {
+      TodayView.closeWeatherPicker(); return true;
+    }
+    return false;
+  },
+  openConfirm() {
+    if (this.dialog) return;
+    const back = document.createElement('div');
+    back.className = 'modal-back exit-back';
+    back.innerHTML = `<div class="exit-dialog" role="alertdialog" aria-modal="true" aria-labelledby="exitTitle" aria-describedby="exitDesc">
+      <div class="exit-icon" aria-hidden="true"><img src="icons/icon-192.png?v=${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.38'}" alt=""></div>
+      <h3 class="exit-title" id="exitTitle">레마 노트를 종료할까요?</h3>
+      <p class="exit-desc" id="exitDesc">적어 둔 기록과 체크는 이 기기에 그대로 저장되어 있어요.<br>다음에 다시 열면 이어서 쓸 수 있어요.</p>
+      <div class="exit-actions">
+        <button type="button" class="exit-btn cancel" data-exit="cancel">취소</button>
+        <button type="button" class="exit-btn ok" data-exit="ok">종료</button>
+      </div>
+    </div>`;
+    const dialog = back.querySelector('.exit-dialog');
+    const prevFocus = document.activeElement;
+    const finish = () => {
+      document.removeEventListener('keydown', onKey, true);
+      back.remove();
+      this.dialog = null;
+      if (prevFocus && typeof prevFocus.focus === 'function') { try { prevFocus.focus({ preventScroll: true }); } catch (e) { } }
+    };
+    const onKey = (e) => {
+      if (!this.dialog) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.cancel(); return; }
+      if (e.key === 'Tab') {
+        // 두 버튼 안에서만 포커스가 돌게 한다
+        const btns = [...dialog.querySelectorAll('.exit-btn')];
+        const i = btns.indexOf(document.activeElement);
+        e.preventDefault();
+        const next = e.shiftKey ? btns[(i <= 0 ? btns.length : i) - 1] : btns[(i + 1) % btns.length];
+        if (next) next.focus();
+      }
+    };
+    back.addEventListener('mousedown', (e) => { if (e.target === back) this.cancel(); });
+    dialog.addEventListener('click', (e) => {
+      const b = e.target.closest ? e.target.closest('[data-exit]') : null;
+      if (!b) return;
+      if (b.dataset.exit === 'ok') this.exit(); else this.cancel();
+    });
+    $('#modalRoot').appendChild(back);
+    document.addEventListener('keydown', onKey, true);
+    const cancelBtn = dialog.querySelector('[data-exit="cancel"]');
+    if (cancelBtn) setTimeout(() => { try { cancelBtn.focus({ preventScroll: true }); } catch (e) { } }, 30);
+    this.dialog = { back, dialog, close: finish };
+  },
+  closeConfirm() { if (this.dialog) this.dialog.close(); },
+  // 취소 · 바깥 · ESC — 창만 닫고 가드를 다시 쌓아 앱에 그대로 머문다
+  cancel() {
+    if (!this.dialog) return;
+    this.closeConfirm();
+    if (!this.isGuard(history.state)) this.pushGuard();
+  },
+  // 종료 — 가드가 소비된 지금 자리에서 history.back()을 한 번 더 해 앱에서 빠져나간다
+  exit() {
+    if (this.exiting) return;
+    this.exiting = true;
+    this.closeConfirm();
+    clearTimeout(this.timer);
+    try { history.back(); } catch (e) { }
+    // 첫 히스토리 항목이라 history.back()이 아무 일도 하지 않았으면 잠시 뒤 가드를 되살려 앱에 그대로 남는다
+    this.timer = setTimeout(() => {
+      if (!this.exiting) return;
+      this.exiting = false;
+      if (document.visibilityState === 'hidden') return;
+      if (!this.isGuard(history.state)) this.pushGuard();
+      // 설치형(PWA) 창에서 돌아갈 히스토리가 더 없을 때 — 브라우저가 허용하면 창을 닫는다
+      const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+      if (standalone) { try { window.close(); } catch (e) { } }
+    }, 600);
+  }
+};
+
 // ── 시작 ──
 (function boot() {
   Store.load();
   App.applyTheme();
   App.applyFont();
   PinchZoom.init();
+  BackExit.init(); // v1.2.38: 뒤로가기 종료 확인 + 열린 창 먼저 닫기
   App.renderTabbar();
   App.refresh(true);
   Store.onChange(() => App.refresh());

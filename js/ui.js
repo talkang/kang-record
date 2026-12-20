@@ -101,6 +101,7 @@ const UI = (() => {
     const el = back.querySelector('.modal');
     let closed = false;
     const close = () => { if (closed) return; closed = true; back.remove(); document.removeEventListener('keydown', key); onClose && onClose(); };
+    back._rnClose = close; // v1.2.38: 뒤로가기(Back)로 맨 위 모달을 닫을 수 있게 공개
     el.querySelector('.mclose').onclick = close;
     const acts = actions || [{ label: '닫기' }];
     acts.forEach(a => {
@@ -157,6 +158,7 @@ const UI = (() => {
     el.appendChild(cancel);
     back.appendChild(el);
     const close = () => { back.remove(); };
+    back._rnClose = close; // v1.2.38: 뒤로가기(Back)로 동작 시트를 닫을 수 있게 공개
     cancel.onclick = close;
     back.addEventListener('click', (e) => { if (e.target === back) close(); });
     $('#modalRoot').appendChild(back);
