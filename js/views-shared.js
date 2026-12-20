@@ -300,6 +300,64 @@ const Routine = {
   }
 };
 
+// ── 수면시간 선택 창 (v1.2.35) ──
+// 오늘 화면의 😴 아이콘·시간 배지, 주간 체크표의 수면 칸 어디를 눌러도 이 창이 열린다.
+// 기록이 없는 날(0h)은 7.0시간을 기본값으로 두고, −/＋ 0.5시간 조절 · 5.0h~9.5h 빠른 선택 칩 ·
+// '✓ N시간으로 저장' · '기록 지우기(체크 해제)'를 한 화면에 둔다. 칩을 누르면 바로 저장하고 닫는다.
+const SleepPicker = {
+  chips() {
+    const out = [];
+    for (let h = 5; h <= 9.51; h += 0.5) out.push(Math.round(h * 2) / 2);
+    return out;
+  },
+  open(k) {
+    const cur = Routine.hours(k);
+    let val = cur > 0 ? cur : 7.0;
+    const chips = this.chips();
+    const saveLabel = (v) => `✓ ${Routine.fmt(v)}시간으로 저장`;
+    const m = UI.modal({
+      title: `${D.short(k)} 수면시간`,
+      body: `<div class="sleep-pick">
+        <div class="sp-cur">${cur > 0 ? `지금 기록: <b>${Routine.fmt(cur)}시간</b>` : '아직 기록 없음 · 기본 7.0시간'}</div>
+        <div class="sp-top">
+          <button type="button" class="sp-step" data-sp="-1" aria-label="30분 줄이기">−</button>
+          <div class="sp-val"><b id="spVal">${Routine.fmt(val)}</b><span>시간</span></div>
+          <button type="button" class="sp-step" data-sp="1" aria-label="30분 늘리기">＋</button>
+        </div>
+        <div class="sp-quick-lb">빠른 선택 <span class="muted small">0.5시간 단위</span></div>
+        <div class="sp-chips">${chips.map(h => `<button type="button" class="sp-chip ${Math.abs(h - val) < 0.01 ? 'on' : ''}" data-sp-set="${h}" aria-label="${h.toFixed(1)}시간으로 저장">${h.toFixed(1)}h</button>`).join('')}</div>
+        <button type="button" class="sp-clear" data-sp-clear ${cur > 0 ? '' : 'disabled'}>기록 지우기(체크 해제)</button>
+        <p class="small muted sp-note">빠른 선택을 누르면 바로 저장되고, '체크 해제'로 끌 수 있습니다.</p>
+      </div>`,
+      actions: [{ label: '닫기' }, { label: saveLabel(val), cls: 'dark', onClick: () => { Routine.setSleep(k, val); UI.toast(`${Routine.fmt(val)}시간으로 저장했습니다`); } }]
+    });
+    const el = m.el;
+    const saveBtn = el.querySelector('.actions .btn.dark');
+    const paint = () => {
+      const v = el.querySelector('#spVal'); if (v) v.textContent = Routine.fmt(val);
+      el.querySelectorAll('.sp-chip').forEach(c => c.classList.toggle('on', Math.abs(+c.dataset.spSet - val) < 0.01));
+      if (saveBtn) saveBtn.textContent = saveLabel(val);
+    };
+    el.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
+      val = Math.max(0, Math.min(16, Math.round((val + (+b.dataset.sp) * 0.5) * 2) / 2));
+      paint();
+    }));
+    el.querySelectorAll('.sp-chip').forEach(b => b.addEventListener('click', () => {
+      const h = +b.dataset.spSet;
+      Routine.setSleep(k, h);
+      m.close();
+      UI.toast(`${Routine.fmt(h)}시간으로 저장했습니다`);
+    }));
+    const clear = el.querySelector('[data-sp-clear]');
+    if (clear) clear.addEventListener('click', () => {
+      if (clear.disabled) return;
+      Routine.setSleep(k, 0);
+      m.close();
+      UI.toast('수면 체크를 해제했습니다');
+    });
+  }
+};
+
 // ── 주간 루틴 체크표 (일~토 7일 × 6종) ──
 const RoutineWeek = {
   ws: D.weekStart(D.today()),
@@ -322,7 +380,7 @@ const RoutineWeek = {
       const cells = days.map(d => {
         if (it.key === 'sleep') {
           const h = Routine.hours(d);
-          return `<td class="wk-cell ${h > 0 ? 'on' : 'off'}"><button type="button" data-act="wk-sleep" data-k="${d}" title="${D.label(d)} 수면시간">${h > 0 ? Routine.fmt(h) : '·'}</button></td>`;
+          return `<td class="wk-cell ${h > 0 ? 'on' : 'off'}"><button type="button" data-act="wk-sleep" data-k="${d}" title="${D.label(d)} 수면시간 · 눌러서 시간 고르기" aria-label="${D.label(d)} 수면시간 ${h > 0 ? Routine.fmt(h) + '시간' : '고르기'}">${h > 0 ? Routine.fmt(h) : '·'}</button></td>`;
         }
         const on = Routine.on(d, it.key);
         return `<td class="wk-cell ${on ? 'on' : 'off'}"><button type="button" data-act="wk-toggle" data-k="${d}" data-key="${it.key}" aria-label="${D.label(d)} ${it.label}">${on ? '✓' : '·'}</button></td>`;
@@ -350,11 +408,7 @@ const RoutineWeek = {
       else if (a === 'wk-next') { this.shift(1); App.refresh(); }
       else if (a === 'wk-this') { this.reset(D.today()); App.refresh(); }
       else if (a === 'wk-toggle') Routine.toggle(el.dataset.k, el.dataset.key);
-      else if (a === 'wk-sleep') {
-        const cur = Routine.hours(el.dataset.k);
-        const v = await UI.prompt(`${D.short(el.dataset.k)} 수면시간 (시간)`, cur > 0 ? String(cur) : '7', '예: 7.5', { type: 'number', min: 0, max: 16, step: 0.5 });
-        if (v !== null && v !== '') Routine.setSleep(el.dataset.k, parseFloat(v));
-      }
+      else if (a === 'wk-sleep') SleepPicker.open(el.dataset.k); // v1.2.35: 주간 체크표도 같은 수면시간 선택 창
       else if (a === 'wk-day') {
         if (onDay) onDay(el.dataset.k);
       }

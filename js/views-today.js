@@ -185,7 +185,7 @@ function ledgerHTML(rec) {
     }).join('') : '<div class="ld-empty">오늘 적은 수입·지출이 없습니다.</div>'}</div>`;
 }
 
-// 오늘의 체크: 아이콘 타일 자체를 누르면 체크/해제, 수면은 아이콘(체크) + 시간 배지(빠른 선택)
+// 오늘의 체크: 아이콘 타일 자체를 누르면 체크/해제, 수면은 😴 아이콘·시간 배지 어디를 눌러도 시간 선택 창(v1.2.35)
 // v1.2.7: 좁은 열(74px)에 맞춰 아이콘 타일 + 아주 작은 라벨을 세로 가운데 정렬
 // v1.2.11: 더보기 → 일일 체크 항목 관리에서 고른 활성 항목(RoutineCfg.active())만 그린다
 function routineRowsHTML(k) {
@@ -195,10 +195,10 @@ function routineRowsHTML(k) {
     if (it.key === 'sleep') {
       const h = Routine.hours(k); const on = h > 0;
       return `<div class="rt-row rt-sleep ${on ? 'on' : ''}">
-        <button type="button" class="rt-btn" data-act="rt-toggle" data-key="sleep" aria-pressed="${on}" aria-label="수면시간 ${on ? '체크 해제' : '체크'}">
+        <button type="button" class="rt-btn" data-act="rt-sleep-pick" aria-haspopup="dialog" aria-label="수면시간 고르기${on ? ' (지금 ' + Routine.fmt(h) + '시간)' : ''}" title="눌러서 수면시간 고르기">
           <span class="rt-ic" style="--c:${it.color}"><span class="rt-emo" aria-hidden="true">${it.icon}</span></span>
         </button>
-        <button type="button" class="rt-time ${on ? 'on' : ''}" data-act="rt-sleep-pick" aria-label="수면시간 고르기">${on ? Routine.fmt(h) + 'h' : '0h'}</button>
+        <button type="button" class="rt-time ${on ? 'on' : ''}" data-act="rt-sleep-pick" aria-haspopup="dialog" aria-label="수면시간 고르기${on ? ' (지금 ' + Routine.fmt(h) + '시간)' : ''}">${on ? Routine.fmt(h) + 'h' : '0h'}</button>
       </div>`;
     }
     const on = Routine.on(k, it.key);
@@ -334,40 +334,8 @@ const TodayView = {
     this.bind(root, k);
   },
 
-  // 수면시간 빠른 선택 (0.5시간 단위 · 5.0h~9.5h 칩 + −/＋)
-  openSleepPicker(k) {
-    const cur = Routine.hours(k);
-    let val = cur > 0 ? cur : 7;
-    const chips = [];
-    for (let h = 5; h <= 9.51; h += 0.5) chips.push(Math.round(h * 2) / 2);
-    const m = UI.modal({
-      title: `${D.short(k)} 수면시간`,
-      body: `<div class="sleep-pick">
-        <div class="sp-top">
-          <button type="button" class="sp-step" data-sp="-1" aria-label="30분 줄이기">−</button>
-          <div class="sp-val"><b id="spVal">${Routine.fmt(val)}</b><span>시간</span></div>
-          <button type="button" class="sp-step" data-sp="1" aria-label="30분 늘리기">＋</button>
-        </div>
-        <div class="sp-quick-lb">빠른 선택 <span class="muted small">0.5시간 단위</span></div>
-        <div class="sp-chips">${chips.map(h => `<button type="button" class="sp-chip ${Math.abs(h - val) < 0.01 ? 'on' : ''}" data-sp-set="${h}">${h.toFixed(1)}h</button>`).join('')}</div>
-        <p class="small muted sp-note">빠른 선택을 누르면 바로 저장됩니다. 아이콘을 누르면 수면 체크가 꺼집니다.</p>
-      </div>`,
-      actions: [{ label: '취소' }, { label: '확인', cls: 'dark', onClick: () => { Routine.setSleep(k, val); } }]
-    });
-    const el = m.el;
-    const paint = () => {
-      const v = el.querySelector('#spVal'); if (v) v.textContent = Routine.fmt(val);
-      el.querySelectorAll('.sp-chip').forEach(c => c.classList.toggle('on', Math.abs(+c.dataset.spSet - val) < 0.01));
-    };
-    el.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
-      val = Math.max(0, Math.min(16, Math.round((val + (+b.dataset.sp) * 0.5) * 2) / 2));
-      paint();
-    }));
-    el.querySelectorAll('.sp-chip').forEach(b => b.addEventListener('click', () => {
-      Routine.setSleep(k, +b.dataset.spSet);
-      m.close();
-    }));
-  },
+  // 수면시간 빠른 선택 (v1.2.35: 공용 SleepPicker — 오늘 화면 아이콘·배지, 주간 체크표에서 함께 연다)
+  openSleepPicker(k) { SleepPicker.open(k); },
 
   openWeatherPicker(root, k) {
     const card = root && root.querySelector('.datecard'); if (!card) return;
@@ -401,10 +369,10 @@ const TodayView = {
       else if (a === 'wx-pick') this.openWeatherPicker(root, k);
       else if (a === 'wx-set') { const w = el.dataset.w || ''; this.closeWeatherPicker(); Weather.set(k, w); UI.toast(w ? '날씨를 기록했습니다' : '날씨를 지웠습니다'); }
       else if (a === 'weekly-toggle') { App.showWeekly = !App.showWeekly; App.refresh(); }
-      else if (a === 'rt-toggle') Routine.toggle(k, el.dataset.key);
+      else if (a === 'rt-toggle') { if (el.dataset.key === 'sleep') SleepPicker.open(k); else Routine.toggle(k, el.dataset.key); }
       else if (a === 'rt-manage') App.go('more');
       else if (a === 'rt-review') MoreView.openReview(); // v1.2.34: 오늘의 체크 헤더 → 돌아보기
-      else if (a === 'rt-sleep-pick') this.openSleepPicker(k);
+      else if (a === 'rt-sleep-pick') SleepPicker.open(k);
       else if (a === 'dday-go') App.go('today', el.dataset.k);
       else if (a === 'dday-all') Dday.openAll(k);
       else if (a === 'ld-unlock') LedgerLock.openUnlock();
