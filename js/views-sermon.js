@@ -14,18 +14,41 @@ function sermonDateLabel(k) {
   return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} (${DOW[d.getDay()]})`;
 }
 
+// v1.2.34: 설교노트 표시 순서 통일 — 1줄 '본문', 2줄 '제목 (설교자 이름)'
+function sermonPassageText(sv) { return sermonText(sv, 'passage').trim(); }
+// 제목 줄 안쪽 HTML — 제목 + (설교자 이름). 설교자가 없으면 제목만, 제목이 없으면 (설교자 이름)만.
+function sermonHeadingInner(sv, preacherCls) {
+  const title = sermonText(sv, 'title').trim();
+  const preacher = sermonText(sv, 'preacher').trim();
+  if (!title && !preacher) return '';
+  return (title ? esc(title) : '') + (preacher ? `${title ? ' ' : ''}<span class="${preacherCls}">(${esc(preacher)})</span>` : '');
+}
+// 한 줄 텍스트용 (달력 주간 행 등)
+function sermonHeadingText(sv) {
+  const title = sermonText(sv, 'title').trim();
+  const preacher = sermonText(sv, 'preacher').trim();
+  if (title && preacher) return `${title} (${preacher})`;
+  if (title) return title;
+  if (preacher) return `(${preacher})`;
+  return '';
+}
+function sermonHeadingHTML(sv, titleCls, preacherCls) {
+  const inner = sermonHeadingInner(sv, preacherCls);
+  return inner ? `<span class="${titleCls}">${inner}</span>` : '';
+}
+
 // 달력 상세·주간·오늘 화면에서 쓰는 설교 항목 버튼 (누르면 설교 읽기/수정 창)
+// v1.2.34: [설교] + 본문(1줄) → 제목 (설교자 이름)(2줄) 순서
 function sermonItemHTML(sv) {
-  const preacher = sermonText(sv, 'preacher');
-  const passage = sermonText(sv, 'passage');
-  const title = sermonText(sv, 'title');
+  const passage = sermonPassageText(sv);
+  const heading = sermonHeadingHTML(sv, 'si-title', 'si-preacher');
   const prev = sermonPreview(sv.content, 90);
   const apply = sermonPreview(sv.application, 70);
   return `<button type="button" class="sermon-item" data-act="sermon-open" data-id="${esc(sv.id)}">
-    <span class="si-top"><span class="si-badge">설교</span>${preacher ? `<b class="si-preacher">${esc(preacher)}</b>` : ''}${passage ? `<span class="si-passage">${esc(passage)}</span>` : ''}</span>
-    ${title ? `<span class="si-title">${esc(title)}</span>` : ''}
+    <span class="si-top"><span class="si-badge">설교</span>${passage ? `<span class="si-passage">${esc(passage)}</span>` : ''}</span>
+    ${heading}
     ${prev ? `<span class="si-prev">${esc(prev)}</span>` : ''}
-    ${apply ? `<span class="si-apply"><b>적용·깨달은 점</b>${esc(apply)}</span>` : (!prev && !title ? '<span class="si-prev muted">설교 내용을 적어 두세요…</span>' : '')}
+    ${apply ? `<span class="si-apply"><b>적용·깨달은 점</b>${esc(apply)}</span>` : (!prev && !heading ? '<span class="si-prev muted">설교 내용을 적어 두세요…</span>' : '')}
   </button>`;
 }
 
@@ -36,16 +59,17 @@ const Sermon = {
   openView(id) {
     const s = this.byId(id);
     if (!s) { UI.toast('설교노트를 찾지 못했습니다'); return; }
-    const preacher = sermonText(s, 'preacher'), passage = sermonText(s, 'passage'), title = sermonText(s, 'title');
+    const title = sermonText(s, 'title').trim(), passage = sermonPassageText(s);
+    const headInner = sermonHeadingInner(s, 'sv-preacher');
     const content = sermonText(s, 'content'), application = sermonText(s, 'application');
     UI.modal({
-      title: title || '설교노트',
+      title: '설교노트', // v1.2.34: 본문 줄 → 제목 (설교자 이름) 줄 순서 통일
       body: `<div class="sermon-view">
-        <div class="sv-meta">
+        ${(s.date || passage) ? `<div class="sv-meta">
           ${s.date ? `<span class="sc-date">${esc(sermonDateLabel(s.date))}</span>` : ''}
-          ${preacher ? `<span class="sv-preacher">설교자 ${esc(preacher)}</span>` : ''}
-          ${passage ? `<span class="sv-passage">본문 ${esc(passage)}</span>` : ''}
-        </div>
+          ${passage ? `<span class="sv-passage">${esc(passage)}</span>` : ''}
+        </div>` : ''}
+        ${headInner ? `<div class="sv-title">${headInner}</div>` : ''}
         <div class="sv-label">설교 내용</div>
         <div class="sv-content">${content ? esc(content) : '<span class="muted">기록된 설교 내용이 없습니다.</span>'}</div>
         <div class="sv-apply-label">적용 · 깨달은 점</div>
@@ -131,16 +155,18 @@ const SermonView = {
   },
 
   cardHTML(sv) {
-    const preacher = sermonText(sv, 'preacher'), passage = sermonText(sv, 'passage'), title = sermonText(sv, 'title');
+    // v1.2.34: 일자 + 본문(1줄) → 제목 (설교자 이름)(2줄) 순서
+    const date = sermonDateLabel(sv.date);
+    const passage = sermonPassageText(sv);
+    const heading = sermonHeadingHTML(sv, 'sc-title', 'sc-preacher');
     const prev = sermonPreview(sv.content, 150);
     const apply = sermonPreview(sv.application, 90);
     return `<button type="button" class="sermon-card" data-act="sermon-open" data-id="${esc(sv.id)}">
-      <span class="sc-top">
-        <span class="sc-date">${esc(sermonDateLabel(sv.date))}</span>
-        ${preacher ? `<span class="sc-preacher">${esc(preacher)}</span>` : ''}
+      ${(date || passage) ? `<span class="sc-top">
+        ${date ? `<span class="sc-date">${esc(date)}</span>` : ''}
         ${passage ? `<span class="sc-passage">${esc(passage)}</span>` : ''}
-      </span>
-      ${title ? `<span class="sc-title">${esc(title)}</span>` : ''}
+      </span>` : ''}
+      ${heading}
       ${prev ? `<span class="sc-content">${esc(prev)}</span>` : ''}
       ${apply ? `<span class="sc-apply"><b>적용·깨달은 점</b>${esc(apply)}</span>` : ''}
     </button>`;

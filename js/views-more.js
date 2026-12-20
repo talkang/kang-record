@@ -45,6 +45,13 @@ const MoreView = {
     return { days: days.length, tasks: tasks.length, done, pct: tasks.length ? Math.round(done / tasks.length * 100) : 0, per, sleepAvg, sleepDays: sleepDays.length, textDays, gratDays, income, expense, inN, outN, sermonN, sermonDays };
   },
 
+  // v1.2.34: 오늘 화면 '오늘의 체크' 헤더(✓ n/m) → 더보기 탭의 돌아보기 화면으로 바로 이동
+  openReview() {
+    this.month = null; // 이번 달 돌아보기부터 보여 준다
+    App.go('more');
+    const v = document.querySelector('#view'); if (v) v.scrollTop = 0;
+  },
+
   render(root) {
     const s = Store.s; const today = D.today();
     const mk = this.month || today.slice(0, 7);
@@ -81,25 +88,25 @@ const MoreView = {
           ${RoutineCfg.active().map(it => {
             if (it.key === 'sleep') {
               return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${esc(it.label)}</span>
-                <span class="rs-bar"><i style="width:${monthDays ? Math.min(100, ms.sleepDays / monthDays * 100) : 0};background:${it.color}"></i></span>
+                <span class="rs-bar"><i style="width:${monthDays ? Math.min(100, ms.sleepDays / monthDays * 100) : 0}%"></i></span>
                 <b>평균 ${ms.sleepAvg ? Routine.fmt(ms.sleepAvg) + '시간' : '—'}</b><small>${ms.sleepDays}일 기록</small></div>`;
             }
             const p = ms.per.find(x => x.it.key === it.key);
             return `<div class="rs-row"><span class="rs-name"><i style="--c:${it.color}">${it.icon}</i>${esc(it.label)}</span>
-              <span class="rs-bar"><i style="width:${monthDays ? p.n / monthDays * 100 : 0};background:${it.color}"></i></span>
+              <span class="rs-bar"><i style="width:${monthDays ? p.n / monthDays * 100 : 0}%"></i></span>
               <b>${p.n}/${monthDays}일</b><small>${monthDays ? Math.round(p.n / monthDays * 100) : 0}%</small></div>`;
           }).join('') || '<div class="empty small">표시할 체크 항목이 없습니다.</div>'}
         </div>
         <div class="daily-stat-label">이 달 일일 기록</div>
         <div class="rstat">
           <div class="rs-row"><span class="rs-name"><i style="--c:var(--accent)">📝</i>오늘 기록</span>
-            <span class="rs-bar"><i style="width:${monthDays ? ms.textDays / monthDays * 100 : 0}%;background:var(--accent)"></i></span>
+            <span class="rs-bar"><i style="width:${monthDays ? ms.textDays / monthDays * 100 : 0}%"></i></span>
             <b>${ms.textDays}/${monthDays}일</b><small>${monthDays ? Math.round(ms.textDays / monthDays * 100) : 0}%</small></div>
           <div class="rs-row"><span class="rs-name"><i style="--c:var(--B)">🙏</i>감사</span>
-            <span class="rs-bar"><i style="width:${monthDays ? ms.gratDays / monthDays * 100 : 0}%;background:var(--B)"></i></span>
+            <span class="rs-bar"><i style="width:${monthDays ? ms.gratDays / monthDays * 100 : 0}%"></i></span>
             <b>${ms.gratDays}/${monthDays}일</b><small>${monthDays ? Math.round(ms.gratDays / monthDays * 100) : 0}%</small></div>
           <div class="rs-row"><span class="rs-name"><i style="--c:var(--church)">📖</i>설교노트</span>
-            <span class="rs-bar"><i style="width:${monthDays ? ms.sermonDays / monthDays * 100 : 0}%;background:var(--church)"></i></span>
+            <span class="rs-bar"><i style="width:${monthDays ? ms.sermonDays / monthDays * 100 : 0}%"></i></span>
             <b>${ms.sermonN}편</b><small>${ms.sermonDays}일</small></div>
         </div>
         <div class="daily-stat-label">이 달 수입·지출</div>
@@ -211,7 +218,7 @@ const MoreView = {
 
       <section class="section card about">
         <div class="section-head"><h3>앱 정보</h3></div>
-        <div class="about-row"><img src="icons/icon-192.png?v=1.2.33" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.33'} · 오프라인 사용 가능</div></div></div>
+        <div class="about-row"><img src="icons/icon-192.png?v=1.2.34" alt=""><div><b>레마 노트</b><div class="small muted">모바일 PWA · v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.2.34'} · 오프라인 사용 가능</div></div></div>
         <div class="small muted" style="line-height:1.8;margin-top:8px">
           · 구글 캘린더 일정 ${nGoogle}개 내장 (2026-12-01 ~ 2028-12-31, 개인·교회 공용)<br>
           · 토라포션 54개(토라·하프타라·브리뜨 하다샤, ${esc(torahTrans)} 본문 내장) · 교회력 절기 · 대한민국 공휴일/음력<br>

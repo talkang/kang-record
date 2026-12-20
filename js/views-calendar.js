@@ -89,7 +89,11 @@ const CalendarView = {
       const serms = Store.sermonsOn(k); // v1.2.29: 그날의 설교 기록 — 누르면 설교 읽기/수정 창
       const drms = Store.dreamsOn(k); // v1.2.29(추가): 그날의 꿈 기록 — 누르면 꿈 읽기/수정 창
       const items = [
-        ...serms.slice(0, 2).map(sv => `<span class="wr-ev wr-sermon" data-sermon-id="${esc(sv.id)}"><i>설교</i>${esc(sv.preacher || sv.passage || sv.title || '설교노트')}${sv.passage && (sv.preacher || sv.title) ? ' · ' + esc(sv.passage) : ''}</span>`),
+        ...serms.slice(0, 2).map(sv => {
+          // v1.2.34: 주간 행도 본문 → 제목 (설교자 이름) 순서
+          const label = [sermonPassageText(sv), sermonHeadingText(sv)].filter(Boolean).join(' · ') || '설교노트';
+          return `<span class="wr-ev wr-sermon" data-sermon-id="${esc(sv.id)}"><i>설교</i>${esc(label)}</span>`;
+        }),
         ...(serms.length > 2 ? [`<span class="wr-more">설교 +${serms.length - 2}</span>`] : []),
         ...drms.slice(0, 2).map(d => `<span class="wr-ev wr-dream" data-dream-id="${esc(d.id)}"><i>꿈</i>${esc(d.title || dreamPreview(d.content, 24) || '꿈 기록')}</span>`),
         ...(drms.length > 2 ? [`<span class="wr-more">꿈 +${drms.length - 2}</span>`] : []),
