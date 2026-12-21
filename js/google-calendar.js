@@ -2,6 +2,7 @@
 // 출처: haram-planner-src/google-calendar-events.json (2026-12-01 ~ 2027-03-31) + google-calendar-events-2027-2028.json (2027-04-01 ~ 2028-12-31)
 //      (Google Calendar API events.list 형식 그대로, id+start 기준 중복 제거)
 // 2026-12-20 갱신: 2026-12-19 ~ 2028-12-31 구간을 구글 캘린더 최신 조회 결과 1,607건으로 교체 (신규 3건 · 삭제 0 · 변경 0, 기존 2026-12-01 ~ 2026-12-18 88건 유지)
+// 2026-12-21 갱신: 2026-12-20 ~ 2028-12-31 구간을 구글 캘린더 최신 조회 결과 1,602건으로 교체 (시간 변경 1건: 2026-12-22 강현주전도사/ 김승연권사 11:00~12:00 → 16:00~17:00 · 추가/삭제 0, 기존 2026-12-01 ~ 2026-12-19 93건 유지)
 'use strict';
 
 const GOOGLE_CALENDAR_SOURCE = '구글 캘린더';
@@ -1222,12 +1223,12 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "dateTime": "2026-12-22T12:00:00+09:00",
+   "dateTime": "2026-12-22T17:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
   "id": "61h30o9icgoj2b9k6sr32b9kckojib9p64r34bb3cpj6cdb471im8pb66s",
   "start": {
-   "dateTime": "2026-12-22T11:00:00+09:00",
+   "dateTime": "2026-12-22T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
   "summary": "강현주전도사/ 김승연권사 "
