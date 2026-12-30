@@ -1,7 +1,7 @@
 // 레마 노트 (모바일 PWA) — 서비스 워커: 오프라인 캐시
 'use strict';
 
-const VERSION = 'kang-haru-v1.2.97';
+const VERSION = 'kang-haru-v1.2.98';
 // 캐시 이름에 개정 번호를 붙인다 (같은 버전으로 다시 올릴 때 옛 캐시와 확실히 갈라 새로 받게)
 // v1.2.18: 구글 드라이브 자동 동기화(js/sync.js 추가) · 주요 액션 버튼 #011337 · 기도 탭 활성 필터 #011337 — 새 버전이므로 r1
 // v1.2.19: 오늘의 체크 헤더(✓·0/6)를 아이콘 타일 폭(36px)에 맞춰 가운데 정렬 — ✓ 왼쪽 끝이 이모티콘 박스 왼쪽 시작선과 일치
@@ -83,13 +83,14 @@ const VERSION = 'kang-haru-v1.2.97';
 // v1.2.95: 설교 입력 커서 자동 추적 — 긴 설교 입력 시 화면이 앞부분에 머물러 커서 줄이 하단 탭바·가상 키보드 뒤로 가려지던 버그 수정 · 공용 Sermon.growTA(높이 재계산 중 scrollTop 보존) · Sermon.keepCaretVisible(mirror로 실제 커서 줄 y 좌표를 재서 .topbar 아래~하단 탭바/키보드 위·모달 .mbody 안으로만 스크롤) · 새 설교 인라인(#snContent·#snApplication)과 편집 모달(#sfContent·#sfApplication) 공용 · .sermon-form overflow-anchor: none — 새 버전이므로 r1
 // v1.2.96: 설교 '성경 본문' 불러오기 — '설교 내용' 라벨 줄 오른쪽 '성경 본문' 버튼 · 가운데 팝업(역본 상태 · 이번 주 토라/하프타라/브릿 하다샤 칩 · 장절 직접 입력 파서 · 장절 제목/절 번호 토글 · 미리보기 · 복사/본문에 넣기) · 커서 위치(selectionStart~selectionEnd)에 줄바꿈 정리해 삽입 · 빈 '본문' 칸 자동 채움 · 겹친 모달 맨 위만 ESC/Ctrl+Enter · TorahBible 66권 전체 절 저장 — 새 버전이므로 r1
 // v1.2.97: 구글 캘린더 자동 반영 — 2026-12-29 ~ 2028-12-31 구간 최신 조회 1,569건으로 교체(추가 3건: 2026-12-31 11:30~14:00 식사 / 이승영 목사 · 2027-01-20 11:00~12:00 권사회 임시총회 · 2027-01-25 종일 강현주전도사/ 그리스도중심 룻기 세미나 / 삭제·변경 0) · GOOGLE_CALENDAR_RAW 1,699건 — 새 버전이므로 r1
+// v1.2.98: 성경 본문 미리보기 절 번호 수정 — .sb-pline.num의 text-indent:-1.9em이 절 번호 칸(.sb-pvn)에 상속돼 숫자가 왼쪽으로 밀려 안 보이던 버그 수정(.sb-pvn text-indent:0 · 오른쪽 정렬 · 내어쓰기 폭 1.7em 일치) — 새 버전이므로 r1
 const CACHE = VERSION + '-r1';
 const ASSETS = [
-  './', './index.html', './manifest.json?v=1.2.97', './css/style.css?v=1.2.97',
-  './js/data.js?v=1.2.97', './js/util.js?v=1.2.97', './js/lectionary.js?v=1.2.97', './js/torah-data.js?v=1.2.97', './js/torah-bible.js?v=1.2.97', './js/torah.js?v=1.2.97', './js/google-calendar.js?v=1.2.97', './js/store.js?v=1.2.97', './js/sync.js?v=1.2.97', './js/ui.js?v=1.2.97', './js/images.js?v=1.2.97',
-  './js/views-shared.js?v=1.2.97', './js/views-sermon.js?v=1.2.97', './js/views-today.js?v=1.2.97', './js/views-calendar.js?v=1.2.97', './js/views-ministry.js?v=1.2.97', './js/views-more.js?v=1.2.97', './js/app.js?v=1.2.97',
+  './', './index.html', './manifest.json?v=1.2.98', './css/style.css?v=1.2.98',
+  './js/data.js?v=1.2.98', './js/util.js?v=1.2.98', './js/lectionary.js?v=1.2.98', './js/torah-data.js?v=1.2.98', './js/torah-bible.js?v=1.2.98', './js/torah.js?v=1.2.98', './js/google-calendar.js?v=1.2.98', './js/store.js?v=1.2.98', './js/sync.js?v=1.2.98', './js/ui.js?v=1.2.98', './js/images.js?v=1.2.98',
+  './js/views-shared.js?v=1.2.98', './js/views-sermon.js?v=1.2.98', './js/views-today.js?v=1.2.98', './js/views-calendar.js?v=1.2.98', './js/views-ministry.js?v=1.2.98', './js/views-more.js?v=1.2.98', './js/app.js?v=1.2.98',
   './fonts/GowunBatang-Regular.woff2', './fonts/GowunBatang-Bold.woff2', './fonts/GowunDodum.woff2', './fonts/NanumBarunpen.woff2',
-  './icons/icon-192.png?v=1.2.97', './icons/icon-512.png?v=1.2.97', './icons/icon-maskable-192.png?v=1.2.97', './icons/icon-maskable-512.png?v=1.2.97', './icons/apple-touch-icon.png?v=1.2.97'
+  './icons/icon-192.png?v=1.2.98', './icons/icon-512.png?v=1.2.98', './icons/icon-maskable-192.png?v=1.2.98', './icons/icon-maskable-512.png?v=1.2.98', './icons/apple-touch-icon.png?v=1.2.98'
 ];
 
 self.addEventListener('install', (e) => {
