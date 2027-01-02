@@ -12,6 +12,7 @@
 // 2026-12-29 갱신: 2026-12-28 ~ 2028-12-31 구간을 구글 캘린더 최신 조회 결과 1,567건으로 교체 (추가 3건: 2026-12-29 종일 오전 11:30/ 시찰회 @산운교회 · 2027-01-07 11:00~14:00 식사 / 이승영 목사 · 2027-01-14 종일 영생고 졸업식 축사 · 삭제·변경 0, 기존 2026-12-01 ~ 2026-12-27 129건 유지)
 // 2026-12-30 갱신: 2026-12-29 ~ 2028-12-31 구간을 구글 캘린더 최신 조회 결과 1,569건으로 교체 (추가 3건: 2026-12-31 11:30~14:00 식사 / 이승영 목사 · 2027-01-20 11:00~12:00 권사회 임시총회 · 2027-01-25 종일 강현주전도사/ 그리스도중심 룻기 세미나 · 삭제·변경 0, 기존 2026-12-01 ~ 2026-12-28 130건 유지)
 // 2026-12-31 갱신: 2026-12-30 ~ 2028-12-31 구간을 구글 캘린더 최신 조회 결과 1,571건으로 교체 (추가 5건: 2027-01-13 종일 수요예배후/ 미라암 찬양팀 점심 · 2027-01-13 12:30~15:00 식사 / 안정규 이승영 목사 · 2027-01-24 종일 오후2시/ 분당시찰 제직수련회/ 열린우리교회 · 2027-01-24 11:30~12:30 3부 예배시/ 원로장로 추대식 · 2027-06-26 13:00~14:00 배마리아 권사 아들 결혼식 주례 · 날짜 변경 1건: 2027-01-10 → 2027-01-24 성경필사팀 시작 모임 · 삭제 0, 기존 2026-12-01 ~ 2026-12-29 133건 유지)
+// 2027-01-02 갱신: 2027-01-01 ~ 2028-12-31 구간을 구글 캘린더 최신 조회 결과 1,566건으로 교체 (추가 1건: 2027-01-26 종일 월차 / 안정규목사 · 반복 일정 이동 24건: 1시30분 교육국/ 정기모임 매월 넷째 주일 → 매월 둘째 주일(2027-01-10 ~ 2028-12-10) · 변경 2건: 2027-01-12 신년하례회+임시노회+탁구대회 @농천교회 · 2027-01-13 11:00~12:00 권사회 임시총회(01-20 → 01-13) · 삭제 0, 기존 2026-12-01 ~ 2026-12-31 139건 유지)
 'use strict';
 
 const GOOGLE_CALENDAR_SOURCE = '구글 캘린더';
@@ -1840,6 +1841,16 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2027-01-11"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270110",
+  "start": {
+   "date": "2027-01-10"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 출 17:1-7\n시편: 시 72:1-7, 10-14\n서신서: 히 4:14-5:10\n복음서: 마 4:1-11",
   "end": {
    "date": "2027-01-10"
@@ -1893,7 +1904,7 @@ const GOOGLE_CALENDAR_RAW = [
   "start": {
    "date": "2027-01-12"
   },
-  "summary": "신년하례회+임시노회 @농천교회"
+  "summary": "신년하례회+임시노회+탁구대회 @농천교회"
  },
  {
   "end": {
@@ -1916,6 +1927,18 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-01-13"
   },
   "summary": "수요예배후/ 미라암 찬양팀 점심"
+ },
+ {
+  "end": {
+   "dateTime": "2027-01-13T12:00:00+09:00",
+   "timeZone": "Asia/Seoul"
+  },
+  "id": "c5ij4dj56ssj8bb26kq34b9k6osj6b9pcpi64b9k6ssj2d1lcgp68oph6k",
+  "start": {
+   "dateTime": "2027-01-13T11:00:00+09:00",
+   "timeZone": "Asia/Seoul"
+  },
+  "summary": "권사회 임시총회"
  },
  {
   "end": {
@@ -2130,18 +2153,6 @@ const GOOGLE_CALENDAR_RAW = [
    "dateTime": "2027-01-20T12:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
-  "id": "c5ij4dj56ssj8bb26kq34b9k6osj6b9pcpi64b9k6ssj2d1lcgp68oph6k",
-  "start": {
-   "dateTime": "2027-01-20T11:00:00+09:00",
-   "timeZone": "Asia/Seoul"
-  },
-  "summary": "권사회 임시총회"
- },
- {
-  "end": {
-   "dateTime": "2027-01-20T12:00:00+09:00",
-   "timeZone": "Asia/Seoul"
-  },
   "id": "1oaapre88n073abvar9v7v2qtn_20270120T020000Z",
   "start": {
    "dateTime": "2027-01-20T11:00:00+09:00",
@@ -2235,16 +2246,6 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-01-25"
   },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270124",
-  "start": {
-   "date": "2027-01-24"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
- },
- {
-  "end": {
-   "date": "2027-01-25"
-  },
   "id": "rhm8up17nufust1edn31u9a32g",
   "start": {
    "date": "2027-01-24"
@@ -2318,6 +2319,16 @@ const GOOGLE_CALENDAR_RAW = [
    "date": "2027-01-25"
   },
   "summary": "강현주전도사/ 그리스도중심 룻기 세미나"
+ },
+ {
+  "end": {
+   "date": "2027-01-27"
+  },
+  "id": "5vdpnvqefkhdp1p5fpm3k85kfp",
+  "start": {
+   "date": "2027-01-26"
+  },
+  "summary": "월차 / 안정규목사"
  },
  {
   "end": {
@@ -2831,6 +2842,16 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2027-02-15"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270214",
+  "start": {
+   "date": "2027-02-14"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 욜 2:12-17\n시편: 시 32\n서신서: 딤후 2:11-13\n복음서: 눅 9:51-62",
   "end": {
    "date": "2027-02-14"
@@ -3155,16 +3176,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-03-01"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270228",
-  "start": {
-   "date": "2027-02-28"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 호 14:1-9\n시편: 시 95\n서신서: 요일 1:8-2:6\n복음서: 눅 15:11-32",
@@ -3515,6 +3526,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-03-15"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270314",
+  "start": {
+   "date": "2027-03-14"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 레 16:1-10, 20-22\n시편: 시 31:9-16\n서신서: 히 9:11-15\n복음서: 요 11:47-57",
@@ -3939,16 +3960,6 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2027-03-29"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270328",
-  "start": {
-   "date": "2027-03-28"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
- },
- {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 출 14:15-31\n시편: 시 118:14-24\n서신서: 계 1:10-18\n복음서: 눅 23:50-24:12",
   "end": {
    "date": "2027-03-28"
@@ -4304,6 +4315,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-04-12"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270411",
+  "start": {
+   "date": "2027-04-11"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 겔 34:11-16\n시편: 시 116:1-4, 12-19\n서신서: 히 13:7-10, 20-21\n복음서: 요 10:1-18",
@@ -4673,16 +4694,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-04-26"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270425",
-  "start": {
-   "date": "2027-04-25"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -5107,6 +5118,16 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2027-05-10"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270509",
+  "start": {
+   "date": "2027-05-09"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 단 7:9-14\n시편: 시 68:1-10, 32-35\n서신서: 고후 5:14-21\n복음서: 요 17:1-11",
   "end": {
    "date": "2027-05-09"
@@ -5506,16 +5527,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-05-24"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270523",
-  "start": {
-   "date": "2027-05-23"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -6082,6 +6093,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2027-06-14"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270613",
+  "start": {
+   "date": "2027-06-13"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
    "date": "2027-06-13"
   },
   "id": "ibih8po072ojq6m17n2heqbtus",
@@ -6407,16 +6428,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "배마리아 권사 아들 결혼식 주례"
- },
- {
-  "end": {
-   "date": "2027-06-28"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270627",
-  "start": {
-   "date": "2027-06-27"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -6753,6 +6764,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-07-12"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270711",
+  "start": {
+   "date": "2027-07-11"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -7133,16 +7154,6 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
-  "end": {
-   "date": "2027-07-26"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270725",
-  "start": {
-   "date": "2027-07-25"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
- },
- {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 사 29:13-24\n시편: 시 17:1-7, 15\n서신서: 행 8:4-13\n복음서: 막 1:21-28",
   "end": {
    "date": "2027-07-25"
@@ -7459,6 +7470,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-08-09"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270808",
+  "start": {
+   "date": "2027-08-08"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": " ",
@@ -7828,16 +7849,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-08-23"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270822",
-  "start": {
-   "date": "2027-08-22"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -8322,6 +8333,16 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2027-09-13"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20270912",
+  "start": {
+   "date": "2027-09-12"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 렘 17:5-8\n시편: 시 22:1-15\n서신서: 엡 6:10-20\n복음서: 마 6:25-34",
   "end": {
    "date": "2027-09-12"
@@ -8649,16 +8670,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-09-27"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20270926",
-  "start": {
-   "date": "2027-09-26"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 대하 1:7-12\n시편: 시 34:1-10\n서신서: 살전 5:12-28\n복음서: 마 7:1-12",
@@ -9039,6 +9050,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-10-11"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20271010",
+  "start": {
+   "date": "2027-10-10"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -9486,16 +9507,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-10-25"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20271024",
-  "start": {
-   "date": "2027-10-24"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 출 20:1-21\n시편: 시 24:7-10\n서신서: 빌 4:8-9\n복음서: 막 12:28-34",
@@ -9983,6 +9994,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2027-11-15"
   },
+  "id": "g81utpikv7tub6uhha1c71okdo_20271114",
+  "start": {
+   "date": "2027-11-14"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
+   "date": "2027-11-15"
+  },
   "id": "fe7tmk7l1i4i1pp68n9ab514pg_20271114",
   "start": {
    "date": "2027-11-14"
@@ -10314,16 +10335,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-11-29"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20271128",
-  "start": {
-   "date": "2027-11-28"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 말 3:1-7\n시편: 시 2; 80:1-7, 17-19\n서신서: 계 3:14-22\n복음서: 눅 3:1-17",
@@ -10673,6 +10684,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2027-12-13"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20271212",
+  "start": {
+   "date": "2027-12-12"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "[2027년 예배력 · 한국기독교장로회]\n구약: 애 3:19-33\n시편: 시 126\n서신서: 히 6:9-20\n복음서: 눅 1:68-79",
@@ -11073,16 +11094,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2027-12-27"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20271226",
-  "start": {
-   "date": "2027-12-26"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -11519,6 +11530,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2028-01-10"
   },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280109",
+  "start": {
+   "date": "2028-01-09"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
+   "date": "2028-01-10"
+  },
   "id": "20280109_qi4g7u5n7eqnl0n4mcl5rpmmu0",
   "start": {
    "date": "2028-01-09"
@@ -11820,16 +11841,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-01-24"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280123",
-  "start": {
-   "date": "2028-01-23"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -12314,6 +12325,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-02-14"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280213",
+  "start": {
+   "date": "2028-02-13"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
    "dateTime": "2028-02-13T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -12618,16 +12639,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-02-28"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280227",
-  "start": {
-   "date": "2028-02-27"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -12950,6 +12961,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2028-03-13"
   },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280312",
+  "start": {
+   "date": "2028-03-12"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
+   "date": "2028-03-13"
+  },
   "id": "20280312_653a9ha9h1hkuaa2dk6ntmhvv0",
   "start": {
    "date": "2028-03-12"
@@ -13239,16 +13260,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-03-27"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280326",
-  "start": {
-   "date": "2028-03-26"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -13597,6 +13608,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-04-10"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280409",
+  "start": {
+   "date": "2028-04-09"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -13961,16 +13982,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-04-24"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280423",
-  "start": {
-   "date": "2028-04-23"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -14522,6 +14533,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2028-05-15"
   },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280514",
+  "start": {
+   "date": "2028-05-14"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
+   "date": "2028-05-15"
+  },
   "id": "20280514_dsrmjlecc6rv0rfom6laj3n9gc",
   "start": {
    "date": "2028-05-14"
@@ -14822,16 +14843,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-05-29"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280528",
-  "start": {
-   "date": "2028-05-28"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -15150,6 +15161,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-06-12"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280611",
+  "start": {
+   "date": "2028-06-11"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
    "dateTime": "2028-06-11T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -15421,16 +15442,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-06-26"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280625",
-  "start": {
-   "date": "2028-06-25"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -15740,6 +15751,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-07-10"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280709",
+  "start": {
+   "date": "2028-07-09"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
    "dateTime": "2028-07-09T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -16042,16 +16063,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-07-24"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280723",
-  "start": {
-   "date": "2028-07-23"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -16503,6 +16514,16 @@ const GOOGLE_CALENDAR_RAW = [
   "summary": "회의"
  },
  {
+  "end": {
+   "date": "2028-08-14"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280813",
+  "start": {
+   "date": "2028-08-13"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
   "description": " ",
   "end": {
    "date": "2028-08-14"
@@ -16800,16 +16821,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2028-08-28"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280827",
-  "start": {
-   "date": "2028-08-27"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
- },
- {
-  "end": {
    "dateTime": "2028-08-27T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -17081,6 +17092,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-09-11"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20280910",
+  "start": {
+   "date": "2028-09-10"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -17375,16 +17396,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-09-25"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20280924",
-  "start": {
-   "date": "2028-09-24"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -17801,6 +17812,16 @@ const GOOGLE_CALENDAR_RAW = [
   "end": {
    "date": "2028-10-09"
   },
+  "id": "g81utpikv7tub6uhha1c71okdo_20281008",
+  "start": {
+   "date": "2028-10-08"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
+   "date": "2028-10-09"
+  },
   "id": "20281008_mpu2shrnd9qk78rm1rs3djuuj8",
   "start": {
    "date": "2028-10-08"
@@ -18141,16 +18162,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-10-23"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20281022",
-  "start": {
-   "date": "2028-10-22"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -18573,6 +18584,16 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
+   "date": "2028-11-13"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20281112",
+  "start": {
+   "date": "2028-11-12"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
+ },
+ {
+  "end": {
    "dateTime": "2028-11-12T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -18867,16 +18888,6 @@ const GOOGLE_CALENDAR_RAW = [
  },
  {
   "end": {
-   "date": "2028-11-27"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20281126",
-  "start": {
-   "date": "2028-11-26"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
- },
- {
-  "end": {
    "dateTime": "2028-11-26T16:00:00+09:00",
    "timeZone": "Asia/Seoul"
   },
@@ -19159,6 +19170,16 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
+ },
+ {
+  "end": {
+   "date": "2028-12-11"
+  },
+  "id": "g81utpikv7tub6uhha1c71okdo_20281210",
+  "start": {
+   "date": "2028-12-10"
+  },
+  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "end": {
@@ -19523,16 +19544,6 @@ const GOOGLE_CALENDAR_RAW = [
    "timeZone": "Asia/Seoul"
   },
   "summary": "회의"
- },
- {
-  "end": {
-   "date": "2028-12-25"
-  },
-  "id": "9mfmsc4t53fgsv084gmdq73e7j_20281224",
-  "start": {
-   "date": "2028-12-24"
-  },
-  "summary": "1시30분 교육국/ 정기모임"
  },
  {
   "description": "기념일\n기념일을 숨기려면 Google Calendar 설정 > 대한민국의 휴일 캘린더로 이동하세요.",
